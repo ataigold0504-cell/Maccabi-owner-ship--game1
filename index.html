@@ -3450,7 +3450,7 @@ SCENARIOS = SCENARIOS.concat([
  ]},
 {id:'x-players-playin',ch:5,who:'המאמן',role:'עם בקשה מהחדר',
  title:'בונוס פלייאין לשחקנים',
- text:'מכבי קרובה להעפלה לפלייאין היורוליג אחרי פתיחה של 4-14. המאמן מבקש בונוס קבוצתי של 3 מיליון דולר אם מעפילים: ״החדר צריך סיבה להאמין, {name}, והאוהדים צריכים סיבה לחזור.״ {rival} קורא לזה שוחד.',
+ text:'מכבי קרובה להעפלה לפלייאין היורוליג אחרי עונה קשה. המאמן מבקש בונוס קבוצתי של 3 מיליון דולר אם מעפילים: ״החדר צריך סיבה להאמין, {name}, והאוהדים צריכים סיבה לחזור.״ {rival} קורא לזה שוחד.',
  c:[
   {b:'מבטיח בונוס של 3 מיליון מהכיס שלך',s:'אמונה עולה כסף. שווה את זה.',fx:{m:-3,t:15,f:14,c:12,r:12,mo:11},r:'החדר מתפוצץ מאנרגיה והקבוצה רצה לפלייאין. היציע חוזר, והעונה שנראתה אבודה מתהפכת.'},
   {b:'מבטיח בונוס קטן יותר, 1.5 מיליון, מהמועדון',s:'מחווה בלי להשתגע.',fx:{k:-1.5,t:11,f:11,c:10,r:10},r:'הבונוס הצנוע עובד. השחקנים מרגישים מוערכים והקבוצה מתחילה לנצח.'},
@@ -4727,6 +4727,100 @@ SCENARIOS = SCENARIOS.concat([
  ]}
 ]);
 
+/* ===== club-life beats: visa, arena, referees, tickets, youth,
+   agents, merch, season tickets and a former player — each tied
+   to the right month of the season (months: 0=Jan .. 11=Dec) ===== */
+SCENARIOS = SCENARIOS.concat([
+{id:'x-visa-foreign',ch:2,months:[7,8,9,10,11,0],who:'מנהל הקבוצה',role:'עם טלפון ממשרד הפנים',
+ title:'הוויזה של הזר החדש תקועה',
+ text:'הזר החדש כבר חתם, אבל הוויזה שלו תקועה בבירוקרטיה והוא לא יכול לשחק במשחקים הקרובים. {coach} צריך אותו על הפרקט, האוהדים כבר קנו חולצה עם השם שלו, והסוכן מאיים שהשחקן יברח לקבוצה אחרת באירופה אם זה לא ייפתר השבוע.',
+ c:[
+  {b:'עורך דין הגירה וטיפול מזורז: חצי מיליון מהקופה',s:'כסף קטן, פתרון מהיר.',fx:{k:-0.5,t:9,f:7,r:6,mo:5},morale:5,r:'הוויזה מאושרת תוך יומיים והזר עולה לפרקט במשחק הבא. האוהדים מריעים, {coach} נושם לרווחה, והבירוקרטיה הפסידה למכבי.'},
+  {b:'מפעיל קשרים במשרדי הממשלה בלי לשלם',s:'טלפונים, לא צ׳קים.',chance:52,fx:{t:8,f:6,r:7,c:5,mo:4},r:'הקשרים עובדים: האישור מגיע בלי שקל מהקופה, והזר משחק. בהנהלה לוחשים שאתה יודע לפתוח דלתות.',fxFail:{t:-7,f:-6,r:-5,mo:-5},moraleFail:-5,rFail:'הטלפונים לא עזרו והזר מפספס עוד משחקים. האוהדים שואלים איך מועדון כזה גדול נתקע על טופס.'},
+  {b:'מחכה בסבלנות להליך הרגיל',s:'בלי קיצורי דרך ובלי כסף.',fx:{t:-6,f:-5,r:3,l:4},r:'ההליך הרגיל לוקח שבועות. הזר יושב ביציע בחליפה, הקבוצה חסרה אותו, והיציע מתחיל לאבד סבלנות.'}
+ ]},
+{id:'x-arena-fault',ch:2,months:[8,9,10,11,0,1,2,3,4],who:'מהנדס ההיכל',role:'עם בשורה רעה לפני משחק בית',
+ title:'תקלת חשמל ופרקט בהיכל',
+ text:'שעות לפני משחק בית גדול, חלק מהתאורה בהיכל נפל וכתם רטיבות התגלה על הפרקט. היורוליג לא תאשר משחק ככה, האוהדים כבר בדרך, ו{coach} אומר שהשחקנים לא יכולים להתחמם בחושך.',
+ c:[
+  {b:'צוות חירום ותיקון מלא: מיליון מהקופה',s:'המשחק מתקיים, ההיכל בטוח.',fx:{k:-1,t:7,f:9,r:7,mo:5},r:'הצוות עובד כל הלילה, האורות חוזרים והפרקט יבש. המשחק מתקיים בהיכל מלא, והאוהדים אפילו לא יודעים כמה זה היה קרוב לביטול.'},
+  {b:'תיקון חלקי ודחיית פתיחת השערים',s:'זול יותר, אבל כולם מחכים בחוץ.',chance:55,fx:{k:-0.3,f:4,r:4,t:4},r:'התיקון החלקי מחזיק מעמד והמשחק מתקיים באיחור קטן. האוהדים סולחים כי ניצחתם, אבל בהנהלה רושמים: ההיכל צריך טיפול אמיתי.',fxFail:{k:-0.3,f:-9,r:-7,t:-5,mo:-6},rFail:'התאורה נופלת שוב באמצע הרבע השני והמשחק נעצר. הביזיון רץ בכל אירופה, והיורוליג דורשת דוח תוך שבוע.'},
+  {b:'מעביר את המשחק לאולם חלופי קטן',s:'בלי היכל, בלי אווירה, עם פיצוי לאוהדים.',fx:{k:-0.8,f:-10,r:-6,t:-5,mo:-5},r:'המשחק עובר לאולם קטן וקר, חצי מהאוהדים נשארים בחוץ, והקבוצה משחקת בלי הבית שלה. ככה לא נראה מועדון גדול.'}
+ ]},
+{id:'x-referee-appeal',ch:3,months:[9,10,11,0,1,2,3,4],who:'היועץ המשפטי של המועדון',role:'עם וידאו של המהלך האחרון',
+ title:'טעות שיפוט שעלתה במשחק',
+ text:'הווידאו ברור: השופטים פספסו עבירה גסה על הכוכב במהלך האחרון, ומכבי הפסידה בנקודה. אפשר להגיש ערעור רשמי ליורוליג עם הווידאו, לצאת נגד השיפוט בתקשורת, או לשתוק ולהתרכז במשחק הבא. {coach} רותח.',
+ c:[
+  {b:'ערעור רשמי עם וידאו וחוות דעת מומחה',s:'חצי מיליון מהקופה, סיכוי לתקדים.',chance:45,fx:{k:-0.5,l:10,r:8,f:9,c:6,mo:5},r:'היורוליג מודה בטעות ומפרסמת הבהרה לשופטים. התוצאה לא משתנה, אבל בפעם הבאה יחשבו פעמיים לפני שיפספסו עבירה כזאת על מכבי.',fxFail:{k:-0.5,l:-5,r:-5,f:-4},rFail:'הערעור נדחה בנימוס קר: ״החלטות שיפוט הן חלק מהמשחק״. הכסף יצא, והאוהדים כועסים כפליים.'},
+  {b:'מתקפה תקשורתית על השיפוט',s:'כותרות גדולות, סיכון לקנס.',chance:55,fx:{f:11,r:5,c:6,mo:6},r:'הכותרות עושות את העבודה: כולם מדברים על הטעות, והשופטים במשחק הבא זהירים מאוד. היציע מאוהב בבעלים שנלחם בשביל הקבוצה.',fxFail:{k:-0.4,f:-5,r:-8,mo:-4},rFail:'היורוליג קונסת את המועדון על הביקורת והתקשורת קוראת לך בכיין. הפסדת משחק, כסף וכבוד באותו שבוע.'},
+  {b:'שותק: ״לא בוכים על שיפוט במכבי״',s:'קלאסה של מועדון גדול.',fx:{r:7,t:5,f:-3,mo:2},r:'השקט שלך מרשים את אירופה: מכבי גדולה מטעות שיפוט אחת. חלק מהאוהדים רצו מלחמה, אבל השחקנים קיבלו מסר של ביטחון.'}
+ ]},
+{id:'x-fake-tickets',ch:2,months:[9,10,11,0,1,2,3],who:'מנהל האבטחה',role:'עם ערימת כרטיסים מזויפים',
+ title:'כרטיסים מזויפים לדרבי',
+ text:'מאות כרטיסים מזויפים לדרבי מסתובבים ברשתות, ואוהדים תמימים שילמו עליהם מאות שקלים. ביום המשחק הם יגיעו לשערים ויגלו שהכרטיס לא שווה כלום — מול המצלמות. המשטרה מבקשת שיתוף פעולה, והאוהדים מחכים לשמוע אותך.',
+ c:[
+  {b:'מממן מהכיס בדיקות וביטול כרטיסים מזויפים',s:'מיליון אישי, אוהדים מוגנים.',fx:{m:-1,f:13,r:9,c:6,mo:6},r:'המערכת מזהה את הזיופים מראש, האוהדים מקבלים הודעה בזמן, והמשטרה תופסת את הרשת. ביום הדרבי השערים רגועים — והיציע זוכר מי שמר עליו.'},
+  {b:'אזהרה פומבית וקו חם לאוהדים',s:'בלי כסף גדול, עם מסר ברור.',chance:58,fx:{f:9,r:7,mo:4},r:'האזהרה מגיעה לרוב האוהדים בזמן והנזק קטן. התקשורת משבחת את האחריות, והזייפנים מאבדים את השוק.',fxFail:{f:-9,r:-6,mo:-5},rFail:'האזהרה הגיעה מאוחר: מאות אוהדים נתקעו בשערים עם כרטיסים מזויפים, והתמונות של ילדים בוכים מחוץ להיכל רצות בכל מקום.'},
+  {b:'שותק: ״זו בעיה של המשטרה״',s:'לא הבעיה שלך, עד שהיא כן.',fx:{f:-12,r:-8,c:3},r:'ביום הדרבי השערים מתפוצצים מאוהדים עם כרטיסים מזויפים, והכותרות שואלות איפה הייתה ההנהלה. שתיקה עלתה לך ביוקר.'}
+ ]},
+{id:'x-away-fans-ban',ch:3,months:[9,10,11,0,1,2,3,4,5],who:'היועץ המשפטי של המועדון',role:'עם מכתב מהליגה',
+ title:'עונש: בלי קהל חוץ',
+ text:'בעקבות אירועי הקהל במשחק החוץ האחרון, הליגה מענישה את מכבי: שלושה משחקי חוץ בלי אוהדים צהובים ביציע. האוהדים זועמים ודורשים ערעור, הליגה מזהירה שערעור כושל יכפיל את העונש, ו{coach} אומר שקהל חוץ שווה נקודות.',
+ c:[
+  {b:'מערער עם עורך דין ותיעוד מלא',s:'חצי מיליון מהקופה, סיכוי לבטל.',chance:48,fx:{k:-0.5,f:11,r:7,l:8,c:6,mo:5},r:'הערעור מתקבל והעונש מבוטל: האוהדים נוסעים למשחק החוץ הבא ושרים את השם שלך כל הדרך. ניצחון משפטי ויציעי.',fxFail:{k:-0.5,f:-8,r:-6,mo:-6},rFail:'הערעור נדחה והעונש מוכפל: שישה משחקי חוץ בלי קהל. האוהדים כועסים על הליגה — וגם על ההימור שלך.'},
+  {b:'מקבל את העונש ומפצה את האוהדים',s:'הקרנות משחקים בהיכל, על חשבון המועדון.',fx:{k:-0.6,f:8,r:6,t:3,mo:3},r:'המועדון פותח את ההיכל לצפייה משותפת במשחקי החוץ, והאוהדים הופכים את העונש לחגיגה צהובה. הליגה רושמת התנהגות למופת.'},
+  {b:'תוקף את הליגה בתקשורת',s:'מלחמה פתוחה על היציע.',chance:50,fx:{f:12,c:7,mo:6,r:3},r:'הלחץ הציבורי עובד והליגה מקצרת את העונש למשחק אחד. היציע רואה בעלים שנלחם בשבילו עד הסוף.',fxFail:{k:-0.5,f:-6,r:-8,mo:-5},rFail:'הליגה לא מתקפלת ומוסיפה קנס על הביקורת. העונש נשאר, הכסף יצא, והאוהדים עדיין בבית.'}
+ ]},
+{id:'x-youth-national',ch:2,months:[4,5,6,7],who:'מנהל האקדמיה',role:'עם הזמנה מהנבחרת',
+ title:'שחקן הנוער זומן לנבחרת',
+ text:'הכישרון בן ה־17 מהאקדמיה זומן לנבחרת הנוער לטורניר קיץ באירופה. זו גאווה ענקית למועדון ולמשפחה — אבל גם סיכון לפציעה, וסוכנים מכל אירופה יראו אותו שם. ההורים שואלים מה אתה ממליץ, והאוהדים כבר חולמים.',
+ c:[
+  {b:'משחרר בגאווה ומממן לו צוות ליווי אישי',s:'חצי מיליון מהכיס, הילד מוגן.',fx:{m:-0.5,f:12,r:9,t:6,v:6,mo:6},r:'הילד מככב בנבחרת, כל אירופה שואלת מאיזו אקדמיה הוא בא, והתשובה היא מכבי. המשפחה חותמת על חוזה ארוך מרוב הכרת תודה.'},
+  {b:'משחרר, אבל דורש ביטוח ובקרת עומסים',s:'גאווה עם אחריות.',fx:{f:8,r:8,t:5,l:5,mo:4},r:'הנבחרת מקבלת את התנאים, הילד משחק דקות מבוקרות וחוזר בריא ובטוח בעצמו. ניהול חכם של נכס צעיר.'},
+  {b:'מסרב לשחרר: ״הוא צריך להתרכז במכבי״',s:'מגן על הנכס, שובר לב של ילד.',fx:{t:3,f:-11,r:-8,c:4,mo:-4},r:'הילד נשאר בבית ורואה את חבריו בנבחרת בטלוויזיה. האוהדים והמשפחה לא סולחים, והסוכנים לוחשים לו שמכבי חוסמת אותו.'}
+ ]},
+{id:'x-agent-commission',ch:3,months:[6,7,8,11,0],who:'המנכ״ל הכספי של המועדון',role:'עם חשבונית של סוכן',
+ title:'עמלת הסוכן התנפחה',
+ text:'הסוכן שהביא את הזר החדש דורש עמלה כפולה ממה שסוכם: ״בלי זה, השחקן לא חותם על הארכה והולך בקיץ״. החוזה המקורי לצידך, אבל הסוכן מחזיק בעוד שלושה שחקנים שמכבי רוצה בעתיד.',
+ c:[
+  {b:'משלם את העמלה המלאה: 2 מיליון מהקופה',s:'שקט עכשיו, תקדים רע אחר כך.',fx:{k:-2,t:7,f:4,r:3,mo:3},r:'הסוכן מרוצה, השחקן מאריך חוזה, והקיץ רגוע. אבל כל סוכן באירופה שמע שמכבי משלמת כפול כשמאיימים עליה.'},
+  {b:'עומד על החוזה המקורי, בלי שקל נוסף',s:'עיקרון ששווה כסף בעתיד.',chance:55,fx:{l:9,r:9,c:8,f:7,mo:5},r:'הסוכן מתקפל מול החוזה החתום והשחקן מאריך בכל זאת. המסר לאירופה ברור: במכבי חוזים מכבדים, גם סוכנים.',fxFail:{t:-8,f:-7,r:-5,mo:-6},moraleFail:-6,rFail:'הסוכן עומד במילה שלו והשחקן מסרב להאריך. בקיץ תצטרך למצוא מחליף — והאוהדים ישאלו למה לא שילמת.'},
+  {b:'פשרה: חצי עמלה ובונוס על תארים',s:'כולם יורדים מהעץ בכבוד.',fx:{k:-1,t:6,f:6,r:6,mo:4},r:'הפשרה סוגרת את הסיפור: הסוכן קיבל משהו, אתה שמרת על העיקרון, והשחקן נשאר עם מוטיבציה להביא גביעים.'}
+ ]},
+{id:'x-merch-derby',ch:2,months:[9,10,11,0,1,2,3,4],who:'מנהלת חנות המועדון',role:'עם מדפים ריקים לפני דרבי',
+ title:'המרצ׳נדייז נגמר לפני הדרבי',
+ text:'החולצות הצהובות נחטפו מהמדפים שבוע לפני הדרבי, והחנות ריקה. הספק יכול להביא משלוח חירום תוך יומיים — במחיר כפול. האוהדים כועסים ברשתות: ״איך אין חולצות לפני דרבי?״',
+ c:[
+  {b:'משלוח חירום במחיר כפול: מיליון מהקופה',s:'מדפים מלאים, יציע צהוב.',fx:{k:-1,f:12,r:7,mo:6,v:4},r:'המשלוח מגיע בזמן והחנות מפוצצת ביום הדרבי. ההיכל כולו צהוב, המכירות שוברות שיא, והאוהדים סולחים על הכול.'},
+  {b:'מוכר חולצות רטרו מהמחסן במבצע דרבי',s:'הופכים מחסור לחגיגה.',chance:57,fx:{k:1.5,f:11,r:8,mo:6,v:5},r:'הרטרו מתפוצץ: אוהדים קונים חולצות היסטוריות, הקופה מתמלאת, והדרבי נראה כמו מסע בזמן צהוב. גאונות שיווקית מתוך משבר.',fxFail:{f:-8,r:-5,mo:-4},rFail:'האוהדים לא קונים את הרטרו ורוצים את החולצה של העונה. המדפים נשארים ריקים והכעס ברשתות גדל.'},
+  {b:'מתנצל ומבטיח מלאי כפול בעונה הבאה',s:'בלי כסף, עם הרבה כעס ביציע.',fx:{f:-10,r:-6,c:2},r:'ההתנצלות לא מרגיעה אף אחד: ביום הדרבי חצי יציע בלי חולצה צהובה חדשה, והתמונות מספרות את הסיפור.'}
+ ]},
+{id:'x-season-ticket-sellout',ch:2,months:[5,6,7,8],who:'מנהל הכרטיסים',role:'עם חדשות טובות ובעיה',
+ title:'סולד־אאוט מנויים',
+ text:'כל המנויים לעונה הבאה נמכרו תוך שבוע — ההיכל מלא לפני שהעונה התחילה. אבל אלפי אוהדים נשארו בלי מנוי ודורשים פתרון, ומישהו בהנהלה לוחש: ״עכשיו אפשר להעלות מחירים״. היציע מחכה לראות מי אתה.',
+ c:[
+  {b:'מקפיא מחירים ופותח רשימת המתנה הוגנת',s:'האוהדים לפני הכסף.',fx:{f:14,r:10,mo:7,c:6,v:5},r:'ההקפאה הופכת אותך לגיבור היציע: ״סוף סוף בעלים שלא סוחט אותנו״. רשימת ההמתנה מסודרת, והאמון במועדון בשיא.'},
+  {b:'מעלה מחירי מנויים ב־15% כשהביקוש בשיא',s:'3 מיליון נוספים לקופה, כעס ביציע.',fx:{k:3,f:-12,r:-6,mo:-4,v:4},r:'הכסף נכנס וההיכל עדיין מלא, אבל האוהדים מרגישים שסחטו אותם ברגע הכי יפה. השלט הבא ביציע כבר מוכן.'},
+  {b:'שומר מקומות למשפחות וסטודנטים במחיר מוזל',s:'מיליון מהקופה, דור חדש ביציע.',fx:{k:-1,f:13,r:9,mo:6,t:4},r:'ילדים וסטודנטים ממלאים את היציעים הזולים והאווירה מטורפת. בנית קהל לעשרים שנה — והאוהדים הוותיקים מוחאים כפיים.'}
+ ]},
+{id:'x-former-youth-coach',ch:3,who:'מנהל האקדמיה',role:'עם רעיון מהלב',
+ title:'שחקן עבר כמאמן נוער',
+ text:'אחד האהובים על היציע, שפרש לפני שנתיים, רוצה לחזור למכבי כמאמן במחלקת הנוער. הילדים מעריצים אותו, ההורים מתרגשים — אבל הוא מעולם לא אימן, ומאמני הנוער הוותיקים חוששים שידלגו מעליהם בשביל שם גדול.',
+ c:[
+  {b:'ממנה אותו למאמן נוער עם מנטור ותיק לצידו',s:'חצי מיליון מהקופה, לב וניסיון ביחד.',fx:{k:-0.5,f:13,r:9,t:7,mo:7,v:5},r:'הילדים מתאמנים עם האליל שלהם, המנטור הוותיק שומר על המקצועיות, והאקדמיה הופכת למקום שכל ילד בארץ חולם להגיע אליו.'},
+  {b:'תפקיד שגריר ומנטור, בלי אחריות מקצועית',s:'הלב בבית, הסדר נשמר.',fx:{f:10,r:8,t:4,mo:5},r:'הוא מגיע לאימונים, מדבר עם הילדים ומחבר אותם לסמל — בלי לדרוך על המאמנים. כולם מרוויחים, והיציע שמח לראות אותו בבית.'},
+  {b:'מסרב: ״נוער זה מקצוע, לא נוסטלגיה״',s:'קר ומקצועי, וכואב ליציע.',fx:{f:-11,r:-7,c:4,mo:-4},r:'הסירוב עושה כותרות קשות והוא הולך לאמן נוער בקבוצה אחרת. כשהילדים שלו ינצחו את מכבי בדרבי הנוער, היציע יזכור.'}
+ ]},
+{id:'x-quiet-month',ch:3,repeat:true,who:'היועץ שלך',role:'בחודש שקט יחסית',
+ title:'חודש שקט במכבי',
+ text:'אין כותרות ענקיות החודש: הקבוצה מתאמנת, הבעלות מתקדמת לאט, והאוהדים מחכים לראות לאן אתה לוקח את המועדון. לפעמים דווקא בחודש שקט בונים את העתיד.',
+ c:[
+  {b:'משקיע זמן באוהדים ובקהילה',s:'בונה אמון לטווח ארוך.',fx:{f:6,r:5,mo:3},r:'מפגשים עם אוהדים, ביקור באקדמיה, שיחה עם ותיקי היציע. בלי כותרות — אבל האמון בך גדל בשקט.'},
+  {b:'עובד על תוכנית ארוכת טווח למועדון',s:'סגל, תקציב, נוער — הכול על הנייר.',fx:{c:5,l:4,r:4,t:3},r:'התוכנית מתגבשת והצוות יודע לאן הולכים. בעלים רציני נמדד גם בחודשים השקטים.'},
+  {b:'נח ונותן למערכת לעבוד',s:'לפעמים לא לגעת זה המהלך הנכון.',fx:{r:3,mo:2},r:'החודש עובר בשקט והמערכת מתייצבת. לא כל חודש צריך מהפכה.'}
+ ]}
+]);
+
 var CAMPS = [
   {id:'rec', name:'משפחת רקנאטי', stake:50.5, money:420, rival:'דיץ׳', desc:'יש לך רוב וקופה של 420 מיליון דולר, אבל כולם תוקפים אותך. תגן על השליטה.',
    stats:{control:64, fans:30, legal:56, rep:52, team:58}},
@@ -5206,7 +5300,10 @@ var BOARD_SCENARIOS = {
   'derby-away-allocation':1, 'monthly-mvp':1,
   'main-sponsor-switch':1, 'euro-ticket-pricing':1,
   'star-nba-exit':1, 'china-offer':1, 'arena-renovation':1,
-  'preseason-camp':1, 'former-player-return':1
+  'preseason-camp':1, 'former-player-return':1,
+  'x-visa-foreign':1, 'x-arena-fault':1, 'x-referee-appeal':1,
+  'x-away-fans-ban':1, 'x-agent-commission':1, 'x-merch-derby':1,
+  'x-season-ticket-sellout':1, 'x-former-youth-coach':1
 };
 /* arbitration-process beats (hiring lawyers, filings, discovery,
    hearings): once the ruling has landed — suddenly or on schedule —
@@ -5275,6 +5372,8 @@ function isAsh9Choice(scenarioId, choice){
    the Ashkenazi package is once per career, and nobody can sell
    (or give away) a stake they do not hold */
 function choiceBlock(scenarioId, choice){
+  if (game.stake >= 99.95 && choice.fx && choice.fx.s > 0)
+    return 'כבר יש לך 100% מהמועדון';
   if (game.ashkenazi9 && isAsh9Choice(scenarioId, choice))
     return 'כבר קנית את ה־9% של אשכנזי בקריירה הזו';
   /* a purchase with nothing left to buy is not blocked (that would
@@ -5328,6 +5427,11 @@ function setCoach(kind){
   if (!COACH_KINDS[kind] || co.kind === kind){ co.ultimatum = 0; return co; }
   co.kind = kind; co.name = COACH_KINDS[kind];
   co.since = game.round; co.ultimatum = 0;
+  /* a GM appointed above the old coach is not automatically the
+     new coach's boss: the seat above the sideline is decided again */
+  co.gm = false;
+  if (game.used) delete game.used['coach-gm-above'];
+  if (game.onceUsed) delete game.onceUsed['coach-gm-above'];
   game.coachChanges = (game.coachChanges || 0) + 1;
   return co;
 }
@@ -5369,9 +5473,13 @@ function queueCoachBeat(finishedRound, winRate, games){
   var pool = SCENARIOS.filter(function(x){
     return x.coachBeat === want && !x.chain && !(game.used && game.used[x.id]);
   });
+  if (!pool.length)
+    pool = SCENARIOS.filter(function(x){
+      return x.coachBeat === want && !x.chain; });
   if (!pool.length) return;
   var pick = weightedPick(pool, function(x){
     return recentWeight(x.id, recentList()); });
+  if (game.used) delete game.used[pick.id];
   game.chainQueue.push(pick.id);
   game.lastCoachRound = finishedRound;
 }
@@ -5386,9 +5494,33 @@ var OWNER_KEYS = ['rec','deitz','miz','lev','ash','dormant','other','player'];
 function playerOwnerKey(){
   return ['rec','deitz','miz','lev'].indexOf(game.campId) >= 0 ? game.campId : 'player';
 }
+var OWNER_NAMES = {rec:'רקנאטי', deitz:'דיץ׳', miz:'שמעון מזרחי',
+                   lev:'ג׳ייסון לוין', ash:'בן אשכנזי',
+                   other:'הקרנות והבעלים הקטנים'};
 function rivalOwnerKey(){
-  return {rec:'deitz', deitz:'rec', miz:'deitz', lev:'deitz',
-          sht:'rec', fed:'rec', ext:'rec'}[game.campId] || 'rec';
+  var base = {rec:'deitz', deitz:'rec', miz:'deitz', lev:'deitz',
+              sht:'rec', fed:'rec', ext:'rec'}[game.campId] || 'rec';
+  if (!game || !game.owners) return base;
+  var pk = playerOwnerKey();
+  if (base !== pk && (game.owners[base] || 0) > 0.05) return base;
+  /* the old rival sold everything: whoever still holds the biggest
+     package is the rival now — a 0% owner attacks nobody */
+  var best = null;
+  ['rec','deitz','miz','lev','other'].forEach(function(k){
+    if (k === pk || (game.owners[k] || 0) <= 0.05) return;
+    if (!best || game.owners[k] > game.owners[best]) best = k;
+  });
+  return best || base;
+}
+function refreshRival(){
+  if (!game || !game.owners) return;
+  var base = {rec:'deitz', deitz:'rec', miz:'deitz', lev:'deitz',
+              sht:'rec', fed:'rec', ext:'rec'}[game.campId] || 'rec';
+  if ((game.owners[base] || 0) > 0.05 && game.campId !== 'ext' &&
+      !game.isCustom) return;
+  var rk = rivalOwnerKey();
+  if (rk === base && (game.owners[base] || 0) > 0.05) return;
+  if ((game.owners[rk] || 0) > 0.05) game.rival = OWNER_NAMES[rk];
 }
 function round2(v){ return Math.round(v * 100) / 100; }
 function initialOwners(){
@@ -5641,7 +5773,292 @@ function canStartWar(){
       game.round - (game.lastWarRound || 0) < 12) return false;
   return true;
 }
+
+/* ----- the club remembers: one main sponsor, one arena plan, a
+   captain, a star and Yam Madar — each with a contract that ends.
+   Decisions set this state, and scenarios that no longer fit it
+   (a second main sponsor, selling the arena name twice, a sold
+   star asking for a contract, Yam years after he left) are never
+   drawn again. ----- */
+function monthOfRound(round){ return (11 + ((round || 1) - 1)) % 12; }
+function ensureWorld(){
+  if (!game) return null;
+  if (!game.world || typeof game.world !== 'object'){
+    var r = game.round || 1;
+    var log = Array.isArray(game.log) ? game.log.join('\n') : '';
+    game.world = {
+      sponsor: {name:'הספונסר הראשי הנוכחי', until: Math.max(7, r + 2)},
+      arena: {plan:'none', namingUntil:0, leaseUntil:0, renovatedUntil:0},
+      captain: {inClub:true, until: r + 18},
+      star: {inClub:true, until: r + 18},
+      yam: {inClub: r <= 31, until: 31},
+      youthCoach: false
+    };
+    /* a career saved before this state existed: infer what already
+       happened from the decision log, so nobody signs twice */
+    if (/מוכר את השם ב־12 מיליון/.test(log))
+      game.world.arena.namingUntil = r + 120;
+    if (/נותן לו ללכת: צריך דם חדש|נותן לו ללכת בקיץ/.test(log))
+      game.world.captain.inClub = false;
+    if (/מוכר אותו עכשיו ב־18 מיליון|מוכר ב־7 מיליון ומביא מחליף|מוכר אותו עכשיו ב־5 מיליון/.test(log))
+      game.world.star.inClub = false;
+    if (/חותם עם הבנק|חותם עם ההייטק|חותם ומבטיח שקט|חותם על 20 מיליון|חותם על החסות ומזרים/.test(log))
+      game.world.sponsor = {name:'הספונסר הראשי', until: r + 24};
+    if (/מכריז על ההיכל ומתחיל לתכנן|חותם על תוכנית ההיכל החדש/.test(log))
+      game.world.arena.plan = 'planning';
+  }
+  var w = game.world;
+  if (!w.arena) w.arena = {plan:'none', namingUntil:0, leaseUntil:0, renovatedUntil:0};
+  ['captain','star','yam'].forEach(function(k){
+    if (!w[k]) w[k] = {inClub:true, until:(game.round || 1) + 18};
+  });
+  return w;
+}
+var MAIN_SPONSOR_SCENARIOS = {
+  'sponsor-early':1, 'sponsor-crypto':1, 'chain-sponsor-sign':1,
+  'sht-sponsor-rapyd':1, 'fed-sponsor-return':1, 'main-sponsor-switch':1
+};
+var CAPTAIN_SCENARIOS = {'x-player-captain':1, 'captain-contract':1};
+var STAR_SCENARIOS = {
+  'chain-star-sign':1, 'chain-star-agent':1, 'china-offer':1,
+  'china-offer-outsider':1, 'star-nba-exit':1
+};
+var YAM_SCENARIOS = {
+  'sht-yam-text':1, 'x-sht-yam-extend':1, 'x-sht-yam-agent':1
+};
+function scenarioWorldOk(s){
+  var w = ensureWorld(); if (!w) return true;
+  var r = game.round || 1;
+  /* one main sponsor at a time: a new main-sponsor deal is only
+     discussed when there is none, or the current one is expiring */
+  if (w.sponsor && w.sponsor.until <= r) w.sponsor = null;
+  if (MAIN_SPONSOR_SCENARIOS[s.id] && w.sponsor && w.sponsor.until - r > 2)
+    return false;
+  if (s.id === 'arena-naming' && w.arena.namingUntil > r) return false;
+  if ((s.id === 'arena-dream' || s.id === 'sht-city-arena') &&
+      ['planning','approved','building'].indexOf(w.arena.plan) >= 0)
+    return false;
+  if ((s.id === 'chain-arena-approve' || s.id === 'chain-arena-freeze') &&
+      ['planning','approved','building'].indexOf(w.arena.plan) < 0)
+    return false;
+  if (s.id === 'city-hall' && w.arena.leaseUntil > r) return false;
+  if (s.id === 'arena-renovation' &&
+      (w.arena.renovatedUntil > r || w.arena.plan === 'building'))
+    return false;
+  if (s.id === 'x-arena-fault'){
+    var cb = ensureClubBudget();
+    if (cb.securityMonths > 0 || cb.euroReturn > 0) return false;
+  }
+  if (CAPTAIN_SCENARIOS[s.id] && (!w.captain.inClub || r > w.captain.until)) return false;
+  if (STAR_SCENARIOS[s.id] && (!w.star.inClub || r > w.star.until)) return false;
+  if (YAM_SCENARIOS[s.id] && (!w.yam.inClub || r > w.yam.until)) return false;
+  if (s.id === 'x-former-youth-coach' && w.youthCoach) return false;
+  /* the GM seat: no GM above the coach, no GM presenting a squad
+     plan; a GM already appointed is not appointed again */
+  if (s.id === 'gm-decision' && !ensureCoach().gm) return false;
+  if (s.id === 'coach-gm-above' && ensureCoach().gm) return false;
+  /* an extension race only for a coach who has actually coached */
+  if ((s.id === 'coach-extension-race' || s.id === 'coach-raise-demand') &&
+      r - (ensureCoach().since || 1) < 3) return false;
+  /* covering the injured star only while he is really out */
+  if ((s.id === 'star-injury' || s.id === 'star-injury-outsider') &&
+      !starInjuryNow()) return false;
+  return true;
+}
+var SEASON_ONLY_SCENARIOS = {
+  'derby':1, 'championship-bonus':1, 'injury-crisis':1,
+  'euro-double-week':1, 'monthly-mvp':1, 'derby-away-allocation':1,
+  'euro-ticket-pricing':1, 'cup-trap':1, 'euroleague-run':1,
+  'x-players-playin':1, 'x-euro-schedule':1, 'star-injury':1,
+  'star-injury-outsider':1, 'china-offer':1, 'china-offer-outsider':1,
+  'fans-away-bus':1, 'youth-derby-star':1
+};
+function scenarioTimingOk(s){
+  var m = monthOfRound(game.round);
+  if (s.months && s.months.indexOf(m) < 0) return false;
+  var offseason = (m === 6 || m === 7); /* July-August: no season beats */
+  if (offseason && (SEASON_ONLY_SCENARIOS[s.id] || s.coachBeat)) return false;
+  if (s.id === 'preseason-camp' && m !== 7 && m !== 8) return false;
+  if (s.id === 'x-players-playin' && m !== 3 && m !== 4) return false;
+  if (s.id === 'cup-trap' && m !== 0 && m !== 1) return false;
+  if (s.id === 'main-sponsor-switch'){
+    var w = ensureWorld();
+    var expiring = !w.sponsor || w.sponsor.until - game.round <= 2;
+    if (!expiring) return false;
+    if ([4,5,6,7,8].indexOf(m) < 0 && w.sponsor) return false;
+  }
+  return true;
+}
+function scenarioOwnerOk(s){
+  ensureOwners();
+  var pk = playerOwnerKey();
+  var exceptions = {'sht-arb-mizrahi-witness':1, 'sht-arb-deitz-witness':1,
+    'sht-arb-levin-docs':1, 'fed-arbitration-witness':1,
+    'sht-arb-yam':1, 'x-media-foreign':1};
+  if (exceptions[s.id]) return true;
+  var keys = [];
+  if (/^(rec-|x-rec-|chain-rec-)/.test(s.id)) keys.push('rec');
+  if (/^(deitz-|x-deitz-|chain-deitz-)/.test(s.id)) keys.push('deitz');
+  if (/^(miz-|x-miz-|chain-miz-)/.test(s.id)) keys.push('miz');
+  if (/^(lev-|x-lev-|chain-lev-)/.test(s.id)) keys.push('lev');
+  if (['recanati-meeting','sht-buy-recanati','bmby','bmby-mediator',
+       'sht-bmby','ext-bmby','fed-bmby','chain-sht-vip-back']
+      .indexOf(s.id) >= 0) keys.push('rec');
+  if (s.id === 'bmby-rec') keys.push('deitz');
+  if (s.id === 'levin-mystery' || s.id === 'ext-levin-stake') keys.push('lev');
+  if (s.id === 'mizrahi-legacy') keys.push('miz');
+  [['רקנאטי','rec'],['דיץ','deitz'],['מזרחי','miz'],['לוין','lev']]
+    .forEach(function(pair){
+      if (s.who && s.who.indexOf(pair[0]) >= 0) keys.push(pair[1]);
+    });
+  for (var i = 0; i < keys.length; i++){
+    var k = keys[i];
+    if (k !== pk && (game.owners[k] || 0) <= 0.05) return false;
+  }
+  /* a named package can only be sold by whoever still holds it */
+  var seller = {'rec-decides-sell':'rec', 'deitz-decides-sell':'deitz',
+                'miz-decides-sell':'miz', 'lev-decides-exit':'lev'}[s.id];
+  if (seller && OFFER_PACKAGES[s.id] &&
+      (game.owners[seller] || 0) < OFFER_PACKAGES[s.id].stake - 0.01)
+    return false;
+  if (s.id === 'ashkenazi-offer' && (game.owners.dormant || 0) < 8.5)
+    return false;
+  if (s.id === 'sht-ashkenazi-1pct' && (game.owners.ash || 0) < 0.95)
+    return false;
+  if (s.id === 'owner-sells-to-outsider' &&
+      availableStake('active') < 10) return false;
+  return true;
+}
+function isRepeatableScenario(s){
+  return !!(s.repeat || s.rofr || s.offer || s.coachBeat ||
+    s.id === 'war-belgrade' || s.id === 'war-belgrade-outsider' ||
+    ROFR_SETTLE[s.id]);
+}
+/* what a decision does to the club's memory: sponsor, arena,
+   captain, star, Yam — applied once, on the outcome that happened */
+function applyWorldEffect(scenarioId, idx, dealLive){
+  var w = ensureWorld(); if (!w || idx == null) return '';
+  var r = game.round || 1, note = '';
+  function sponsor(name, months){
+    w.sponsor = {name:name, until:r + months};
+    note = ' הספונסר הראשי של מכבי עכשיו: ' + name + ', עד ' +
+      dateLabel(r + months) + '. עד אז לא חותמים ספונסר ראשי נוסף.';
+  }
+  if (!dealLive){
+    if (scenarioId === 'captain-contract' && idx === 2)
+      w.captain.inClub = false;
+    if (scenarioId === 'main-sponsor-switch' && idx === 2) w.sponsor = null;
+    if (scenarioId === 'sponsor-crypto' && idx === 0)
+      w.sponsor = null; /* the crypto sponsor collapsed */
+    return note;
+  }
+  var key = scenarioId + ':' + idx;
+  var fxMap = {
+    'sponsor-early:0': function(){ sponsor('חברת ההייטק', 36); },
+    'sponsor-early:2': function(){ sponsor('חברת ההייטק', 36); },
+    'chain-sponsor-sign:0': function(){ sponsor('חברת ההייטק', 36); },
+    'chain-sponsor-sign:1': function(){ sponsor('חברת ההייטק', 36); },
+    'sht-sponsor-rapyd:0': function(){ sponsor('Rapyd', 36); },
+    'fed-sponsor-return:0': function(){ sponsor('הספונסר הוותיק', 24); },
+    'sponsor-crypto:0': function(){ sponsor('חברת הקריפטו', 24); },
+    'sponsor-crypto:1': function(){ sponsor('חברת הקריפטו', 24); },
+    'main-sponsor-switch:0': function(){ sponsor('הבנק', 36); },
+    'main-sponsor-switch:1': function(){ sponsor('חברת ההייטק', 36); },
+    'main-sponsor-switch:2': function(){ sponsor('הבנק', 36); },
+    'arena-dream:0': function(){ w.arena.plan = 'planning';
+      note = ' תוכנית ההיכל החדש נרשמה: מעכשיו זה פרויקט אחד שמתקדם, לא חלום שמכריזים עליו שוב.'; },
+    'arena-dream:1': function(){ if (w.arena.plan === 'none') w.arena.plan = 'promised'; },
+    'sht-city-arena:0': function(){ w.arena.plan = 'planning';
+      note = ' תוכנית ההיכל החדש נרשמה מול העירייה.'; },
+    'chain-arena-approve:0': function(){ w.arena.plan = 'approved'; },
+    'chain-arena-approve:1': function(){ w.arena.plan = 'approved'; },
+    'chain-arena-approve:2': function(){ w.arena.plan = 'approved'; },
+    'chain-arena-freeze:0': function(){ w.arena.plan = 'building';
+      note = ' ההיכל החדש יצא לדרך: הדחפורים על הקרקע.'; },
+    'chain-arena-freeze:2': function(){ w.arena.plan = 'building';
+      note = ' ההיכל החדש, בגרסה המצומצמת, יצא לדרך.'; },
+    'arena-naming:0': function(){ w.arena.namingUntil = r + 120;
+      note = ' שם ההיכל מכור לעשר שנים: לא מוכרים אותו שוב.'; },
+    'arena-naming:2': function(){ w.arena.namingUntil = Math.max(w.arena.namingUntil, r + 36); },
+    'city-hall:0': function(){ w.arena.leaseUntil = r + 240;
+      note = ' חוזה ההיכל עם העירייה סגור ל־20 שנה.'; },
+    'city-hall:1': function(){ w.arena.leaseUntil = r + 240; },
+    'arena-renovation:0': function(){ w.arena.renovatedUntil = r + 60;
+      note = ' ההיכל שופץ: לא משפצים אותו שוב בשנים הקרובות.'; },
+    'arena-renovation:1': function(){ w.arena.renovatedUntil = r + 36; },
+    'x-player-captain:0': function(){ w.captain.inClub = true; w.captain.until = r + 24;
+      note = ' חוזה הקפטן הוארך עד ' + dateLabel(r + 24) + '.'; },
+    'x-player-captain:1': function(){ w.captain.inClub = true; w.captain.until = r + 12; },
+    'x-player-captain:2': function(){ w.captain.inClub = false;
+      note = ' הקפטן עזב את מכבי: הוא לא יחזור לבקש חוזה.'; },
+    'captain-contract:0': function(){ w.captain.inClub = true; w.captain.until = r + 24;
+      note = ' חוזה הקפטן הוארך עד ' + dateLabel(r + 24) + '.'; },
+    'captain-contract:1': function(){ w.captain.inClub = true; w.captain.until = r + 24; },
+    'captain-contract:2': function(){ w.captain.inClub = false;
+      note = ' הקפטן יעזוב בקיץ: הוא לא יחזור לבקש חוזה.'; },
+    'star-signing:0': function(){ w.star.inClub = true; w.star.until = r + 36;
+      note = ' הכוכב החדש חתום במכבי עד ' + dateLabel(r + 36) + '.'; },
+    'star-signing:1': function(){ w.star.inClub = true; w.star.until = r + 36; },
+    'chain-star-agent:0': function(){ w.star.inClub = true; w.star.until = r + 36; },
+    'chain-star-agent:1': function(){ w.star.inClub = false;
+      note = ' הכוכב נמכר ועזב: הוא לא יחזור לבקש חוזה.'; },
+    'china-offer:1': function(){ w.star.inClub = false;
+      note = ' הזר הבכיר נמכר לסין ועזב את מכבי.'; },
+    'china-offer:0': function(){ w.star.until = Math.max(w.star.until, r + 12); },
+    'china-offer:2': function(){ w.star.until = Math.max(w.star.until, r + 12); },
+    'star-nba-exit:0': function(){ w.star.inClub = true; w.star.until = r + 24; },
+    'star-nba-exit:1': function(){ w.star.inClub = true; w.star.until = r + 36; },
+    'star-nba-exit:2': function(){ w.star.inClub = false;
+      note = ' הכוכב נמכר ועזב: הוא לא יחזור לבקש חוזה.'; },
+    'sht-yam-text:0': function(){ w.yam.inClub = true; w.yam.until = r + 36;
+      note = ' ים מדר האריך חוזה עד ' + dateLabel(r + 36) + '.'; },
+    'x-sht-yam-extend:0': function(){ w.yam.inClub = true; w.yam.until = r + 36;
+      note = ' ים מדר חתום במכבי עד ' + dateLabel(r + 36) + '.'; },
+    'x-sht-yam-extend:1': function(){ w.yam.inClub = true; w.yam.until = r + 36; },
+    'x-sht-yam-extend:2': function(){ w.yam.inClub = true; w.yam.until = r + 36; },
+    'x-former-youth-coach:0': function(){ w.youthCoach = true; },
+    'x-former-youth-coach:1': function(){ w.youthCoach = true; }
+  };
+  if (fxMap[key]) fxMap[key]();
+  return note;
+}
+/* contracts end: sponsor, captain, star and Yam leave when their
+   time is up and nobody renewed them */
+function expireWorld(finishedRound){
+  var w = ensureWorld(), news = [];
+  if (!w) return news;
+  if (w.sponsor && finishedRound >= w.sponsor.until){
+    news.push('החוזה של ' + w.sponsor.name + ' הסתיים: מכבי בלי ספונסר ראשי כרגע, והכנסות החסות יורדות עד שייחתם חדש.');
+    w.sponsor = null;
+  }
+  if (w.captain.inClub && finishedRound >= w.captain.until){
+    w.captain.inClub = false;
+    news.push('חוזה הקפטן הסתיים והוא עזב את מכבי. הלב של חדר ההלבשה עובר הלאה, והיציע נפרד ממנו בכבוד.');
+  }
+  if (w.star.inClub && finishedRound >= w.star.until){
+    w.star.inClub = false;
+    news.push('חוזה הכוכב הסתיים והוא עזב את מכבי. הסגל יצטרך כוכב חדש, והאוהדים מחכים לשם הבא.');
+  }
+  if (w.yam.inClub && finishedRound >= w.yam.until){
+    w.yam.inClub = false;
+    news.push('ים מדר סיים את החוזה שלו במכבי ועזב. פרק שהתחיל בעסקה של שטילמן נסגר, והיציע נפרד ממנו במחיאות כפיים.');
+  }
+  return news;
+}
+
 function eligible(s, ignoreUsed){
+  if (!scenarioWorldOk(s)) return false;
+  if (!scenarioTimingOk(s)) return false;
+  if (!scenarioOwnerOk(s)) return false;
+  /* at 100% there is nobody left to buy from and no window to open */
+  if (game.stake >= 99.95 && (s.rofr || s.offer ||
+      ['rec-decides-sell','deitz-decides-sell','miz-decides-sell',
+       'lev-decides-exit','owner-sells-to-outsider','comeback-after-exit']
+        .indexOf(s.id) >= 0)) return false;
+  /* one-time beats never come back in a long career, even after
+     the random deck runs out: onceUsed is never reset */
+  if (game.onceUsed && game.onceUsed[s.id] && !isRepeatableScenario(s))
+    return false;
   if (game.arbClosed && isArbProcess(s)) return false;
   /* Levin is recognised once, and never after a ruling against him */
   if (s.id === 'chain-lev-recognized' && (game.levRecognized || game.arbClosed))
@@ -5845,7 +6262,8 @@ function drawScenario(){
   /* a queued chain follow-up is next month's decision, ahead of the random
      pool (but after the fixed beats above, so it is deferred, never lost) */
   if (game.chainQueue && game.chainQueue.length){
-    while (game.chainQueue.length){
+    var chainTries = 0;
+    while (game.chainQueue.length && chainTries++ < 12){
       var chainId = game.chainQueue[0];
       var chainSc = SCENARIOS.filter(function(x){ return x.id === chainId; })[0];
       /* the star went down while the queue waited and the player's
@@ -5871,8 +6289,19 @@ function drawScenario(){
       if (chainSc && chainSc.when === 'euroReturn' && !inEuroReturn()){ game.chainQueue.shift(); continue; } /* already approved: no more convincing */
       if (chainSc && chainSc.rofr && game.buyOffer && !game.buyOffer.story &&
           round - game.buyOffer.round > 1){ game.chainQueue.shift(); continue; } /* the 30 days ran out */
+      /* the club moved on while the beat waited: a sold star, a
+         signed sponsor, an owner who sold everything — drop it */
+      if (chainSc && (!scenarioWorldOk(chainSc) || !scenarioOwnerOk(chainSc))){
+        game.chainQueue.shift(); continue; }
+      /* a season beat queued into the summer waits for the season,
+         it does not fire in July and it is not lost */
+      if (chainSc && !scenarioTimingOk(chainSc)){
+        game.chainQueue.push(game.chainQueue.shift());
+        if (chainTries >= game.chainQueue.length) break;
+        continue;
+      }
       game.chainQueue.shift();
-      if (chainSc && (!game.used[chainSc.id] || chainSc.repeat || ROFR_SETTLE[chainSc.id] ||
+      if (chainSc && (!game.used[chainSc.id] || isRepeatableScenario(chainSc) ||
           ((chainSc.id === 'war-belgrade' || chainSc.id === 'war-belgrade-outsider') && canStartWar()))) return chainSc;
     }
   }
@@ -5883,14 +6312,22 @@ function drawScenario(){
     });
   }
   var pool = poolNow();
+  if (!pool.length)
+    pool = SCENARIOS.filter(function(x){ return !x.special && x.when !== 'euroReturn' && eligible(x); });
   if (!pool.length){
-    /* long continue mode: reopen the deck, but not the last twelve seen */
+    /* a very long career: one-time beats stay retired forever.
+       Only recurring situations reopen — coach beats, refusal
+       windows, buy offers and the quiet-month beat — never a
+       story that already happened. */
     var keep = {};
     (game.historyIds || []).slice(-12).forEach(function(id){ keep[id] = true; });
-    game.used = keep;
-    pool = poolNow();
+    pool = SCENARIOS.filter(function(x){
+      return !x.special && !x.chain && isRepeatableScenario(x) &&
+        !keep[x.id] && eligible(x, true);
+    });
   }
-  if (!pool.length) pool = SCENARIOS.filter(function(x){ return !x.special && x.when !== 'euroReturn' && eligible(x); });
+  if (!pool.length)
+    pool = SCENARIOS.filter(function(x){ return x.id === 'x-quiet-month'; });
   return weightedPick(pool, function(x){
     var w = chapterWeight(x.ch, round);
     if (x.forCamp) w *= 2.2;
@@ -6102,7 +6539,7 @@ function variantChoice(choice, scenarioId, idx){
     }
     return out;
   }
-  var copy = {b: bake(choice.b), s: bake(choice.s),
+  var copy = {idx: idx, b: bake(choice.b), s: bake(choice.s),
               fx: dealFx(choice.fx, terms && terms.fx[idx]),
               r: bake(choice.r),
               next: choice.next, nextFail: choice.nextFail,
@@ -6120,7 +6557,11 @@ function variantChoice(choice, scenarioId, idx){
               personalDebtClear: choice.personalDebtClear,
               coach: choice.coach, coachFail: choice.coachFail,
               morale: choice.morale, moraleFail: choice.moraleFail,
-              ultimatum: choice.ultimatum, gm: choice.gm};
+              ultimatum: choice.ultimatum, gm: choice.gm,
+              mapOrg: choice.mapOrg, mapOrgFail: choice.mapOrgFail,
+              injuryCover: choice.injuryCover,
+              injuryCoverFail: choice.injuryCoverFail,
+              injuryShield: choice.injuryShield};
   if (choice.chance){
     /* the base chance is exact: only the difficulty level and the
        player's momentum move it, with no hidden random shift */
@@ -6148,6 +6589,12 @@ function showRound(scenarioId){
     var starAlt = s.id === 'star-injury' ? 'star-injury-outsider' : 'star-injury';
     s = SCENARIOS.filter(function(x){ return x.id === starAlt; })[0] || s;
   }
+  refreshRival();
+  if (scenarioId && game.phase === 'round' && !s.special &&
+      (!scenarioWorldOk(s) || !scenarioTimingOk(s) || !scenarioOwnerOk(s))){
+    delete game.used[s.id];
+    s = drawScenario();
+  }
   if (scenarioId && game.phase === 'round' &&
       ((s.minStake != null && !hasRofrRight()) ||
        (BOARD_SCENARIOS[s.id] && !isOfficialOwner()) ||
@@ -6169,6 +6616,8 @@ function showRound(scenarioId){
     s = drawScenario();
   }
   game.current = s; game.used[s.id] = true;
+  if (!game.onceUsed) game.onceUsed = {};
+  if (!isRepeatableScenario(s)) game.onceUsed[s.id] = true;
   if (s.rofr && game.buyOffer)
     game.rofrPkg = {stake: game.buyOffer.stake, price: game.buyOffer.price,
                     story: !!game.buyOffer.story,
@@ -6214,17 +6663,28 @@ function showRound(scenarioId){
     return out;
   });
   var costs = previews.map(function(pr){ return pr.m && pr.m < 0 ? -pr.m : 0; });
-  var blocks = choices.map(function(c){ return choiceBlock(s.id, c); });
-  /* the cheapest choice is always affordable, so a career can never
-     soft-lock on money — but only among choices that are not blocked
-     (a sale with no stake, or re-buying Ashkenazi's 9%) */
-  var openCosts = costs.filter(function(_, i){ return !blocks[i]; });
-  var cheapest = openCosts.length ? Math.min.apply(null, openCosts) : Math.min.apply(null, costs);
+  var blocks = choices.map(function(c, i){
+    var block = choiceBlock(s.id, c);
+    /* buying shares without the money is not an option at all:
+       no overdraft, no cheapest-choice exception for a purchase */
+    if (!block && previews[i].s > 0 && costs[i] > game.money)
+      block = 'אין לך מספיק הון לקנייה הזו';
+    return block;
+  });
+  /* a non-purchase decision can still be taken into overdraft only
+     when every open choice costs more than the cash on hand, so a
+     career never soft-locks; purchases never get that exception */
+  var openIdx = choices.map(function(_, i){ return i; })
+    .filter(function(i){ return !blocks[i]; });
+  var anyAffordable = openIdx.some(function(i){ return costs[i] <= game.money; });
+  var cheapest = openIdx.length ?
+    Math.min.apply(null, openIdx.map(function(i){ return costs[i]; })) : 0;
   choices.forEach(function(choice, i){
     var b = document.createElement('button'); b.className = 'choice';
     var cost = costs[i];
     var block = blocks[i];
-    var afford = !cost || cost === cheapest || game.money + 60 >= cost;
+    var afford = !cost || cost <= game.money ||
+      (!anyAffordable && cost === cheapest && !(pr.s > 0));
     var tags = '';
     var efx = effectiveFx(choice.fx), pr = previews[i];
     if (cost) tags += ' <span class="cost">עולה ' + fmtM(cost) + '</span>';
@@ -6237,6 +6697,7 @@ function showRound(scenarioId){
       tags += ' <span class="risk">סיכוי הצלחה ' + effChance(choice) + '%</span>';
     if (block) tags += ' <span class="cost">' + block + '</span>';
     else if (!afford) tags += ' <span class="cost">אין לך מספיק הון</span>';
+    else if (cost > game.money) tags += ' <span class="cost">ייכנס למינוס</span>';
     b.innerHTML = '<b><span class="letter">' + letters[i] + '</span>' + fillText(choice.b) + '</b>' +
       '<span class="choice-sub">' + fillText(choice.s) + '</span>' +
       (tags ? '<span class="tags">' + tags + '</span>' : '');
@@ -6286,6 +6747,10 @@ var TWISTS = [
   {id:'tw-fun-banner',when:'fansHigh',text:'ביציע כבר מכינים שלט על המהלך. הפעם בלי טעות כתיב, כנראה.',fx:{f:4,mo:2}}
 ];
 function twistOk(t){
+  if (t.text.indexOf('{rival}') >= 0 &&
+      (game.stake >= 99.95 ||
+       (game.owners && (game.owners[rivalOwnerKey()] || 0) <= 0.05)))
+    return false;
   if (t.when === 'fansHigh') return game.stats.fans >= 60;
   if (t.when === 'fansLow') return game.stats.fans < 48;
   if (t.when === 'legalLow') return game.stats.legal < 50;
@@ -6332,6 +6797,10 @@ function choose(choice){
   if (game.current && BOARD_SCENARIOS[game.current.id] && !wasOfficial) return;
   var coachBefore = coachName(); /* before this decision may replace him */
   var curId = game.current && game.current.id;
+  /* a share purchase priced above the cash on hand never goes
+     through, even from a stale screen or an old save */
+  var buyFx = scaleRofrFx(curId, choice.fx || {});
+  if (buyFx.s > 0 && buyFx.m < 0 && -buyFx.m > game.money) return;
   /* scale refusal beats to the package really on the table first:
      a partial success then halves that package, instead of the
      scaling quietly expanding it back to the full package */
@@ -6428,7 +6897,10 @@ function choose(choice){
     cbFlags.euroReturn = 0; cbFlags.returnProgress = 0; cbFlags.returnMonths = 0;
     RETURN_SCENARIOS.concat(['war-foreign-players','war-fans-refund',
       'war-euroleague-pressure','war-pressure-outsider'])
-      .forEach(function(id){ delete game.used[id]; });
+      .forEach(function(id){
+        delete game.used[id];
+        if (game.onceUsed) delete game.onceUsed[id];
+      });
     if (game.securityCount > 1)
       text += ' ושוב מלחמה, ושוב בלגרד: כל תהליך החזרה להיכל יתחיל מחדש אחרי הפסקת האש, בלי קיצורי דרך.';
     cbFlags.securityMonths = Math.max(cbFlags.securityMonths, choice.security || 3);
@@ -6478,6 +6950,9 @@ function choose(choice){
     text += ' ״נשארים במפה״ עכשיו ' + mapOrgLabel(game.mapOrg) + '.';
   }
   if (dealLive && wasOfficial && choice.gm != null) ensureCoach().gm = !!choice.gm;
+  /* the club remembers this decision: sponsor, arena, captain,
+     star and Yam state move with the outcome that really happened */
+  text += applyWorldEffect(curId, choice.idx, dealLive);
   /* covering the injured star: the replacement / promoted youngster /
      emergency signing really replaces part of the star's absence in
      every game until he returns (see injuryImpact in simulateMonth).
@@ -6541,7 +7016,8 @@ function choose(choice){
      against that buyer, and an outside package in an offer beat
      moves in the ledger to the outside buyer while the window runs */
   var offerPkg = game.current && OFFER_PACKAGES[game.current.id];
-  if (((choice.buyOffer && dealLive) ||
+  if (game.stake >= 99.95) game.buyOffer = null;
+  else if (((choice.buyOffer && dealLive) ||
        (choice.buyOfferFail && !success && !partial)) && offerPkg){
     if (fx.s > 0){
       game.buyOffer = wasOfficial ? null
@@ -7217,8 +7693,8 @@ var BUDGET_ACTIONS = [
    sub:'לפציעות, חיזוק דחוף או מצב ביטחוני בבלגרד'},
   {id:'emergencyLoan', board:true, label:'תקציב חירום בהלוואה: 6 מיליון',
    sub:'כסף מהיר למועדון, החוב וההחזרים נשארים לעונות הבאות'},
-  {id:'sponsor', board:true, label:'חסות חדשה למועדון',
-   sub:'עסקה של 4 מיליון בסך הכול: 2 מיליון עכשיו ועוד 2 מיליון שיתפרסו על פני השנה הקרובה'},
+  {id:'sponsor', board:true, label:'חסות משנית חדשה למועדון',
+   sub:'לא הספונסר הראשי: עסקה של 4 מיליון בסך הכול, 2 מיליון עכשיו ועוד 2 מיליון שיתפרסו על פני השנה הקרובה'},
   {id:'sell', board:true, label:'מכירת שחקן בכיר',
    sub:'7 מיליון לקופת המועדון, הסגל והאוהדים משלמים'},
   {id:'tickets', board:true, label:'העלאת מחירי כרטיסים',
@@ -7349,11 +7825,16 @@ function doBudgetAction(id, finishedRound){
     /* a $4M deal in total: half now, half spread over the year */
     fx = {k:2, r:4, f:3, mo:3, v:3};
     cb.sponsorBoost = round1(cb.sponsorBoost + 2); cb.sponsorRound = finishedRound;
-    text = 'חסות חדשה נחתמה, 4 מיליון בסך הכול: 2 מיליון נכנסו עכשיו לקופת המועדון, ועוד 2 מיליון ייכנסו מהחסות לאורך השנה הקרובה.';
+    text = 'חסות משנית חדשה נחתמה, 4 מיליון בסך הכול: 2 מיליון נכנסו עכשיו לקופת המועדון, ועוד 2 מיליון ייכנסו מהחסות לאורך השנה הקרובה. הספונסר הראשי נשאר אחד, כמו שצריך.';
   } else if (id === 'sell'){
     fx = {k:7, t:-7, f:-6, mo:-4, r:-2};
     cb.sellRound = finishedRound;
+    var worldSell = ensureWorld();
     text = 'שחקן בכיר נמכר ו־7 מיליון נכנסו לקופת המועדון. הגירעון הצטמצם, אבל הסגל נחלש והאוהדים כועסים על המכירה.';
+    if (worldSell.star.inClub){
+      worldSell.star.inClub = false;
+      text += ' מי שנמכר הוא הכוכב המוביל עצמו: הוא עזב את מכבי ולא יחזור לבקש חוזה.';
+    }
   } else if (id === 'tickets'){
     /* $3M in total, not $3M now plus another $3M later */
     fx = {k:1.5, f:-7, r:-2, mo:-2};
@@ -7502,6 +7983,31 @@ function renderClubStatus(labelOverride){
           '% מהחיסרון · עוד כ־' + game.injuryCover.months +
           (game.injuryCover.months === 1 ? ' חודש' : ' חודשים')) : '') +
     row('מורל קבוצה', c.morale) +
+    (function(){
+      var w = ensureWorld(), rows = '';
+      rows += row('ספונסר ראשי', w.sponsor ?
+        escapeHtml(w.sponsor.name) + ' <span class="cc-sub">עד ' +
+          dateLabel(w.sponsor.until) + '</span>' : 'אין כרגע');
+      if (w.arena.plan !== 'none' || w.arena.namingUntil > game.round ||
+          w.arena.leaseUntil > game.round)
+        rows += row('היכל',
+          (w.arena.plan === 'building' ? 'היכל חדש בבנייה' :
+           w.arena.plan === 'approved' ? 'היכל חדש אושר' :
+           w.arena.plan === 'planning' ? 'היכל חדש בתכנון' :
+           w.arena.plan === 'promised' ? 'הובטח היכל חדש' : 'ההיכל הנוכחי') +
+          (w.arena.namingUntil > game.round ?
+            ' <span class="cc-sub">השם מכור עד ' + dateLabel(w.arena.namingUntil) + '</span>' : '') +
+          (w.arena.leaseUntil > game.round ?
+            ' <span class="cc-sub">חוזה עירייה עד ' + dateLabel(w.arena.leaseUntil) + '</span>' : ''));
+      rows += row('קפטן', w.captain.inClub ?
+        'בקבוצה <span class="cc-sub">חוזה עד ' + dateLabel(w.captain.until) + '</span>' : 'עזב');
+      rows += row('כוכב מוביל', w.star.inClub ?
+        'בקבוצה <span class="cc-sub">חוזה עד ' + dateLabel(w.star.until) + '</span>' : 'עזב / נמכר');
+      if (game.campId === 'sht' || w.yam.inClub)
+        rows += row('ים מדר', w.yam.inClub ?
+          'בקבוצה <span class="cc-sub">חוזה עד ' + dateLabel(w.yam.until) + '</span>' : 'עזב');
+      return rows;
+    })() +
     row('״נשארים במפה״', mapOrgLabel(mapOrgNow()) +
         ' <span class="cc-sub">ארגון האוהדים</span>') +
     row('מאמן', ensureCoach().name +
@@ -7610,6 +8116,10 @@ var MONTH_EVENTS = [
   {id:'ev-fun-falafel',cat:'city',when:'any',text:'התור לדוכן הפלאפל מול ההיכל ארוך מהתור לקופות. מישהו מציע למכור כרטיסים גם שם.',fx:{f:3,r:2,v:2}}
 ];
 function monthEventOk(e){
+  if ((e.cat === 'rival' || e.text.indexOf('{rival}') >= 0) &&
+      (game.stake >= 99.95 ||
+       (game.owners && (game.owners[rivalOwnerKey()] || 0) <= 0.05)))
+    return false;
   if (game.arbClosed && (e.cat === 'legal' ||
       e.id === 'ev-rival-court' || e.id === 'ev-legal-settlement-talk'))
     return false; /* the case is closed; no more hearing news */
@@ -7674,9 +8184,17 @@ function simulateMonth(finishedRound){
   if (m === 6 || m === 7) phase = 'offseason';
   else if (m === 8){ phase = 'preseason'; friendly = 2; } /* September also holds the Winner Cup, below */
   else if (m === 5){ phase = 'playoffs'; leagueGames = 0; } /* June is the Winner League playoffs, played below */
-  else if (m === 4){ phase = 'climax'; leagueGames = 4; euroGames = 0; } /* May is play-in/playoffs/Final Four, played below */
-  else if (m === 3){ phase = 'runin'; leagueGames = 4; euroGames = 3; }
-  else { phase = 'season'; leagueGames = 4; euroGames = (m === 11 || m === 0) ? 6 : 5; }
+  else if (m === 4){ phase = 'climax'; leagueGames = 2; euroGames = 0; } /* May is play-in/playoffs/Final Four, played below */
+  else if (m === 3){ phase = 'runin'; leagueGames = 3; euroGames = 4; }
+  else {
+    /* a full regular season is exactly 38 EuroLeague games
+       (Oct 6, Nov 6, Dec 6, Jan 6, Feb 5, Mar 5, Apr 4) and
+       exactly 26 Winner League games (Oct 3, Nov 3, Dec 4, Jan 4,
+       Feb 3, Mar 4, Apr 3, May 2) */
+    phase = 'season';
+    leagueGames = {9:3, 10:3, 11:4, 0:4, 1:3, 2:4}[m] || 4;
+    euroGames = {9:6, 10:6, 11:6, 0:6, 1:5, 2:5}[m] || 5;
+  }
   if (idx === 11){ /* the career starts on 22 Dec 2026: only the rest of December is played */
     phase = 'season'; leagueGames = 1; euroGames = 1;
   }
@@ -7695,6 +8213,11 @@ function simulateMonth(finishedRound){
      star injury costs every month until he is back */
   var healedNames = [];
 
+  /* never past the real totals, whatever an old save carried in:
+     the first season starts at 18 EuroLeague and 9 league games
+     already played, so April/May simply play what is left */
+  euroGames = Math.min(euroGames, Math.max(0, 38 - (c.euroW + c.euroL)));
+  leagueGames = Math.min(leagueGames, Math.max(0, 26 - (c.leagueW + c.leagueL)));
   var results = [], lw = 0, ll = 0, ew = 0, el = 0, derby = null;
   function playGame(comp, opp){
     var p;
@@ -7979,8 +8502,10 @@ function simulateMonth(finishedRound){
   if (rec.bestWinStreak > streakRecordBefore && rec.bestWinStreak >= 7)
     priorityNews.push('שיא קריירה חדש: רצף של ' + rec.bestWinStreak +
       ' ניצחונות רצופים, הארוך ביותר בקריירה שלך עד היום.');
-  /* a month of recovery passes only after the games are played */
-  if (games > 0){
+  /* a month of recovery passes after this month's games; over the
+     summer the body still heals, so a June injury is back by the
+     new season instead of eating September */
+  {
     c.injuries = c.injuries.filter(function(inj){
       inj.months--;
       if (inj.months <= 0){ healedNames.push(inj); return false; }
@@ -7996,11 +8521,14 @@ function simulateMonth(finishedRound){
             who + ' סיים את השיקום וחוזר לפרקט. הקהל מחכה.']));
       if (inj.star){ game.starInjury = null; game.injuryCover = null; }
     });
-    if (game.injuryCover && game.injuryCover.months > 0){
+    /* cover is spent only in months the team actually plays */
+    if (results.length > 0 && game.injuryCover && game.injuryCover.months > 0){
       game.injuryCover.months--;
       if (game.injuryCover.months <= 0) game.injuryCover = null;
     }
   }
+  /* contracts that ended this month: sponsor, captain, star, Yam */
+  expireWorld(finishedRound).forEach(function(n){ priorityNews.push(n); });
 
   var wins = results.filter(function(r){ return r.win; }).length;
   var games = results.length, losses = games - wins;
@@ -8159,11 +8687,13 @@ function simulateMonth(finishedRound){
      season from tickets, sponsors, broadcast and the EuroLeague —
      so a balanced $30M budget runs close to the line, an aggressive
      budget runs a real deficit, and a conservative one can breathe */
+  var worldNow = ensureWorld();
   var inc = {
     tickets: phase === 'offseason' ? 0.1 :
       phase === 'preseason' ? 0.4 + game.stats.fans / 140 :
       0.55 + game.stats.fans / 90 + ew * 0.04 + lw * 0.02 + (derby === true ? 0.1 : 0),
-    sponsors: 0.72 + cb.sponsorBoost / 12 +
+    sponsors: (worldNow.sponsor ? 0.72 : 0.32) + cb.sponsorBoost / 12 +
+      (worldNow.arena.namingUntil > finishedRound ? 0.1 : 0) +
       (game.stats.fans >= 65 ? 0.08 : game.stats.fans < 35 ? -0.1 : 0),
     broadcast: phase === 'offseason' ? 0.12 : phase === 'preseason' ? 0.2 : 0.38,
     euro: phase === 'offseason' ? 0.04 : phase === 'preseason' ? 0.1 :
@@ -8331,7 +8861,9 @@ function simulateMonth(finishedRound){
   /* on hard/realistic the crowd turns quickly and the rivals keep attacking */
   if (games && game.diff.id === 'real' && winRate < 0.62 && !title) fx.f -= 1;
   else if (games && game.diff.id === 'hard' && winRate < 0.45) fx.f -= 1;
-  if (game.diff.rivalEvery && finishedRound % game.diff.rivalEvery === 0){
+  refreshRival();
+  if (game.diff.rivalEvery && finishedRound % game.diff.rivalEvery === 0 &&
+      (game.owners[rivalOwnerKey()] || 0) > 0.05){
     Object.keys(game.diff.rivalFx).forEach(function(k){ fx[k] = (fx[k] || 0) + game.diff.rivalFx[k]; });
     priorityNews.unshift(pickOne([
       'היריבים לא ישנים: ' + game.rival + (game.arbClosed ?
@@ -9129,6 +9661,7 @@ var SELLER_NAMES = {rec:'משפחת רקנאטי', deitz:'ריצ׳רד דיץ׳'
 var buyNeg = null; /* a counter-offer waiting for your answer */
 function buySellers(){
   ensureOwners();
+  if (game.stake >= 99.95) return [];
   var pk = playerOwnerKey();
   return ['rec','deitz','miz','lev','ash','other'].filter(function(k){
     return k !== pk && game.owners[k] >= 0.5;
@@ -9162,19 +9695,21 @@ function completeBuyOffer(finishedRound, seller, pct, price){
   var reentry = stakeBefore <= 0 && game.hadStake;
   var fx = applyFx({m:-price, s:pct, c:pct >= 20 ? 14 : pct >= 10 ? 10 : 6,
                     f:8, mo:6, r:5},
-                   {stakeSource:seller, fixedPrice:true});
+                   {stakeSource:seller});
   game.hadStake = true;
-  var text = SELLER_NAMES[seller] + ' חתמו: קנית ' + pct + '% ממכבי ב־' +
-    fmtM(price) + (reentry ? ' וחזרת למועדון אחרי היציאה. הקריירה ממשיכה — מבפנים.' : '.') +
+  /* the text shows the stake and price that really moved */
+  var movedPct = fx.s || 0, paidPrice = Math.abs(fx.m || 0);
+  var text = SELLER_NAMES[seller] + ' חתמו: קנית ' + movedPct + '% ממכבי ב־' +
+    fmtM(paidPrice) + (reentry ? ' וחזרת למועדון אחרי היציאה. הקריירה ממשיכה — מבפנים.' : '.') +
     ' האחזקה שלך עכשיו ' + game.stake.toFixed(1) + '%.';
   if (!wasOfficial){
     /* an outside buyer: the official owners' 30-day window opens */
-    game.buyOffer = {round:game.round, stake:pct, price:price,
+    game.buyOffer = {round:game.round, stake:movedPct, price:paidPrice,
                      againstPlayer:true};
-    game.rofrPkg = {stake:pct, price:price, againstPlayer:true};
+    game.rofrPkg = {stake:movedPct, price:paidPrice, againstPlayer:true};
     var esc = game.rofrEscrow || {stake:0, price:0};
-    game.rofrEscrow = {stake:round2(esc.stake + pct),
-                       price:Math.round(esc.price + price)};
+    game.rofrEscrow = {stake:round2(esc.stake + movedPct),
+                       price:Math.round(esc.price + paidPrice)};
     text += ' אבל אתה קונה מבחוץ: לבעלים הרשמיים יש עכשיו 30 יום להביא את אותו סכום ולקחת את החבילה במקומך. ההחלטה הבאה תכריע אם החזרה שלך תעמוד.';
   } else {
     text += ' זו מכירה פנימית בין בעלים קיימים, אז אין לשאר הבעלים זכות סירוב נגדך — העסקה סגורה.';
@@ -9254,7 +9789,9 @@ function renderBuyOfferBox(finishedRound, isFinal){
   var sellers = buySellers();
   if (!sellers.length){
     box.innerHTML = '<div class="post-box"><h4>הצעה לקנות מניות מבעלים קיים</h4>' +
-      '<p class="post-sub">לא נשאר בעלים אחר עם חבילה שאפשר לקנות ממנו.</p></div>';
+      '<p class="post-sub">' + (game.stake >= 99.95 ?
+        'יש לך 100% ממכבי: אין עוד מניות לקנות, אין זכות סירוב ואין בעלים אחר שימכור.' :
+        'לא נשאר בעלים אחר עם חבילה שאפשר לקנות ממנו.') + '</p></div>';
     return;
   }
   var reentry = game.stake <= 0 && game.hadStake;
@@ -10099,11 +10636,12 @@ document.getElementById('startBtn').addEventListener('click', function(){
           mapOrg: mapOrgStart(campId),
           hadStake: stake > 0, buyOfferRound: 0, buyOfferResult: null,
           starInjury:null,
+          onceUsed:{}, world:null,
           postedRound:0, lastPost:null, lastPostTone:null,
           pendingPostReaction:null, postCount:0,
           interviewedRound:0, lastInterview:null,
           pendingInterviewReaction:null, interviewCount:0, mediaHistory:[]};
-  ensureOwners();
+  ensureOwners(); ensureWorld();
   document.getElementById('pickPhase').classList.add('hidden');
   document.getElementById('endPhase').classList.add('hidden');
   document.getElementById('playPhase').classList.remove('hidden');
@@ -10622,6 +11160,42 @@ function sanitizeGame(g){
             rep: saveInt(g.stats && g.stats.rep, 0, 100, 50),
             team: saveInt(g.stats && g.stats.team, 0, 100, 50)},
     used: used,
+    onceUsed: (function(){
+      var once = {};
+      if (g.onceUsed && typeof g.onceUsed === 'object')
+        Object.keys(g.onceUsed).forEach(function(k){
+          if (scenarioIds[k]) once[k] = true; });
+      /* a career saved before onceUsed existed: everything already
+         played that is not a recurring beat stays retired */
+      Object.keys(used).forEach(function(id){
+        var sc = SCENARIOS.filter(function(x){ return x.id === id; })[0];
+        if (sc && !isRepeatableScenario(sc)) once[id] = true;
+      });
+      (Array.isArray(g.historyIds) ? g.historyIds : []).forEach(function(id){
+        var sc = SCENARIOS.filter(function(x){ return x.id === id; })[0];
+        if (sc && !isRepeatableScenario(sc)) once[id] = true;
+      });
+      return once;
+    })(),
+    world: (g.world && typeof g.world === 'object') ? {
+      sponsor: (g.world.sponsor && typeof g.world.sponsor === 'object') ? {
+        name: saveRawStr(g.world.sponsor.name, 60),
+        until: saveInt(g.world.sponsor.until, 1, 600, round + 12)} : null,
+      arena: (function(){
+        var a = (g.world.arena && typeof g.world.arena === 'object') ? g.world.arena : {};
+        return {plan: ['none','promised','planning','approved','building']
+                  .indexOf(a.plan) >= 0 ? a.plan : 'none',
+                namingUntil: saveInt(a.namingUntil, 0, 900, 0),
+                leaseUntil: saveInt(a.leaseUntil, 0, 900, 0),
+                renovatedUntil: saveInt(a.renovatedUntil, 0, 900, 0)};
+      })(),
+      captain: {inClub: !!(g.world.captain && g.world.captain.inClub),
+                until: saveInt(g.world.captain && g.world.captain.until, 1, 900, round + 18)},
+      star: {inClub: !!(g.world.star && g.world.star.inClub),
+             until: saveInt(g.world.star && g.world.star.until, 1, 900, round + 18)},
+      yam: {inClub: !!(g.world.yam && g.world.yam.inClub),
+            until: saveInt(g.world.yam && g.world.yam.until, 1, 900, 31)},
+      youthCoach: !!g.world.youthCoach} : null,
     log: (Array.isArray(g.log) ? g.log.slice(0, 500) : []).map(function(l){ return saveStr(l, 500); }),
     momentum: saveInt(g.momentum, 0, 100, 50),
     streak: saveInt(g.streak, 0, 100, 0),
