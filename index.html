@@ -2435,7 +2435,7 @@ SCENARIOS = SCENARIOS.concat([
  title:'הבמבי של אריק מול רקנאטי',
  text:'שי מגיע עם הצעה דרמטית: ״אריק, בוא נגמור את זה במעטפות. אתה שם מחיר על כל מכבי, אנחנו שמים מחיר. מי שמציע יותר — קונה את השני. אם תנצח, אתה נכנס כבעל שליטה. אם תפסיד, אתה עוזב לתמיד.״ יש לך כרגע {stake}% אחזקה, אבל האוהדים והמומנטום מאחוריך.',
  c:[
-  {b:'מקבל את הבמבי ומציע שווי של {dBid} מיליון',s:'מעטפה ענקית: {dPay} מיליון על החבילה של רקנאטי ({dStake}%). ביטחון מלא, מומנטום בשיא.',chance:60,fx:{m:-115,s:50,c:30,mo:18,f:16,r:12,l:10,b:-10},r:'פתחו את המעטפות: שלך גבוהה יותר! שילמת {dPay} מיליון, קנית את החבילה של רקנאטי ({dStake}%) והפכת לבעל השליטה. האיש שנחסם בזכות סירוב ניצח במעטפה סגורה.',fxFail:{mo:-16,f:-12,c:-10,l:-8,r:-8},rFail:'המעטפה של רקנאטי גבוהה משלך. לפי ההסכם אתה אמור לעזוב — אבל האוהדים יוצאים לרחובות ודורשים שתישאר, והמלחמה ממשיכה מהיציע.'},
+  {b:'מקבל את הבמבי ומציע שווי של {dBid} מיליון',s:'מעטפה ענקית: {dPay} מיליון על החבילה של רקנאטי ({dStake}%). אם תפסיד, הוא קונה את ה־{dFailStake}% שלך ב־{dFailPay} מיליון.',chance:60,fx:{m:-115,s:50,c:30,mo:18,f:16,r:12,l:10,b:-10},r:'פתחו את המעטפות: שלך גבוהה יותר! שילמת {dPay} מיליון, קנית את החבילה של רקנאטי ({dStake}%) והפכת לבעל השליטה. האיש שנחסם בזכות סירוב ניצח במעטפה סגורה.',fxFail:{mo:-16,f:-12,c:-10,l:-8,r:-8},rFail:'המעטפה של רקנאטי גבוהה משלך. הוא קונה את ה־{dFailStake}% שלך ב־{dFailPay} מיליון ואתה יוצא מהבעלות — אבל האוהדים יוצאים לרחובות ודורשים שתחזור, והמלחמה ממשיכה מהיציע.'},
   {b:'מסרב לבמבי: ״אני לא מהמר על מכבי״',s:'הבוררות והאוהדים יכריעו, לא מעטפה.',fx:{f:13,mo:11,r:10,l:8,c:7},r:'הסירוב מתפרסם והאוהדים מעריצים אותך: אריק לא מהמר על המועדון שלהם. רקנאטי נראה כמו מי שמפחד מהבוררות.'},
   {b:'מציע במבי הפוך: אתה קונה אותם או הם קונים את השתיקה שלך ב־60 מיליון',s:'הופך את המלכודת שלהם למלכודת שלך.',chance:45,fx:{m:60,b:25,mo:12,c:11,r:8,f:9},r:'רקנאטי משלם 60 מיליון כדי שתשתוק חצי שנה — והכסף נכנס לתקציב המאבק שלך. שתקת, התחזקת, וחזרת חזק יותר.',fxFail:{mo:-9,r:-7,f:-6,c:-5},rFail:'ההצעה דולפת לתקשורת כ״שטילמן ניסה למכור את השתיקה שלו״. האוהדים מאוכזבים והמומנטום נפגע.'}
  ]},
@@ -2503,7 +2503,7 @@ SCENARIOS = SCENARIOS.concat([
  title:'רקנאטי מציע לך במבי',
  text:'שי מגיע עם הצעה דרמטית: ״אתה רוצה את מכבי? בוא נגמור את זה במעטפות. אתה שם מחיר על כל המועדון, אנחנו שמים מחיר. מי שמציע יותר — קונה את הצד השני. אם תנצח, אתה נכנס כבעל שליטה. אם תפסיד, אתה עוזב את הסיפור לתמיד.״ יש לך כרגע {stake}% אחזקה.',
  c:[
-  {b:'מקבל את הבמבי ומציע שווי של {dBid} מיליון',s:'מעטפה ענקית של משקיע שבא לנצח: {dPay} מיליון על החבילה של רקנאטי ({dStake}%).',chance:58,fx:{m:-115,s:50,c:30,mo:18,f:15,r:12,l:10,b:-10},r:'פתחו את המעטפות: שלך גבוהה יותר! שילמת {dPay} מיליון, קנית את החבילה של רקנאטי ({dStake}%) והפכת לבעל השליטה. המשקיע מבחוץ ניצח את הבעלים הוותיקים במעטפה סגורה.',fxFail:{mo:-15,f:-11,c:-9,l:-7,r:-7},rFail:'המעטפה של רקנאטי גבוהה משלך. לפי ההסכם אתה אמור לעזוב — אבל האוהדים דורשים שתישאר, והמאבק ממשיך מהיציע.'},
+  {b:'מקבל את הבמבי ומציע שווי של {dBid} מיליון',s:'מעטפה ענקית של משקיע שבא לנצח: {dPay} מיליון על החבילה של רקנאטי ({dStake}%). אם תפסיד, הוא קונה את ה־{dFailStake}% שלך ב־{dFailPay} מיליון.',chance:58,fx:{m:-115,s:50,c:30,mo:18,f:15,r:12,l:10,b:-10},r:'פתחו את המעטפות: שלך גבוהה יותר! שילמת {dPay} מיליון, קנית את החבילה של רקנאטי ({dStake}%) והפכת לבעל השליטה. המשקיע מבחוץ ניצח את הבעלים הוותיקים במעטפה סגורה.',fxFail:{mo:-15,f:-11,c:-9,l:-7,r:-7},rFail:'המעטפה של רקנאטי גבוהה משלך. הוא קונה את ה־{dFailStake}% שלך ב־{dFailPay} מיליון ואתה יוצא מהבעלות — אבל האוהדים דורשים שתחזור, והמאבק ממשיך מהיציע.'},
   {b:'מסרב: ״לא מהמר על מכבי במעטפה״',s:'קונים מניות אחת אחת, ביושר ובסבלנות.',fx:{f:12,mo:10,r:10,l:8,c:6},r:'הסירוב מתפרסם והאוהדים מעריכים אותך: המשקיע החיצוני לא מהמר על המועדון שלהם. רקנאטי נראה כמו מי שמפחד מהבוררות.'},
   {b:'מציע במקום זה הצעת רכש פומבית לפי שווי של {dTenderBid} מיליון',s:'{dTenderPay} מיליון על {dTenderStake}% נוספים. מחיר גלוי על השולחן, מול כל המדינה.',chance:45,fx:{m:-100,s:42,c:26,mo:14,f:13,r:11,v:16},r:'ההצעה הפומבית שוברת את הקיפאון: רוב הבעלים מוכרים לך מול המצלמות, ואתה קופץ לחבילת שליטה.',fxFail:{mo:-8,f:-5,r:-5,c:-4},rFail:'הבעלים דוחים את ההצעה בזעם וקוראים לך צייד מציאות. לפחות כל המדינה ראתה שיש לך כסף ואתה רציני.'}
  ]}
@@ -2625,7 +2625,7 @@ SCENARIOS = SCENARIOS.concat([
  text:'החוקר שם על השולחן שלושה דברים: הודעת זכות הסירוב של רקנאטי נושאת תאריך מוקדם מהיום שבו נשלחה בפועל, הכסף לתשלום הגיע לכאורה מחשבון של המועדון עצמו ולא מהמשפחה, והמועד האחרון לתשלום כבר עבר בלי שהועבר שקל. אם זה נכון, החסימה נגדך לא תקפה — וה־{pkgStake}% שלך. מה אתה עושה עם זה?',
  c:[
   {b:'שותק ושומר את החומר לרגע הנכון',s:'לא מראה קלפים. שהם יחשבו שניצחו.',fx:{l:9,c:4,r:3,mo:-3},r:'שתקת. בתקשורת קוראים לך מפסיד, אבל התיק עם הראיות גדל בכל שבוע — ורקנאטי, בטוח בעצמו, מתחיל לעשות טעויות.',next:'chain-rofr-silence'},
-  {b:'מאיים על שי רקנאטי פנים אל פנים',s:'״אני יודע איך הפעלת את הזכות. תוותר, או שכולם יידעו.״',chance:48,fx:{s:29,m:-58,c:20,f:12,r:8,l:6,mo:12},r:'שי מסתכל על התיק, שותק ארוך, ואומר: ״סגור.״ זכות הסירוב נמשכת בשקט, אתה משלם {pkgPrice} מיליון — ו־{pkgStake}% ממכבי עוברים אליך. בלי בוררות, בלי כותרות.',fxFail:{r:-10,l:-8,c:-6,mo:-8},rFail:'שי לא מתרגש: ״תוכיח.״ הוא מקליט את השיחה ומעביר אותה לבורר כראיה לסחיטה. עכשיו אתה זה שצריך להסביר את עצמו.'},
+  {b:'מאיים על שי רקנאטי פנים אל פנים',s:'״אני יודע איך הפעלת את הזכות. תוותר, או שכולם יידעו.״',chance:48,fx:{s:29,m:-58,c:20,f:12,r:8,l:6,mo:12},r:'שי מסתכל על התיק, שותק ארוך, ואומר: ״סגור.״ זכות הסירוב נמשכת בשקט, אתה משלם {pkgPrice} מיליון — ו־{pkgStake}% ממכבי עוברים אליך. בלי בוררות, בלי כותרות.',fxFail:{r:-10,l:-8,c:-6,mo:-8},rFail:'שי לא מתרגש: ״תוכיח.״ הוא מקליט את השיחה ומעביר אותה לבורר כראיה לסחיטה. עכשיו אתה זה שצריך להסביר את עצמו בדיון על זכות הסירוב.',nextFail:'chain-rofr-arb'},
   {b:'פונה לבוררות עם כל הראיות',s:'שהבורר לשם יראה את התאריכים ואת מקור הכסף.',chance:62,fx:{l:14,c:10,f:7,r:6,b:-6},r:'הבורר קורא את החומר ומזמן דיון דחוף. לראשונה, רקנאטי הוא זה שצריך להסביר — והאוהדים מבינים שהסיפור לא נגמר.',fxFail:{l:-9,r:-5,b:-6,mo:-5},rFail:'הבורר דוחה את הבקשה הדחופה: ״אינדיקציות אינן הוכחות.״ תצטרך ראיות חזקות יותר, ורקנאטי קונה זמן.',next:'chain-rofr-arb'},
   {b:'מדליף את החומר לתקשורת',s:'כותרת ראשית: ״כך נחסמה מכירת מכבי״.',chance:55,fx:{f:14,c:10,r:-3,l:-3,mo:9},r:'הכתבה מתפוצצת. כל המדינה מדברת על התאריך המזויף לכאורה ועל כסף המועדון, והלחץ הציבורי על רקנאטי עצום.',fxFail:{r:-12,f:-7,l:-7},rFail:'הכתב חושף בטעות את המקור שלך. עכשיו הסיפור הוא אתה וההדלפה, לא רקנאטי והזכות.',next:'chain-rofr-leakback'},
   {b:'מציע פשרה: חצי מהחבילה, בלי מלחמה',s:'חצי מהחבילה אליך ב־{pkgHalfPrice} מיליון, והתיק נסגר בשקט.',chance:58,fx:{m:-29,s:15,c:14,f:8,r:8,l:7},r:'שי לוחץ יד. קיבלת חצי מהחבילה בלי בוררות ובלי רעש, ורקנאטי שמר על הכבוד. לפעמים חצי ניצחון שווה יותר ממלחמה של שנה.',fxFail:{c:-3,r:-3,mo:-4},rFail:'״אנחנו לא מתפשרים עם מי שמחזיק תיק עלינו״, שי עונה. ההצעה נדחית — אבל עכשיו הוא יודע בדיוק מה יש לך ביד.',nextFail:'chain-rofr-table'}
@@ -2636,7 +2636,7 @@ SCENARIOS = SCENARIOS.concat([
  c:[
   {b:'דורש פסק מלא: הזכות בטלה, המניות שלי',s:'{pkgStake}% ב־{pkgPrice} מיליון, כמו בחוזה המקורי.',chance:57,fx:{m:-58,s:29,c:22,l:14,f:13,r:9,mo:12},r:'הבורר קובע: זכות הסירוב הופעלה שלא כדין והיא בטלה. אתה משלם {pkgPrice} מיליון ומקבל {pkgStake}% ממכבי. האיש שנחסם בדלת נכנס מהדלת הראשית, עם פסק ביד.',fxFail:{l:-10,c:-6,f:-6,b:-5},rFail:'הבורר קובע שהפגמים טכניים בלבד והזכות תקפה. החסימה נשארת, ואתה נשאר בחוץ עם חשבון עורכי דין.'},
   {b:'מקבל הצעת בורר: חלק מהחבילה, היום',s:'פשרה מהבורר עצמו. פחות מניות, אפס סיכון.',fx:{m:-36,s:18,c:16,l:11,f:9,r:8},r:'חתמת בחדר הדיונים. חלק מהחבילה שלך, רקנאטי משלם את מחיר הטעות שלו, והבורר סוגר תיק שהיה יכול להימשך שנה.'},
-  {b:'דורש גם פיצוי של 12 מיליון על העיכוב',s:'חודשים של נזק, חוזים שנפלו, כותרות. שישלמו.',chance:40,fx:{m:12,s:29,c:20,l:12,f:11,r:7},r:'הבורר פוסק לך את המניות וגם 12 מיליון פיצוי. רקנאטי לומד בדרך היקרה שלא משחקים בתאריכים.',fxFail:{l:-8,r:-6,c:-4},rFail:'הדרישה לפיצוי מעצבנת את הבורר, והוא מקפיא את כל ההכרעה לחודש נוסף. החמדנות עלתה לך בזמן.'}
+  {b:'דורש גם פיצוי של 12 מיליון על העיכוב',s:'חודשים של נזק, חוזים שנפלו, כותרות. שישלמו.',chance:40,fx:{m:12,s:29,c:20,l:12,f:11,r:7},r:'הבורר פוסק לך את המניות וגם 12 מיליון פיצוי. רקנאטי לומד בדרך היקרה שלא משחקים בתאריכים.',fxFail:{l:-8,r:-6,c:-4},rFail:'הדרישה לפיצוי מעצבנת את הבורר, והוא מקפיא את ההכרעה לחודש נוסף. החמדנות עלתה לך בזמן, והדיון על החבילה יתחדש.',nextFail:'chain-rofr-arb'}
  ]},
 {id:'chain-rofr-leakback',ch:3,minR:7,chain:true,who:'עורכי הדין של רקנאטי',role:'עם מכתב התראה על לשון הרע',
  title:'רקנאטי תובע אותך על ההדלפה',
@@ -2651,7 +2651,7 @@ SCENARIOS = SCENARIOS.concat([
  text:'שי מזמין אותך לקפה, בלי מצלמות ובלי עורכי דין: ״התיק שלך בעייתי לי. ההצעה שלי: אתה מוחק את החומר, ואני פותח לך דלת לחלק מהחבילה, עם מקום בדירקטוריון. או שממשיכים להילחם, ושנינו מדממים.״',
  c:[
   {b:'חותם: חלק מהחבילה ומושב בדירקטוריון',s:'ניצחון שקט. החומר נמחק, המניות אצלך.',fx:{m:-40,s:20,c:18,l:8,f:9,r:8,mo:8},r:'לחצתם ידיים. נכנסת לבעלות במכבי בדלת שרקנאטי עצמו פתח לך — כי ידעת משהו שהוא לא רצה שיידעו.'},
-  {b:'דורש {pkgStake}% מלאים, כמו בחוזה המקורי',s:'״החומר שווה את כל החבילה, שי.״',chance:44,fx:{m:-58,s:29,c:22,f:12,r:8,l:7,mo:11},r:'שי נאנח וחותם. {pkgStake}% ממכבי שלך במחיר המקורי, והתיק נשרף מול עיניו. החסימה הלא חוקית הפכה לניצחון המלא שלך.',fxFail:{c:-6,r:-6,mo:-6,l:-4},rFail:'שי קם מהשולחן: ״אז ניפגש בבוררות.״ הפגישה נגמרה, והוא כבר מתכונן לקרב עם כל מה שגילה עליך.'},
+  {b:'דורש {pkgStake}% מלאים, כמו בחוזה המקורי',s:'״החומר שווה את כל החבילה, שי.״',chance:44,fx:{m:-58,s:29,c:22,f:12,r:8,l:7,mo:11},r:'שי נאנח וחותם. {pkgStake}% ממכבי שלך במחיר המקורי, והתיק נשרף מול עיניו. החסימה הלא חוקית הפכה לניצחון המלא שלך.',fxFail:{c:-6,r:-6,mo:-6,l:-4},rFail:'שי קם מהשולחן: ״אז ניפגש בבוררות.״ הפגישה נגמרה, וההכרעה על החבילה עוברת לבורר.',nextFail:'chain-rofr-arb'},
   {b:'לוקח 15 מיליון במזומן ומוותר על המניות',s:'התיק והחבילה תמורת צ׳ק, והכסף מהנאמנות חוזר. נקי, מהיר, סופי.',fx:{m:15,r:-6,f:-7,c:-3},exitPkg:true,r:'הצ׳ק נחת, הכסף ששילמת חזר מהנאמנות, החבילה חזרה לרקנאטי והחומר נמחק. האוהדים לא יבינו לעולם למה ויתרת על מכבי — אבל הקופה שלך מלאה יותר.'}
  ]},
 {id:'chain-rofr-silence',ch:3,minR:7,chain:true,who:'המוכר המקורי',role:'מתקשר באמצע הלילה',
@@ -2708,8 +2708,8 @@ SCENARIOS = SCENARIOS.concat([
  title:'הלוואה על חשבון המניות',
  text:'הבנק מציע לך 60 מיליון דולר למימון המאבק, בשעבוד על המניות שלך במכבי. הכסף ייתן לך כוח לקנות עוד אחוזים — אבל אם שווי המועדון יירד, הבנק ידרוש כסף בחזרה מיד.',
  c:[
-  {b:'לוקח את כל ה־60 מיליון וקונה אחוזים',s:'כוח אש מקסימלי, סיכון מקסימלי. ההלוואה מוחזרת עם ריבית.',fx:{m:60,s:10,c:13,l:-5,r:-3},personalDebt:60,r:'קנית עוד 10% בכסף של הבנק. הלוח זז לטובתך — אבל עכשיו יש לך שותף שקט שמסתכל על כל תוצאה ביורוליג.',next:'chain-bank-margin'},
-  {b:'לוקח רק 25 מיליון, בזהירות',s:'מספיק למלחמה, לא מסכן את הכול. ההלוואה מוחזרת עם ריבית.',fx:{m:25,s:5,c:8,l:-2},personalDebt:25,r:'ההלוואה הצנועה מממנת עוד 5% בלי לסכן את הבית. הבנק מרוצה, ואתה ישן טוב — בינתיים.',next:'chain-bank-margin'},
+  {b:'לוקח את כל ה־60 מיליון וקונה אחוזים',s:'כוח אש מקסימלי, סיכון מקסימלי. ההלוואה מוחזרת עם ריבית.',fx:{m:40,s:10,c:13,l:-5,r:-3},personalDebt:60,r:'מתוך ההלוואה שילמת על עוד 10% והשאר נשאר בקופה למאבק. קנית בכסף של הבנק. הלוח זז לטובתך — אבל עכשיו יש לך שותף שקט שמסתכל על כל תוצאה ביורוליג.',next:'chain-bank-margin'},
+  {b:'לוקח רק 25 מיליון, בזהירות',s:'מספיק למלחמה, לא מסכן את הכול. ההלוואה מוחזרת עם ריבית.',fx:{m:16,s:5,c:8,l:-2},personalDebt:25,r:'מתוך ההלוואה שילמת על עוד 5% והשאר נשאר בקופה. ההלוואה הצנועה מממנת את הקנייה בלי לסכן את הבית. הבנק מרוצה, ואתה ישן טוב — בינתיים.',next:'chain-bank-margin'},
   {b:'מסרב: לא משעבדים את מכבי',s:'האוהדים יעריכו. הקופה פחות.',fx:{f:10,r:8,l:6,c:-3},r:'הסירוב מתפרסם והיציע מתאהב בך עוד יותר. אבל היריבים, בלי עקרונות כאלה, ממשיכים לקנות.'}
  ]},
 {id:'chain-bank-margin',ch:4,minR:7,chain:true,who:'מנהל הבנק',role:'בשיחה דחופה בבוקר',
@@ -2717,8 +2717,8 @@ SCENARIOS = SCENARIOS.concat([
  text:'אחרי חודש רע ביורוליג שווי מכבי ירד, והבנק מפעיל את סעיף הביטחונות: ״תפקיד 15 מיליון תוך שבועיים, או שאנחנו מממשים חלק מהמניות המשועבדות ומוכרים אותן — למי שיציע הכי הרבה.״ {rival} כבר שמע על זה.',
  c:[
   {b:'מפקיד 15 מיליון מהכיס האישי',s:'כואב, אבל המניות נשארות אצלך והחוב קטן.',fx:{m:-15,l:7,c:6,r:5},personalDebt:-15,r:'הכסף הופקד והבנק נרגע. שילמת על השיעור: הלוואות על מניות של קבוצת כדורסל הן רכבת הרים.'},
-  {b:'מוכר 6% במחיר טוב וסוגר את החוב',s:'פחות אחוזים, אפס חוב לבנק.',fx:{m:6,s:-6,c:-7,l:8,r:4},personalDebtClear:true,r:'מכרת חתיכה וסגרת את ההלוואה לגמרי. אתה חופשי מהבנק — אבל קטן יותר בלוח הבעלות.'},
-  {b:'מנהל משא ומתן קשוח עם הבנק',s:'״תממשו מניות ותקבלו מלחמה תקשורתית.״',chance:50,fx:{l:10,c:9,r:7,mo:7},r:'הבנק מתקפל ומאריך את ההלוואה בשנה בלי הפקדה. האיום התקשורתי עבד, והיריב נשאר בלי המניות שחלם עליהן.',fxFail:{s:-8,c:-10,r:-7,mo:-8},rFail:'הבנק לא נבהל ומוכר 8% מהמניות שלך למרבה במחיר. הניחוש מי קנה? {rival} מחייך בתמונות.'}
+  {b:'מוכר 6% ומעביר את התמורה לבנק',s:'פחות אחוזים, החוב קטן אבל לא נעלם.',fx:{s:-6,c:-7,l:8,r:4},personalDebt:-12,r:'מכרת 6% והתמורה עברה ישר לבנק: החוב קטן ב־12 מיליון, אבל לא נסגר. אתה קטן יותר בלוח הבעלות ועדיין חייב לבנק.'},
+  {b:'מנהל משא ומתן קשוח עם הבנק',s:'״תממשו מניות ותקבלו מלחמה תקשורתית.״',chance:50,fx:{m:-3,l:10,c:9,r:7,mo:7},r:'שילמת עמלת הארכה והבנק מאריך את ההלוואה בשנה בלי הפקדת הביטחונות. האיום התקשורתי עבד, והיריב נשאר בלי המניות שחלם עליהן.',fxFail:{s:-8,c:-10,r:-7,mo:-8},rFail:'הבנק לא נבהל ומוכר 8% מהמניות שלך למרבה במחיר. הניחוש מי קנה? {rival} מחייך בתמונות.'}
  ]},
 {id:'chain-ticket-promise',ch:1,who:'ראש ארגון האוהדים',role:'עם דרישה אחת פשוטה',
  title:'ההבטחה ליציע',
@@ -3010,7 +3010,7 @@ SCENARIOS = SCENARIOS.concat([
  text:'הפכת את היוצרות: אתה הצעת מתווה במבי ל{rival} על חבילת השליטה, עם מחיר של {dPer} מיליון דולר לכל אחוז, לפי שווי נוכחי של כ־{val} מיליון. המעטפה נפתחה — והוא בחר למכור לך. עכשיו אתה חייב לשלם {dTotal} מיליון דולר תוך 30 יום על {dStake}% נוספים, או לאבד את הערבון ואת הכבוד. הקופה שלך: {moneyLabel}.',
  c:[
   {b:'משלם מההון האישי, בלי למצמץ',s:'{dTotal} מיליון היום על {dStake}%, שליטה מחר.',fx:{m:-88,s:22,c:26,f:14,r:11,l:9,mo:13},r:'הכסף עובר, המניות עוברות, והלוח מתהפך: אתה בעל השליטה במכבי. {rival} יוצא מהחדר עם צ׳ק ובלי מועדון.'},
-  {b:'מביא שותף שקט שיממן חצי מהסכום',s:'{dHalfPay} מיליון ממנו, {dHalfStake}% מהחבילה אליו.',fx:{m:-44,s:11,c:17,f:9,r:8,l:6},r:'השותף נכנס בשקט והעסקה נסגרת בזמן. אתה מוביל את מכבי, אבל יש עוד זוג עיניים בחדר הישיבות.',next:'x-bmby-fund'},
+  {b:'מביא שותף שקט שיממן חצי מהסכום',s:'{dHalfPay} מיליון ממנו, {dHalfStake}% מהחבילה אליו.',fx:{m:-44,s:11,c:17,f:9,r:8,l:6},r:'השותף מממן חצי ומקבל חצי מהחבילה, אתה משלם חצי ומקבל חצי, והעסקה נסגרת בזמן בלי קנייה נוספת. אתה מוביל את מכבי, אבל יש עוד זוג עיניים בחדר הישיבות.'},
   {b:'מבקש מהבורר הארכה של 60 יום לתשלום',s:'זמן לארגן מימון בלי לשרוף הכול.',chance:50,fx:{l:11,c:14,r:6,b:-5},r:'הבורר מאשר הארכה. קנית זמן יקר — אבל {rival} מנצל אותו כדי לחפש דרך לבטל את כל המתווה.',fxFail:{m:-12,c:-9,r:-8,mo:-9,l:-6},rFail:'הבורר מסרב: ״במבי זה במבי.״ הערבון של {dDeposit} מיליון אבוד, והחבילה נשארת אצל {rival}.',next:'x-bmby-fund',nextFail:'x-bmby-fund'}
  ]},
 {id:'x-bmby-fund',ch:4,minR:10,chain:true,who:'בנקאי ההשקעות שלך',role:'עם שלוש הצעות מימון על השולחן',
@@ -3619,7 +3619,7 @@ SCENARIOS = SCENARIOS.concat([
  title:'רקנאטי מציע לפדרמן במבי של חזרה',
  text:'שי מגיע עם הצעה מפתיעה: ״דני, בוא נגמור את הסיפור במעטפות. אתה שם מחיר על חבילת החזרה של המשפחה, אנחנו שמים מחיר. אם שלך גבוה יותר — אתה חוזר לבעלות. אם שלנו — אתה מוותר סופית ומספר בתקשורת שהסיפור נגמר.״ יש לך {stake}% והון של {moneyLabel}. הולך על זה?',
  c:[
-  {b:'כן, ומציע מחיר חזק על חבילת החזרה',s:'מעטפה של משפחה שרוצה הביתה: {dPay} מיליון על {dStake}%, לפי שווי נוכחי של כ־{val} מיליון.',chance:55,fx:{m:-95,s:29,c:24,f:10,r:11,l:10,mo:13},r:'המעטפה שלך מנצחת: שילמת {dPay} מיליון ופדרמן חוזר למכבי עם {dStake}% בדיוק כמו פעם. היציע המום, ההיסטוריה חוזרת, ורקנאטי צריך לחיות עם זה.',fxFail:{f:-11,r:-8,mo:-10,l:-5,c:-6},rFail:'המעטפה של רקנאטי גבוהה משלך. אתה נאלץ להודיע שהסיפור נגמר — והאוהדים שואלים למה בכלל ניסית.'},
+  {b:'כן, ומציע מחיר חזק על חבילת החזרה',s:'מעטפה של משפחה שרוצה הביתה: {dPay} מיליון על {dStake}%. אם תפסיד, רקנאטי קונה את ה־{dFailStake}% שלך ב־{dFailPay} מיליון.',chance:55,fx:{m:-95,s:29,c:24,f:10,r:11,l:10,mo:13},r:'המעטפה שלך מנצחת: שילמת {dPay} מיליון ופדרמן חוזר למכבי עם {dStake}% בדיוק כמו פעם. היציע המום, ההיסטוריה חוזרת, ורקנאטי צריך לחיות עם זה.',fxFail:{f:-11,r:-8,mo:-10,l:-5,c:-6},rFail:'המעטפה של רקנאטי גבוהה משלך. הוא קונה את ה־{dFailStake}% שלך ב־{dFailPay} מיליון, אתה יוצא מהבעלות ונאלץ להודיע שהסיפור נגמר — והאוהדים שואלים למה בכלל ניסית.'},
   {b:'מסרב: לא קונה חזרה במעטפה',s:'האמון של היציע לא נמכר במכרז.',fx:{f:10,r:11,l:8,c:6},r:'הסירוב מתקבל בכבוד ביציע. פדרמן נראה פתאום כמו מי שלמד מהמחאה ולא רק מחפש מניות.'},
   {b:'מציע במקום זה חזרה מדורגת עם האוהדים',s:'מניות, שקיפות ותקציב — בלי הימורים.',fx:{m:-45,s:15,c:16,f:14,r:12,mo:11},r:'המתווה המדורג מתקבל: פדרמן חוזר עם 15% והתחייבות לאוהדים. לא ניצחון מלא, אבל דלת פתוחה.'}
  ]},
@@ -4926,6 +4926,27 @@ function mapOrgNow(){
   if (game.mapOrg == null) game.mapOrg = mapOrgStart(game.campId);
   return game.mapOrg;
 }
+function mapOrgTarget(){
+  if (!game) return 0;
+  var base = mapOrgStart(game.campId), target = base;
+  if (game.campId === 'rec' || game.campId === 'miz'){
+    if (game.stake >= 50) target = -70;
+    else if (game.stake <= 0 && game.hadStake) target = -25;
+  } else if (game.campId === 'deitz' || game.campId === 'sht'){
+    target = game.stake >= 30 ? 65 : game.stake > 0 ? 55 : base;
+  } else if (game.campId === 'fed'){
+    target = game.stake > 0 ? -35 : -25;
+  } else {
+    /* an outsider/custom buyer is judged by what they do in charge */
+    target = game.stake >= 50 ? (game.stats.fans >= 65 ? 35 : -25) :
+             game.stake > 0 ? 5 : -15;
+  }
+  if (game.stats.fans >= 70) target += 10;
+  else if (game.stats.fans <= 35) target -= 15;
+  if (game.club && game.club.euroPos <= 10) target += 5;
+  else if (game.club && game.club.euroPos >= 16) target -= 5;
+  return Math.max(-100, Math.min(100, target));
+}
 function mapOrgLabel(v){
   return v >= 40 ? 'בעדך מאוד' : v >= 15 ? 'בעדך' :
          v > -15 ? 'נייטרליים כלפיך' : v > -40 ? 'נגדך' : 'נגדך מאוד';
@@ -5418,15 +5439,19 @@ function ensureCoach(){
   if (!co.kind) co.kind = 'katash';
   if (co.since == null) co.since = 1;
   if (co.ultimatum == null) co.ultimatum = 0;
+  if (co.ultimatumWins == null) co.ultimatumWins = 0;
+  if (co.ultimatumTotal == null) co.ultimatumTotal = co.ultimatum > 0 ? 3 : 0;
   if (co.gm == null) co.gm = false;
   return co;
 }
 function coachName(){ return ensureCoach().name; }
 function setCoach(kind){
   var co = ensureCoach();
-  if (!COACH_KINDS[kind] || co.kind === kind){ co.ultimatum = 0; return co; }
+  if (!COACH_KINDS[kind] || co.kind === kind){
+    co.ultimatum = 0; co.ultimatumWins = 0; co.ultimatumTotal = 0; return co; }
   co.kind = kind; co.name = COACH_KINDS[kind];
   co.since = game.round; co.ultimatum = 0;
+  co.ultimatumWins = 0; co.ultimatumTotal = 0;
   /* a GM appointed above the old coach is not automatically the
      new coach's boss: the seat above the sideline is decided again */
   co.gm = false;
@@ -5648,18 +5673,40 @@ function transferStake(delta, source){
 /* a package changing hands between other people (an outside buyer
    entering, the rival buying internally): the ledger moves too, so
    those shares cannot be sold again later */
-function thirdPartyTransfer(amount, toKey){
+function pickSellerKey(candidates, amount){
+  var pool = candidates.filter(function(k){ return (game.owners[k] || 0) > 0.05; });
+  if (!pool.length) return null;
+  var enough = pool.filter(function(k){ return game.owners[k] >= amount - 0.01; })
+    .sort(function(a, b){ return game.owners[a] - game.owners[b]; });
+  if (enough.length) return enough[0];
+  return pool.sort(function(a, b){ return game.owners[b] - game.owners[a]; })[0];
+}
+function offerSellerKey(scenarioId){
+  ensureOwners();
+  var named = {'rec-decides-sell':'rec', 'deitz-decides-sell':'deitz',
+               'miz-decides-sell':'miz', 'lev-decides-exit':'lev'}[scenarioId];
+  if (named) return named;
+  var pkg = OFFER_PACKAGES[scenarioId];
+  if (!pkg) return null;
+  var pk = playerOwnerKey();
+  return pickSellerKey(['rec','deitz','miz','lev','other'].filter(function(k){
+    return k !== pk;
+  }), pkg.stake);
+}
+function thirdPartyTransfer(amount, toKey, sellerKey){
   ensureOwners();
   var pk = playerOwnerKey();
   var from = ['rec','deitz','miz','lev','other'].filter(function(k){
     return k !== pk && k !== toKey;
   });
-  var fromTotal = from.reduce(function(a, k){ return a + game.owners[k]; }, 0);
-  var actual = round2(Math.min(amount, fromTotal));
+  /* one named seller sells the package: a sale to an outside buyer
+     never shaves a slice off every owner at once */
+  var seller = (sellerKey && from.indexOf(sellerKey) >= 0) ? sellerKey :
+    pickSellerKey(from, amount);
+  if (!seller) return 0;
+  var actual = round2(Math.min(amount, game.owners[seller]));
   if (actual <= 0) return 0;
-  from.forEach(function(k){
-    game.owners[k] = round2(game.owners[k] - actual * game.owners[k] / fromTotal);
-  });
+  game.owners[seller] = round2(game.owners[seller] - actual);
   game.owners[toKey] = round2(game.owners[toKey] + actual);
   ensureOwners();
   return actual;
@@ -5690,6 +5737,7 @@ function stakeSourceFor(scenarioId, choice){
   if (['rival-collapse','honorary-president'].indexOf(scenarioId) >= 0)
     return rivalOwnerKey();
   if (scenarioId === 'chain-rec-levin-demand') return 'lev';
+  if (OFFER_PACKAGES[scenarioId]) return offerSellerKey(scenarioId) || 'active';
   var sc = SCENARIOS.filter(function(x){ return x.id === scenarioId; })[0];
   /* a sale to a fund, the fans or a secret buyer leaves the current
      ownership: those shares sit in 'other' and cannot be sold again
@@ -5820,7 +5868,7 @@ var MAIN_SPONSOR_SCENARIOS = {
 };
 var CAPTAIN_SCENARIOS = {'x-player-captain':1, 'captain-contract':1};
 var STAR_SCENARIOS = {
-  'chain-star-sign':1, 'chain-star-agent':1, 'china-offer':1,
+  'chain-star-agent':1, 'china-offer':1,
   'china-offer-outsider':1, 'star-nba-exit':1
 };
 var YAM_SCENARIOS = {
@@ -5879,6 +5927,14 @@ function scenarioTimingOk(s){
   var offseason = (m === 6 || m === 7); /* July-August: no season beats */
   if (offseason && (SEASON_ONLY_SCENARIOS[s.id] || s.coachBeat)) return false;
   if (s.id === 'preseason-camp' && m !== 7 && m !== 8) return false;
+  var belgradeNow = ensureClubBudget().securityMonths > 0 ||
+    ensureClubBudget().euroReturn > 0;
+  if (belgradeNow && ['ticket-prices','euro-ticket-pricing',
+      'x-season-ticket-sellout','x-arena-fault','derby-away-allocation']
+        .indexOf(s.id) >= 0) return false;
+  if (offseason && ['ticket-prices','euro-ticket-pricing','x-arena-fault',
+      'x-merch-derby','derby-away-allocation'].indexOf(s.id) >= 0)
+    return false;
   if (s.id === 'x-players-playin' && m !== 3 && m !== 4) return false;
   if (s.id === 'cup-trap' && m !== 0 && m !== 1) return false;
   if (s.id === 'main-sponsor-switch'){
@@ -5936,13 +5992,32 @@ function isRepeatableScenario(s){
 }
 /* what a decision does to the club's memory: sponsor, arena,
    captain, star, Yam — applied once, on the outcome that happened */
-function applyWorldEffect(scenarioId, idx, dealLive){
+function applyWorldEffect(scenarioId, idx, dealLive, partial){
   var w = ensureWorld(); if (!w || idx == null) return '';
   var r = game.round || 1, note = '';
   function sponsor(name, months){
+    if (partial) months = Math.max(6, Math.round(months / 2));
     w.sponsor = {name:name, until:r + months};
     note = ' הספונסר הראשי של מכבי עכשיו: ' + name + ', עד ' +
       dateLabel(r + months) + '. עד אז לא חותמים ספונסר ראשי נוסף.';
+  }
+  function starLeft(){
+    w.star.inClub = false;
+    if (game.club && Array.isArray(game.club.injuries))
+      game.club.injuries = game.club.injuries.filter(function(inj){
+        return !inj.star; });
+    game.starInjury = null; game.injuryCover = null;
+  }
+  function starSigned(months){
+    if (partial) months = Math.max(12, Math.round(months / 2));
+    var wasOut = !w.star.inClub;
+    w.star.inClub = true; w.star.until = r + months;
+    if (wasOut && game.club && Array.isArray(game.club.injuries)){
+      game.club.injuries = game.club.injuries.filter(function(inj){
+        return !inj.star; });
+      game.starInjury = null; game.injuryCover = null;
+    }
+    note = ' הכוכב רשום בסגל מכבי עד ' + dateLabel(r + months) + '.';
   }
   if (!dealLive){
     if (scenarioId === 'captain-contract' && idx === 2)
@@ -5950,6 +6025,17 @@ function applyWorldEffect(scenarioId, idx, dealLive){
     if (scenarioId === 'main-sponsor-switch' && idx === 2) w.sponsor = null;
     if (scenarioId === 'sponsor-crypto' && idx === 0)
       w.sponsor = null; /* the crypto sponsor collapsed */
+    if (scenarioId === 'chain-sponsor-ultimatum' && idx === 1){
+      w.sponsor = null;
+      note = ' הספונסרית עזבה: מכבי בלי ספונסר ראשי, והכנסות החסות יורדות עד שייחתם חדש.';
+    }
+    if (scenarioId === 'chain-sponsor-sign' && idx === 0) w.sponsor = null;
+    if (scenarioId === 'chain-star-agent' && idx === 2){
+      starLeft();
+      note = ' הכוכב עזב את מכבי: הוא לא נשאר בסגל ולא יחזור לבקש חוזה.';
+    }
+    if (scenarioId === 'star-signing' && idx === 1 && !w.star.inClub)
+      note = ' לא נחתם כוכב חדש, והסגל נשאר בלי כוכב מוביל.';
     return note;
   }
   var key = scenarioId + ':' + idx;
@@ -5965,6 +6051,12 @@ function applyWorldEffect(scenarioId, idx, dealLive){
     'main-sponsor-switch:0': function(){ sponsor('הבנק', 36); },
     'main-sponsor-switch:1': function(){ sponsor('חברת ההייטק', 36); },
     'main-sponsor-switch:2': function(){ sponsor('הבנק', 36); },
+    'chain-sponsor-sign:0': function(){ sponsor('חברת ההייטק', 36); },
+    'chain-sponsor-sign:1': function(){ sponsor('חברת ההייטק', 36); },
+    'chain-sponsor-sign:2': function(){ sponsor('חברת ההייטק', 36); },
+    'chain-sponsor-ultimatum:0': function(){ sponsor('חברת ההייטק', 36); },
+    'chain-sponsor-ultimatum:1': function(){ sponsor('הספונסר החלופי', 36); },
+    'chain-sponsor-ultimatum:2': function(){ sponsor('חברת ההייטק', 36); },
     'arena-dream:0': function(){ w.arena.plan = 'planning';
       note = ' תוכנית ההיכל החדש נרשמה: מעכשיו זה פרויקט אחד שמתקדם, לא חלום שמכריזים עליו שוב.'; },
     'arena-dream:1': function(){ if (w.arena.plan === 'none') w.arena.plan = 'promised'; },
@@ -5996,20 +6088,24 @@ function applyWorldEffect(scenarioId, idx, dealLive){
     'captain-contract:1': function(){ w.captain.inClub = true; w.captain.until = r + 24; },
     'captain-contract:2': function(){ w.captain.inClub = false;
       note = ' הקפטן יעזוב בקיץ: הוא לא יחזור לבקש חוזה.'; },
-    'star-signing:0': function(){ w.star.inClub = true; w.star.until = r + 36;
-      note = ' הכוכב החדש חתום במכבי עד ' + dateLabel(r + 36) + '.'; },
-    'star-signing:1': function(){ w.star.inClub = true; w.star.until = r + 36; },
-    'chain-star-agent:0': function(){ w.star.inClub = true; w.star.until = r + 36; },
-    'chain-star-agent:1': function(){ w.star.inClub = false;
-      note = ' הכוכב נמכר ועזב: הוא לא יחזור לבקש חוזה.'; },
-    'china-offer:1': function(){ w.star.inClub = false;
+    'star-signing:0': function(){ starSigned(36); },
+    'star-signing:1': function(){ starSigned(36); },
+    'chain-star-sign:0': function(){ starSigned(36); },
+    'chain-star-sign:1': function(){ starSigned(36); },
+    'chain-star-sign:2': function(){ starSigned(36); },
+    'chain-star-agent:0': function(){ starSigned(36); },
+    'chain-star-agent:1': function(){ starLeft();
+      note = ' הכוכב נמכר ועזב: הוא לא נשאר בסגל ולא יחזור לבקש חוזה.'; },
+    'chain-star-agent:2': function(){ starSigned(24); },
+    'euroleague-run:0': function(){ if (!w.star.inClub) starSigned(18); },
+    'china-offer:1': function(){ starLeft();
       note = ' הזר הבכיר נמכר לסין ועזב את מכבי.'; },
     'china-offer:0': function(){ w.star.until = Math.max(w.star.until, r + 12); },
     'china-offer:2': function(){ w.star.until = Math.max(w.star.until, r + 12); },
     'star-nba-exit:0': function(){ w.star.inClub = true; w.star.until = r + 24; },
     'star-nba-exit:1': function(){ w.star.inClub = true; w.star.until = r + 36; },
-    'star-nba-exit:2': function(){ w.star.inClub = false;
-      note = ' הכוכב נמכר ועזב: הוא לא יחזור לבקש חוזה.'; },
+    'star-nba-exit:2': function(){ starLeft();
+      note = ' הכוכב נמכר ועזב: הוא לא נשאר בסגל ולא יחזור לבקש חוזה.'; },
     'sht-yam-text:0': function(){ w.yam.inClub = true; w.yam.until = r + 36;
       note = ' ים מדר האריך חוזה עד ' + dateLabel(r + 36) + '.'; },
     'x-sht-yam-extend:0': function(){ w.yam.inClub = true; w.yam.until = r + 36;
@@ -6033,14 +6129,24 @@ function expireWorld(finishedRound){
   }
   if (w.captain.inClub && finishedRound >= w.captain.until){
     w.captain.inClub = false;
+    if (game.club && Array.isArray(game.club.injuries))
+      game.club.injuries = game.club.injuries.filter(function(inj){
+        return inj.who.indexOf('הקפטן') !== 0; });
     news.push('חוזה הקפטן הסתיים והוא עזב את מכבי. הלב של חדר ההלבשה עובר הלאה, והיציע נפרד ממנו בכבוד.');
   }
   if (w.star.inClub && finishedRound >= w.star.until){
     w.star.inClub = false;
+    if (game.club && Array.isArray(game.club.injuries))
+      game.club.injuries = game.club.injuries.filter(function(inj){
+        return !inj.star; });
+    game.starInjury = null; game.injuryCover = null;
     news.push('חוזה הכוכב הסתיים והוא עזב את מכבי. הסגל יצטרך כוכב חדש, והאוהדים מחכים לשם הבא.');
   }
   if (w.yam.inClub && finishedRound >= w.yam.until){
     w.yam.inClub = false;
+    if (game.club && Array.isArray(game.club.injuries))
+      game.club.injuries = game.club.injuries.filter(function(inj){
+        return inj.who.indexOf('ים מדר') !== 0; });
     news.push('ים מדר סיים את החוזה שלו במכבי ועזב. פרק שהתחיל בעסקה של שטילמן נסגר, והיציע נפרד ממנו במחיאות כפיים.');
   }
   return news;
@@ -6445,17 +6551,23 @@ function dealTerms(id){
     var tBid = money(V * 1.1);
     var tStake = Math.max(1, Math.min(42, 100 - my));
     var tPay = money(tBid * tStake / 100);
+    failBid = bid + 15; failPay = money(failBid * my / 100);
     return {text:{dBid:num(bid), dPay:num(pay), dStake:dealStake(stake),
+                  dFailBid:num(failBid), dFailPay:num(failPay),
+                  dFailStake:dealStake(my),
                   dTenderBid:num(tBid), dTenderPay:num(tPay),
                   dTenderStake:dealStake(tStake)},
             fx:[{m:-pay, s:stake}, null, {m:-tPay, s:tStake}],
-            fxFail:[null, null, null]};
+            fxFail:[{m:failPay, s:-my}, null, null]};
   }
   if (id === 'fed-bmby'){
     stake = Math.max(1, Math.min(29, recStake || 29));
     pay = money(V * 1.05 * stake / 100);
-    return {text:{dPay:num(pay), dStake:dealStake(stake)},
-            fx:[{m:-pay, s:stake}, null, null], fxFail:[null, null, null]};
+    failPay = money((V * 1.05 + 15) * my / 100);
+    return {text:{dPay:num(pay), dStake:dealStake(stake),
+                  dFailPay:num(failPay), dFailStake:dealStake(my)},
+            fx:[{m:-pay, s:stake}, null, null],
+            fxFail:[{m:failPay, s:-my}, null, null]};
   }
   if (id === 'tender-offer'){
     var room = Math.max(1, 100 - my);
@@ -6676,6 +6788,19 @@ function showRound(scenarioId){
      career never soft-locks; purchases never get that exception */
   var openIdx = choices.map(function(_, i){ return i; })
     .filter(function(i){ return !blocks[i]; });
+  if (!openIdx.length){
+    /* never soft-lock: if every choice is a purchase the player
+       cannot afford, the cheapest one stays open into overdraft */
+    var moneyBlocked = choices.map(function(_, i){ return i; })
+      .filter(function(i){
+        return blocks[i] === 'אין לך מספיק הון לקנייה הזו'; });
+    if (moneyBlocked.length){
+      var cheapestBlocked = moneyBlocked.sort(function(a, b){
+        return costs[a] - costs[b]; })[0];
+      blocks[cheapestBlocked] = '';
+      openIdx = [cheapestBlocked];
+    }
+  }
   var anyAffordable = openIdx.some(function(i){ return costs[i] <= game.money; });
   var cheapest = openIdx.length ?
     Math.min.apply(null, openIdx.map(function(i){ return costs[i]; })) : 0;
@@ -6683,10 +6808,11 @@ function showRound(scenarioId){
     var b = document.createElement('button'); b.className = 'choice';
     var cost = costs[i];
     var block = blocks[i];
+    var pr = previews[i];
     var afford = !cost || cost <= game.money ||
-      (!anyAffordable && cost === cheapest && !(pr.s > 0));
+      (!anyAffordable && cost === cheapest);
     var tags = '';
-    var efx = effectiveFx(choice.fx), pr = previews[i];
+    var efx = effectiveFx(choice.fx);
     if (cost) tags += ' <span class="cost">עולה ' + fmtM(cost) + '</span>';
     if (pr.m > 0) tags += ' <span class="gain">נכנס ' + fmtM(pr.m) + '</span>';
     if (efx.k) tags += ' <span class="' + (efx.k > 0 ? 'gain' : 'cost') + '">' +
@@ -6747,6 +6873,12 @@ var TWISTS = [
   {id:'tw-fun-banner',when:'fansHigh',text:'ביציע כבר מכינים שלט על המהלך. הפעם בלי טעות כתיב, כנראה.',fx:{f:4,mo:2}}
 ];
 function twistOk(t){
+  if (['tw-tickets','tw-sponsor-call','tw-sponsor-bonus'].indexOf(t.id) >= 0){
+    var monthNow = (11 + (game.round - 1)) % 12;
+    var cbNow = ensureClubBudget();
+    if (monthNow === 6 || monthNow === 7 || cbNow.securityMonths > 0 ||
+        cbNow.euroReturn > 0) return false;
+  }
   if (t.text.indexOf('{rival}') >= 0 &&
       (game.stake >= 99.95 ||
        (game.owners && (game.owners[rivalOwnerKey()] || 0) <= 0.05)))
@@ -6771,7 +6903,7 @@ function partialFx(fx){
   var out = {};
   Object.keys(fx || {}).forEach(function(k){
     var v = fx[k];
-    if ((k === 'm' || k === 'b') && v < 0) out[k] = v;
+    if ((k === 'm' || k === 'b') && v < 0 && !(fx && fx.s)) out[k] = v;
     else if (k === 's') out[k] = Math.round(v * 5) / 10;
     else {
       out[k] = Math.round(v / 2);
@@ -6779,9 +6911,14 @@ function partialFx(fx){
     }
     if (!out[k]) delete out[k];
   });
-  /* half a package costs half the price, not the full price */
-  if (fx && fx.s > 0 && fx.m < 0 && out.s)
-    out.m = Math.round(fx.m * out.s / fx.s);
+  /* half a package moves half the money, either way: half a sale
+     pays half the price, half a purchase costs half the price */
+  if (fx && fx.s && out.s){
+    var ratio = out.s / fx.s;
+    if (fx.m) out.m = Math.round(fx.m * ratio * 10) / 10;
+    if (fx.k) out.k = Math.round(fx.k * ratio * 10) / 10;
+    if (fx.b) out.b = Math.round(fx.b * ratio * 10) / 10;
+  }
   return out;
 }
 function choose(choice){
@@ -6799,8 +6936,31 @@ function choose(choice){
   var curId = game.current && game.current.id;
   /* a share purchase priced above the cash on hand never goes
      through, even from a stale screen or an old save */
-  var buyFx = scaleRofrFx(curId, choice.fx || {});
-  if (buyFx.s > 0 && buyFx.m < 0 && -buyFx.m > game.money) return;
+  function previewCostOf(c){
+    var e = netRofrSettle(curId, scaleRofrFx(curId, effectiveFx(c.fx)), c);
+    var st = e.s ? previewStake(e.s, stakeSourceFor(curId, c)) : 0;
+    var moneyMove = e.m || 0;
+    if (st !== e.s && moneyMove && !c.buyAll &&
+        ((e.s > 0 && moneyMove < 0) || (e.s < 0 && moneyMove > 0)))
+      moneyMove = Math.round(moneyMove * st / e.s);
+    return {stake: st, cost: moneyMove < 0 ? -moneyMove : 0};
+  }
+  var buyPreview = previewCostOf(choice);
+  if (buyPreview.stake > 0 && buyPreview.cost > game.money){
+    /* the package may already be paid into escrow, so the real
+       extra cost can be zero; only a genuinely unaffordable
+       purchase is refused, unless every choice is unaffordable
+       and this is the cheapest way out of a soft-lock */
+    var allPreviews = (game.current ? game.current.c : []).map(function(c, i){
+      var v = variantChoice(c, curId, i);
+      return {block: choiceBlock(curId, v), preview: previewCostOf(v)};
+    });
+    var anyOpenAffordable = allPreviews.some(function(x){
+      return !x.block && x.preview.cost <= game.money; });
+    var cheapestCost = allPreviews.length ?
+      Math.min.apply(null, allPreviews.map(function(x){ return x.preview.cost; })) : 0;
+    if (anyOpenAffordable || buyPreview.cost !== cheapestCost) return;
+  }
   /* scale refusal beats to the package really on the table first:
      a partial success then halves that package, instead of the
      scaling quietly expanding it back to the full package */
@@ -6848,8 +7008,29 @@ function choose(choice){
     }
   }
   game.budgetCovered = 0;
+  var chainNextEarly = null;
+  if (choice.chance && !success)
+    chainNextEarly = partial ? (choice.nextFail || choice.next) : choice.nextFail;
+  else chainNextEarly = choice.next;
   if (!choice.chance || success || partial)
     fxRaw = netRofrSettle(curId, fxRaw, choice);
+  else if ((ROFR_SETTLE[curId] || curId === 'chain-rofr-buy') &&
+           !chainNextEarly && game.rofrEscrow){
+    /* losing the refusal fight for good returns the contested
+       package to Recanati and refunds the escrow price: the
+       package never stays with the player after a final loss */
+    fxRaw = mergeFx(fxRaw, {s: -game.rofrEscrow.stake,
+                            m: game.rofrEscrow.price});
+    text += ' החבילה חוזרת לרקנאטי וכסף הפיקדון מוחזר אליך.';
+  }
+  /* a club loan never pushes club debt past its ceiling: the
+     cash that really arrives shrinks with the debt that fits */
+  if (dealLiveNow() && wasOfficial && choice.clubDebt > 0 && fxRaw.k > 0){
+    var debtRoom = Math.max(0, 25 - ensureClubBudget().debt);
+    if (choice.clubDebt > debtRoom)
+      fxRaw.k = Math.round(fxRaw.k * debtRoom / choice.clubDebt * 10) / 10;
+  }
+  function dealLiveNow(){ return !choice.chance || success || partial; }
   var requestedStake = fxRaw.s || 0;
   var stakeSrc = stakeSourceFor(curId, choice);
   if (choice.failDest === 'rival' && !success && !partial)
@@ -6859,6 +7040,7 @@ function choose(choice){
   var fx = applyFx(fxRaw, {stakeSource: stakeSrc,
     fixedPrice: !!(choice.buyAll && success && !partial)});
   if (game.stake > 0) game.hadStake = true; /* leaving later is an exit, not the end */
+  if (choice.exitPkg) game.rofrEscrow = null; /* returned package: escrow is closed, a later small purchase starts fresh */
   /* the Ashkenazi package is exhausted only when the dormant shares
      are really gone; a partial deal leaves the rest in trust, and it
      can still be completed later — never bought twice */
@@ -6912,8 +7094,9 @@ function choose(choice){
       game.personalDebt = 0;
       text += ' החוב האישי לבנק נסגר.';
     } else if (choice.personalDebt){
-      game.personalDebt = Math.max(0, Math.round(((game.personalDebt || 0) + choice.personalDebt) * 10) / 10);
-      if (choice.personalDebt > 0)
+      var pdMove = Math.round(choice.personalDebt * (partial ? 0.5 : 1) * 10) / 10;
+      game.personalDebt = Math.max(0, Math.round(((game.personalDebt || 0) + pdMove) * 10) / 10);
+      if (pdMove > 0)
         text += ' נרשם לך חוב אישי של ' + fmtM(game.personalDebt) +
           ': בכל חודש יירד מההון האישי החזר עם ריבית, עד שהחוב ייסגר.';
       else if (game.personalDebt > 0)
@@ -6921,10 +7104,17 @@ function choose(choice){
     }
     /* club debt, the approved budget and emergency budgets move
        only on an official owner's decision */
-    if (wasOfficial && choice.clubDebt) cbFlags.debt = Math.round((cbFlags.debt + choice.clubDebt) * 10) / 10;
+    if (wasOfficial && choice.clubDebt){
+      var clubDebtMove = choice.clubDebt * (partial ? 0.5 : 1);
+      if (clubDebtMove > 0)
+        clubDebtMove = Math.min(clubDebtMove, Math.max(0, 25 - cbFlags.debt));
+      cbFlags.debt = Math.round((cbFlags.debt + clubDebtMove) * 10) / 10;
+    }
     if (wasOfficial && choice.budgetDelta)
-      cbFlags.approved = Math.max(16, Math.min(60, cbFlags.approved + choice.budgetDelta));
-    if (wasOfficial && choice.emergency) cbFlags.emergency += choice.emergency;
+      cbFlags.approved = Math.max(16, Math.min(60,
+        cbFlags.approved + Math.round(choice.budgetDelta * (partial ? 0.5 : 1))));
+    if (wasOfficial && choice.emergency)
+      cbFlags.emergency += Math.round(choice.emergency * (partial ? 0.5 : 1) * 10) / 10;
   }
   /* coach decisions really move the seat: a new coach takes the
      sideline (also on a partial success — the firing happened, the
@@ -6952,7 +7142,7 @@ function choose(choice){
   if (dealLive && wasOfficial && choice.gm != null) ensureCoach().gm = !!choice.gm;
   /* the club remembers this decision: sponsor, arena, captain,
      star and Yam state move with the outcome that really happened */
-  text += applyWorldEffect(curId, choice.idx, dealLive);
+  text += applyWorldEffect(curId, choice.idx, dealLive, partial);
   /* covering the injured star: the replacement / promoted youngster /
      emergency signing really replaces part of the star's absence in
      every game until he returns (see injuryImpact in simulateMonth).
@@ -6976,6 +7166,8 @@ function choose(choice){
   }
   if (dealLive && wasOfficial && choice.ultimatum){
     ensureCoach().ultimatum = choice.ultimatum;
+    ensureCoach().ultimatumWins = 0;
+    ensureCoach().ultimatumTotal = choice.ultimatum;
     text += ' האולטימטום נרשם: שלושת המשחקים הבאים יכריעו אם ' +
       coachName() + ' נשאר או הולך.';
   }
@@ -7024,12 +7216,14 @@ function choose(choice){
         : {round: game.round, stake: fx.s, price: Math.abs(fx.m || offerPkg.price),
            againstPlayer: true};
     } else {
-      var movedPkg = thirdPartyTransfer(offerPkg.stake, 'other');
+      var movedPkg = thirdPartyTransfer(offerPkg.stake, 'other',
+        offerSellerKey(curId));
       /* nobody left to sell means no buyer and no 30-day window:
          never open a refusal beat over a 0% package */
       game.buyOffer = movedPkg > 0 ?
         {round: game.round, stake: movedPkg,
-         price: offerPkg.price, againstPlayer: false} : null;
+         price: Math.round(offerPkg.price * movedPkg / offerPkg.stake),
+         againstPlayer: false} : null;
     }
     if (game.buyOffer)
       game.rofrPkg = {stake: game.buyOffer.stake, price: game.buyOffer.price,
@@ -7042,10 +7236,12 @@ function choose(choice){
     game.rofrPkg = {stake: fx.s, price: -fx.m, againstPlayer: true};
   }
   if (game.buyOffer && game.buyOffer.againstPlayer &&
-      game.buyOffer.round === game.round){
-    var esc0 = game.rofrEscrow || {stake:0, price:0};
-    game.rofrEscrow = {stake: round2(esc0.stake + game.buyOffer.stake),
-                       price: Math.round(esc0.price + game.buyOffer.price)};
+      game.buyOffer.round === game.round &&
+      !ROFR_SETTLE[curId] && curId !== 'chain-rofr-buy'){
+    /* a new purchase opens a fresh escrow for that package only;
+       it never stacks onto an old, already-returned package */
+    game.rofrEscrow = {stake: round2(game.buyOffer.stake),
+                       price: Math.round(game.buyOffer.price)};
   }
   /* the rival's internal purchase moves in the ledger too, unless the
      player froze it in arbitration or bought the package instead */
@@ -7182,8 +7378,8 @@ function paceBand(profile, games){
   var band = PACE_BAND + (profile[2] || 0) * Math.max(0, games - PACE_SWITCH) +
              Math.max(0, 10 - games) * 0.18;
   if (profile[4] != null && games <= PACE_SWITCH)
-    band = Math.min(band, profile[4]);
-  return band;
+    band = Math.min(band, Math.max(profile[4], 1.05));
+  return Math.max(band, 1.05);
 }
 /* pull one rival's record back inside its band, keeping its games;
    the point difference moves with the flipped results, but the
@@ -7229,7 +7425,16 @@ function tablePos(macW, macL, table, macDiff){
   });
   return ahead + 1;
 }
-function advanceTable(table, profiles, games, vsMac){
+function advanceTable(table, profiles, games, vsMac, anchor){
+  function paceTarget(profile, i, total){
+    if (anchor && anchor.startWins && total >= anchor.baseGames){
+      var base = anchor.baseGames;
+      return anchor.startWins[i] +
+        profile[0] * Math.max(0, Math.min(total, PACE_SWITCH) - base) +
+        profile[1] * Math.max(0, total - PACE_SWITCH);
+    }
+    return paceWins(profile, total);
+  }
   table.forEach(function(t, i){
     var profile = profiles[i], played = 0;
     if (vsMac && vsMac[i] != null){
@@ -7242,15 +7447,12 @@ function advanceTable(table, profiles, games, vsMac){
       else { t[0]++; t[4] = (t[4] || 0) + 1; }
       t[2] = (t[2] || 0) - margin;
       t[5] = (t[5] || 0) + margin;
-      /* the band applies after the head-to-head too: beating
-         Maccabi cannot by itself carry a rival past its pace band
-         (and so past a 20-4 or 20-6 Maccabi), and losing to
-         Maccabi cannot drop it below the band either — the rival's
-         other results that month are what give way */
-      clampToBand(t, profile);
+      /* the head-to-head result stands exactly as played: the
+         table never deletes a result to fit a pace curve. Only
+         the rival's other, future results lean back toward pace. */
     }
     for (var g = played; g < games; g++){
-      var total = t[0] + t[1] + 1, target = paceWins(profile, total),
+      var total = t[0] + t[1] + 1, target = paceTarget(profile, i, total),
           band = paceBand(profile, total);
       var canWin = t[0] + 1 <= target + band + 1e-9;
       var canLose = t[0] >= target - band - 1e-9;
@@ -7259,7 +7461,7 @@ function advanceTable(table, profiles, games, vsMac){
       else if (canLose && !canWin) win = false;
       else {
         var pace = total <= PACE_SWITCH ? profile[0] : profile[1];
-        var drift = t[0] - paceWins(profile, total - 1);
+        var drift = t[0] - paceTarget(profile, i, total - 1);
         /* a streaky profile (fourth number) is pulled back to its
            late pace only weakly, so its finish spreads wider */
         var pull = (total > PACE_SWITCH && profile[3] != null) ? profile[3] : 0.3;
@@ -7326,21 +7528,19 @@ function ensureClubTables(c){
      from its record, then the real scores take over from there */
   if (!isFinite(c.euroDiff)) c.euroDiff = ((c.euroW || 0) - (c.euroL || 0)) * 8;
   if (!isFinite(c.leagueDiff)) c.leagueDiff = ((c.leagueW || 0) - (c.leagueL || 0)) * 8;
-  clampTableBand(c.euroTable, EURO_PROFILES);
-  clampTableBand(c.leagueTable, LEAGUE_PROFILES);
   c.euroPos = tablePos(c.euroW || 0, c.euroL || 0, c.euroTable, c.euroDiff);
   c.leaguePos = tablePos(c.leagueW || 0, c.leagueL || 0, c.leagueTable, c.leagueDiff);
 }
 function cleanTable(raw, startWins, baseGames, macW, macL, profiles){
   if (!validTable(raw, startWins.length))
-    return clampTableBand(synthTable(startWins, baseGames, macW, macL), profiles);
-  return clampTableBand(raw.map(function(t){
+    return synthTable(startWins, baseGames, macW, macL);
+  return raw.map(function(t){
     var w = saveInt(t[0], 0, 200, 0), l = saveInt(t[1], 0, 200, 0);
     return [w, l,
             saveInt(t[2], -2000, 2000, (w - l) * 6),
             saveInt(t[3], 0, 10, 0), saveInt(t[4], 0, 10, 0),
             saveInt(t[5], -500, 500, 0)];
-  }), profiles);
+  });
 }
 var INJURY_ROLES = ['הגארד המוביל','הסנטר הפותח','הקפטן','הכוכב הצעיר','הפורוורד הזר','הרכז המחליף','הקלעי המוביל','הפורוורד הפותח'];
 var INJURY_TYPES = ['קרסול','ברך','גב תחתון','שריר הירך','כתף','אצבע ביד הזורקת'];
@@ -7372,7 +7572,14 @@ function injuryCoverRelief(){
   return cov && cov.months > 0 ? Math.max(0, Math.min(0.95, cov.relief || 0)) : 0;
 }
 function injuryImpact(){
-  return injuryImpactRaw() * (1 - injuryCoverRelief());
+  if (!game || !game.club || !Array.isArray(game.club.injuries)) return 0;
+  var relief = injuryCoverRelief(), sum = 0;
+  game.club.injuries.forEach(function(inj){
+    /* a cover signing replaces part of the star's absence only;
+       every other injured player still costs the team in full */
+    sum += injuryImpactOf(inj) * (inj.star ? (1 - relief) : 1);
+  });
+  return Math.min(0.20, sum);
 }
 function starInjuryNow(){
   if (!game) return null;
@@ -7398,7 +7605,10 @@ function blankSeasonRecord(label){
 }
 function seasonRecordScore(season){
   if (!season) return -999;
-  return season.wins + season.titles * 8 - season.losses * 0.5;
+  var games = (season.wins || 0) + (season.losses || 0);
+  if (games < 15) return -999 + games;
+  return (season.wins / games) * 60 + season.titles * 8 +
+    Math.min(season.wins, 45) * 0.15;
 }
 function ensureRecords(){
   if (!game) return null;
@@ -7712,10 +7922,16 @@ function budgetActionBlock(a, finishedRound){
     return 'אין לך 5 מיליון פנויים בהון האישי';
   if (a.id === 'emergencyOwn' && game.money < 6)
     return 'אין לך 6 מיליון פנויים בהון האישי';
-  if ((a.id === 'lower' || a.id === 'cuts') && cb.approved <= 19)
-    return 'התקציב כבר נמוך מדי לקיצוץ נוסף';
-  if ((a.id === 'loan' || a.id === 'emergencyLoan') && cb.debt >= 25)
-    return 'החוב של המועדון כבר גבוה מדי להלוואה נוספת';
+  if (a.id === 'raise' && cb.approved > 55)
+    return 'התקציב כבר כמעט במקסימום: העלאה נוספת לא תיכנס במלואה, אז לא לוקחים עליה כסף';
+  if (a.id === 'lower' && cb.approved < 20)
+    return 'התקציב כבר נמוך מדי להורדה של 4 מיליון';
+  if (a.id === 'cuts' && cb.approved < 19)
+    return 'התקציב כבר נמוך מדי לקיצוץ של 3 מיליון';
+  if (a.id === 'loan' && cb.debt + 8 > 25)
+    return 'הלוואה של 8 מיליון תעבור את תקרת החוב של המועדון';
+  if (a.id === 'emergencyLoan' && cb.debt + 6 > 25)
+    return 'הלוואת חירום של 6 מיליון תעבור את תקרת החוב של המועדון';
   if (a.id === 'sponsor' && finishedRound - cb.sponsorRound < 12)
     return 'חסות חדשה כבר נחתמה בשנה האחרונה, צריך לחכות';
   if (a.id === 'euroReturn' && !inEuroReturn())
@@ -7724,6 +7940,8 @@ function budgetActionBlock(a, finishedRound){
     return 'אין לך 3 מיליון פנויים בהון האישי';
   if (a.id === 'tickets' && (cb.securityMonths > 0 || cb.euroReturn > 0))
     return 'משחקי הבית בבלגרד, אין כרטיסים להעלות';
+  if (a.id === 'tickets' && [6,7].indexOf((11 + (finishedRound - 1)) % 12) >= 0)
+    return 'פגרה: אין משחקים ואין כרטיסים להעלות עכשיו';
   if (a.id === 'tickets' && finishedRound - cb.ticketRound < 12)
     return 'המחירים כבר עלו בשנה האחרונה, היציע לא יספוג עוד';
   if (a.id === 'sell' && finishedRound - cb.sellRound < 12)
@@ -7824,7 +8042,7 @@ function doBudgetAction(id, finishedRound){
   } else if (id === 'sponsor'){
     /* a $4M deal in total: half now, half spread over the year */
     fx = {k:2, r:4, f:3, mo:3, v:3};
-    cb.sponsorBoost = round1(cb.sponsorBoost + 2); cb.sponsorRound = finishedRound;
+    cb.sponsorBoost = 2; cb.sponsorRound = finishedRound;
     text = 'חסות משנית חדשה נחתמה, 4 מיליון בסך הכול: 2 מיליון נכנסו עכשיו לקופת המועדון, ועוד 2 מיליון ייכנסו מהחסות לאורך השנה הקרובה. הספונסר הראשי נשאר אחד, כמו שצריך.';
   } else if (id === 'sell'){
     fx = {k:7, t:-7, f:-6, mo:-4, r:-2};
@@ -7833,12 +8051,16 @@ function doBudgetAction(id, finishedRound){
     text = 'שחקן בכיר נמכר ו־7 מיליון נכנסו לקופת המועדון. הגירעון הצטמצם, אבל הסגל נחלש והאוהדים כועסים על המכירה.';
     if (worldSell.star.inClub){
       worldSell.star.inClub = false;
+      if (game.club && Array.isArray(game.club.injuries))
+        game.club.injuries = game.club.injuries.filter(function(inj){
+          return !inj.star; });
+      game.starInjury = null; game.injuryCover = null;
       text += ' מי שנמכר הוא הכוכב המוביל עצמו: הוא עזב את מכבי ולא יחזור לבקש חוזה.';
     }
   } else if (id === 'tickets'){
     /* $3M in total, not $3M now plus another $3M later */
     fx = {k:1.5, f:-7, r:-2, mo:-2};
-    cb.ticketBoost = round1(cb.ticketBoost + 1.5); cb.ticketRound = finishedRound;
+    cb.ticketBoost = 1.5; cb.ticketRound = finishedRound;
     text = 'מחירי הכרטיסים עלו, כ־3 מיליון בסך הכול: חלק נכנס לקופה עכשיו והשאר מהכנסות הכרטיסים לאורך השנה הקרובה, אבל ביציע מרגישים שסוחטים אותם.';
   } else if (id === 'loan'){
     fx = {k:8, r:-3, mo:-2};
@@ -8011,7 +8233,9 @@ function renderClubStatus(labelOverride){
     row('״נשארים במפה״', mapOrgLabel(mapOrgNow()) +
         ' <span class="cc-sub">ארגון האוהדים</span>') +
     row('מאמן', ensureCoach().name +
-        (ensureCoach().ultimatum > 0 ? ' <span class="cc-sub">באולטימטום: שלושה משחקים להכרעה</span>' :
+        (ensureCoach().ultimatum > 0 ? ' <span class="cc-sub">באולטימטום: נשארו ' +
+          ensureCoach().ultimatum + ' משחקים, ' +
+          (ensureCoach().ultimatumWins || 0) + ' ניצחונות עד עכשיו</span>' :
          ensureCoach().gm ? ' <span class="cc-sub">עם GM חזק מעליו</span>' : '')) +
     row('תקציב מועדון ' + seasonLabel(ensureClubBudget().season),
         fmtM(ensureClubBudget().approved) + ' <span class="cc-sub">' +
@@ -8116,6 +8340,16 @@ var MONTH_EVENTS = [
   {id:'ev-fun-falafel',cat:'city',when:'any',text:'התור לדוכן הפלאפל מול ההיכל ארוך מהתור לקופות. מישהו מציע למכור כרטיסים גם שם.',fx:{f:3,r:2,v:2}}
 ];
 function monthEventOk(e){
+  var hallEvent = ['ev-tickets-surge','ev-fans-derby-week','ev-city-arena',
+    'ev-arena-full','ev-market-arena-rights','ev-fans-tifo',
+    'ev-fans-boycott-talk','ev-fans-derby-win-talk','ev-fun-falafel']
+    .indexOf(e.id) >= 0;
+  if (hallEvent){
+    var monthNow = (11 + (game.round - 1)) % 12;
+    var cbNow = ensureClubBudget();
+    if (monthNow === 6 || monthNow === 7 || cbNow.securityMonths > 0 ||
+        cbNow.euroReturn > 0) return false;
+  }
   if ((e.cat === 'rival' || e.text.indexOf('{rival}') >= 0) &&
       (game.stake >= 99.95 ||
        (game.owners && (game.owners[rivalOwnerKey()] || 0) <= 0.05)))
@@ -8159,6 +8393,48 @@ function pickMonthEvents(phase){
     rememberRecent(ev.id);
   }
   return picked;
+}
+/* a real season schedule: every league opponent twice (26 games),
+   every EuroLeague opponent twice plus two return fixtures (38).
+   The list is generated once per season, saved with the career,
+   shown in the club status, and the monthly simulation plays the
+   next fixtures on it instead of drawing random opponents. */
+function buildScheduleList(pool, total, played, firstOpp){
+  var remaining = total - played, list = [], bag = [];
+  while (bag.length < remaining) bag = bag.concat(shuffled(pool));
+  bag = bag.slice(0, remaining);
+  if (firstOpp && bag.length){
+    var at = bag.indexOf(firstOpp);
+    if (at > 0){ bag.splice(at, 1); bag.unshift(firstOpp); }
+    else if (at < 0) bag[0] = firstOpp;
+  }
+  for (var i = 0; i < played; i++) list.push(pool[i % pool.length]);
+  return list.concat(bag);
+}
+function ensureSchedule(){
+  if (!game || !game.club) return null;
+  var c = game.club;
+  var euroPlayed = (c.euroW || 0) + (c.euroL || 0);
+  var leaguePlayed = (c.leagueW || 0) + (c.leagueL || 0);
+  var sch = game.schedule;
+  if (!sch || !Array.isArray(sch.euro) || sch.euro.length !== 38 ||
+      !Array.isArray(sch.league) || sch.league.length !== 26){
+    sch = {
+      euro: buildScheduleList(EURO_OPP, 38, Math.min(38, euroPlayed),
+        euroPlayed === 18 ? 'אנאדולו אפס' : null),
+      league: buildScheduleList(LEAGUE_OPP, 26, Math.min(26, leaguePlayed), null)
+    };
+    game.schedule = sch;
+  }
+  return sch;
+}
+function nextFixture(comp){
+  var sch = ensureSchedule(); if (!sch || !game.club) return null;
+  var played = comp === 'euro' ?
+    (game.club.euroW || 0) + (game.club.euroL || 0) :
+    (game.club.leagueW || 0) + (game.club.leagueL || 0);
+  var list = comp === 'euro' ? sch.euro : sch.league;
+  return played < list.length ? list[played] : null;
 }
 function pickOpps(pool, count, last){
   var a = shuffled(pool);
@@ -8206,6 +8482,8 @@ function simulateMonth(finishedRound){
     c.leagueTable = LEAGUE_OPP.map(function(){ return [0, 0, 0, 0, 0, 0]; });
     c.euroTable = EURO_OPP.map(function(){ return [0, 0, 0, 0, 0, 0]; });
     c.leaguePos = 1; c.euroPos = 1; /* recomputed from the table below */
+    game.schedule = null; /* a fresh fixture list for the new season */
+    ensureSchedule();
     priorityNews.push('עונה חדשה יצאה לדרך: המאזנים אופסו, ומכבי מתחילה מחדש בליגה וביורוליג.');
   }
   /* recovery is counted after this month's games (below), so an
@@ -8269,12 +8547,20 @@ function simulateMonth(finishedRound){
                   oppScore: win ? winScore - margin : winScore, win: win});
     c.form.push(win ? 'W' : 'L');
     if (c.form.length > 10) c.form = c.form.slice(-10);
-    /* career records follow every game, in the order played */
-    rec.curWinStreak = win ? rec.curWinStreak + 1 : 0;
-    if (rec.curWinStreak > rec.bestWinStreak)
-      rec.bestWinStreak = rec.curWinStreak;
-    if (win){ rec.season.wins++; rec.totalWins++; }
-    else { rec.season.losses++; rec.totalLosses++; }
+    /* career records follow official games only: preseason
+       friendlies never inflate a season record or a win streak */
+    if (comp !== 'friendly'){
+      rec.curWinStreak = win ? rec.curWinStreak + 1 : 0;
+      if (rec.curWinStreak > rec.bestWinStreak)
+        rec.bestWinStreak = rec.curWinStreak;
+      if (win){ rec.season.wins++; rec.totalWins++; }
+      else { rec.season.losses++; rec.totalLosses++; }
+      var coachNow = ensureCoach();
+      if (coachNow.ultimatum > 0){
+        coachNow.ultimatum--;
+        if (win) coachNow.ultimatumWins = (coachNow.ultimatumWins || 0) + 1;
+      }
+    }
     if (comp === 'league'){
       if (win){ lw++; c.leagueW++; } else { ll++; c.leagueL++; }
       c.leagueDiff = (c.leagueDiff || 0) + (win ? margin : -margin);
@@ -8295,14 +8581,14 @@ function simulateMonth(finishedRound){
     return win;
   }
   if (!game.lastOpps) game.lastOpps = {league: [], euro: []};
-  var leagueOpps = pickOpps(LEAGUE_OPP, leagueGames, game.lastOpps.league), i;
-  if (leagueGames && leagueOpps.indexOf('הפועל תל אביב') < 0 &&
-      game.lastOpps.league.indexOf('הפועל תל אביב') < 0 && Math.random() < 0.3)
-    leagueOpps[leagueOpps.length - 1] = 'הפועל תל אביב';
+  var scheduleNow = ensureSchedule();
+  var leaguePlayedBefore = (c.leagueW || 0) + (c.leagueL || 0);
+  var euroPlayedBefore = (c.euroW || 0) + (c.euroL || 0);
+  var leagueOpps = scheduleNow.league.slice(leaguePlayedBefore,
+    leaguePlayedBefore + leagueGames), i;
   for (i = 0; i < leagueGames; i++) playGame('league', leagueOpps[i]);
-  var euroOpps = pickOpps(EURO_OPP, euroGames, game.lastOpps.euro);
-  if (idx === 11 && euroGames) /* real next fixture: Anadolu Efes, 23 Dec 2026 in Belgrade */
-    euroOpps[0] = 'אנאדולו אפס';
+  var euroOpps = scheduleNow.euro.slice(euroPlayedBefore,
+    euroPlayedBefore + euroGames);
   for (i = 0; i < euroGames; i++) playGame('euro', euroOpps[i]);
   if (leagueGames) game.lastOpps.league = leagueOpps.slice();
   if (euroGames) game.lastOpps.euro = euroOpps.slice();
@@ -8315,13 +8601,46 @@ function simulateMonth(finishedRound){
      quarter-final, semi-final, final. Lose once and it is over.
      The career starts in December 2026, so the first Winner Cup
      in the game is September 2027. */
+  function seededLeagueNames(){
+    return LEAGUE_OPP.map(function(name, i){
+      var t = c.leagueTable[i] || [0, 0, 0];
+      return {name:name, pct:(t[0] + t[1]) ? t[0] / (t[0] + t[1]) : 0,
+              w:t[0], diff:t[2] || 0};
+    }).sort(function(a, b){
+      return b.pct - a.pct || b.w - a.w || b.diff - a.diff;
+    }).map(function(x){ return x.name; });
+  }
+  function cupBracketOpps(){
+    /* seeded bracket 1v8, 2v7, 3v6, 4v5 from the league table;
+       the other ties are played out by seed strength, so an
+       eliminated team can never reappear in the next round */
+    var names = seededLeagueNames(), macSeed = Math.min(8, c.leaguePos || 8);
+    function seedTeam(seed){
+      var at = seed < macSeed ? seed - 1 : seed - 2;
+      return names[Math.max(0, Math.min(names.length - 1, at))];
+    }
+    function tieWinner(aSeed, bSeed){
+      var p = 0.5 + (bSeed - aSeed) * 0.07;
+      return Math.random() < p ? aSeed : bSeed;
+    }
+    var pairs = [[1,8],[4,5],[2,7],[3,6]], semiSeeds = [];
+    pairs.forEach(function(pair){
+      if (pair.indexOf(macSeed) >= 0) semiSeeds.push(macSeed);
+      else semiSeeds.push(tieWinner(pair[0], pair[1]));
+    });
+    var mySemi = semiSeeds[0] === macSeed || semiSeeds[1] === macSeed ? 0 : 1;
+    var semiBase = mySemi * 2;
+    var sfSeed = semiSeeds[semiBase] === macSeed ?
+      semiSeeds[semiBase + 1] : semiSeeds[semiBase];
+    var otherSemi = mySemi === 0 ? [semiSeeds[2], semiSeeds[3]] :
+                                   [semiSeeds[0], semiSeeds[1]];
+    var finalSeed = tieWinner(otherSemi[0], otherSemi[1]);
+    return [seedTeam(9 - macSeed), seedTeam(sfSeed), seedTeam(finalSeed)];
+  }
   var winnerCupTitle = false;
   if (m === 8){
     var winnerStages = ['רבע גמר גביע ווינר', 'חצי גמר גביע ווינר', 'גמר גביע ווינר'];
-    var winnerOpps = pickOpps(LEAGUE_OPP.filter(function(o){
-      return o !== 'הפועל תל אביב' && o !== 'הפועל ירושלים';
-    }), 2, []);
-    winnerOpps.push(pickOne(['הפועל תל אביב','הפועל ירושלים']));
+    var winnerOpps = cupBracketOpps();
     for (i = 0; i < 3; i++){
       var winnerWin = playGame('winnerCup', winnerOpps[i] + ' (' + winnerStages[i] + ')');
       if (!winnerWin){
@@ -8343,10 +8662,7 @@ function simulateMonth(finishedRound){
   var cupTitle = false;
   if (m === 1){
     var cupStages = ['רבע גמר גביע המדינה', 'חצי גמר גביע המדינה', 'גמר גביע המדינה'];
-    var cupOpps = pickOpps(LEAGUE_OPP.filter(function(o){
-      return o !== 'הפועל תל אביב' && o !== 'הפועל ירושלים';
-    }), 2, []);
-    cupOpps.push(pickOne(['הפועל תל אביב','הפועל ירושלים']));
+    var cupOpps = cupBracketOpps();
     for (i = 0; i < 3; i++){
       var cupWin = playGame('cup', cupOpps[i] + ' (' + cupStages[i] + ')');
       if (!cupWin){
@@ -8369,28 +8685,55 @@ function simulateMonth(finishedRound){
      then the Final Four. */
   var euroTitle = false;
   if (m === 4){
-    var inPlayoffs = false;
+    var inPlayoffs = false, playoffSeed = c.euroPos;
+    var euroSeeded = EURO_OPP.map(function(name, i){
+      var t = c.euroTable[i] || [0, 0, 0];
+      return {name:name, pct:(t[0] + t[1]) ? t[0] / (t[0] + t[1]) : 0,
+              w:t[0], diff:t[2] || 0};
+    }).sort(function(a, b){
+      return b.pct - a.pct || b.w - a.w || b.diff - a.diff;
+    }).map(function(x){ return x.name; });
+    function euroSeedTeam(seed){
+      var at = seed < c.euroPos ? seed - 1 : seed - 2;
+      return euroSeeded[Math.max(0, Math.min(euroSeeded.length - 1, at))];
+    }
+    function otherTieWinner(aSeed, bSeed){
+      return Math.random() < 0.5 + (bSeed - aSeed) * 0.06 ? aSeed : bSeed;
+    }
     if (c.euroPos <= 6){
       inPlayoffs = true;
       priorityNews.push('מכבי סיימה במקום ' + c.euroPos +
         ' בעונה הסדירה של היורוליג ועולה ישירות לפלייאוף.');
     } else if (c.euroPos <= 10){
-      var playinOpp = pickOne(EURO_OPP);
-      var playinWin = playGame('playin', playinOpp + ' (פלייאין יורוליג)');
+      /* real play-in: 7v8 (winner is 7th, loser gets one more
+         game), 9v10 (loser is out, winner plays the 7v8 loser
+         for 8th). Places 9-10 never get a second chance. */
+      var firstOppSeed = c.euroPos === 7 ? 8 : c.euroPos === 8 ? 7 :
+                         c.euroPos === 9 ? 10 : 9;
+      var playinOpp = euroSeedTeam(firstOppSeed);
+      var playinWin = playGame('playin', playinOpp + ' (פלייאין יורוליג, מקום ' +
+        c.euroPos + ' מול ' + firstOppSeed + ')');
       if (playinWin && c.euroPos <= 8){
-        inPlayoffs = true;
+        inPlayoffs = true; playoffSeed = 7;
         priorityNews.push('ניצחון בפלייאין היורוליג על ' + playinOpp +
-          ': מכבי בפלייאוף.');
+          ': מכבי בפלייאוף מהמקום השביעי.');
+      } else if (!playinWin && c.euroPos >= 9){
+        priorityNews.push('מכבי מפסידה ל' + playinOpp +
+          ' בפלייאין ומודחת מיד: מקומות 9-10 לא מקבלים הזדמנות שנייה. העונה האירופית נגמרת בלי פלייאוף.');
       } else {
-        var playinOpp2 = pickOne(EURO_OPP.filter(function(o){ return o !== playinOpp; }));
-        var playinWin2 = playGame('playin', playinOpp2 + ' (פלייאין יורוליג, משחק מכריע)');
+        var deciderOppSeed = c.euroPos <= 8 ?
+          otherTieWinner(9, 10) :
+          (otherTieWinner(7, 8) === 7 ? 8 : 7);
+        var playinOpp2 = euroSeedTeam(deciderOppSeed);
+        var playinWin2 = playGame('playin', playinOpp2 +
+          ' (פלייאין יורוליג, משחק מכריע על המקום השמיני)');
         if (playinWin2){
-          inPlayoffs = true;
+          inPlayoffs = true; playoffSeed = 8;
           priorityNews.push('מכבי שורדת את הפלייאין של היורוליג מול ' +
-            playinOpp2 + ' ועולה לפלייאוף מהמקום ה־' + c.euroPos + '.');
+            playinOpp2 + ' ועולה לפלייאוף מהמקום השמיני.');
         } else {
-          priorityNews.push('מכבי מודחת בפלייאין היורוליג. העונה האירופית נגמרת במקום ' +
-            c.euroPos + ', בלי פלייאוף.');
+          priorityNews.push('מכבי מודחת בפלייאין היורוליג מול ' + playinOpp2 +
+            '. העונה האירופית נגמרת בלי פלייאוף.');
         }
       }
     } else {
@@ -8398,7 +8741,7 @@ function simulateMonth(finishedRound){
         ' ביורוליג, מחוץ לפלייאין. אין פלייאוף אירופי העונה.');
     }
     if (inPlayoffs){
-      var seriesOpp = pickOne(EURO_STRONG.concat(EURO_OPP.slice(0, 6)));
+      var seriesOpp = euroSeedTeam(9 - playoffSeed);
       var seriesW = 0, seriesL = 0;
       while (seriesW < 3 && seriesL < 3){
         if (playGame('euroPlayoff', seriesOpp + ' (פלייאוף יורוליג)')) seriesW++;
@@ -8407,10 +8750,21 @@ function simulateMonth(finishedRound){
       if (seriesW === 3){
         priorityNews.unshift('מכבי מנצחת את ' + seriesOpp + ' ' + seriesW + '-' + seriesL +
           ' בסדרת הפלייאוף של היורוליג ועולה לפיינל פור!');
-        var semiOpp = pickOne(EURO_STRONG.filter(function(o){ return o !== seriesOpp; }));
+        /* Final Four bracket: winner 1v8 meets winner 4v5,
+           winner 2v7 meets winner 3v6 */
+        var f4Pairs = [[1,8],[4,5],[2,7],[3,6]], f4Winners = [];
+        f4Pairs.forEach(function(pair){
+          f4Winners.push(pair.indexOf(playoffSeed) >= 0 ? playoffSeed :
+            otherTieWinner(pair[0], pair[1]));
+        });
+        var myF4 = (f4Winners[0] === playoffSeed || f4Winners[1] === playoffSeed) ? 0 : 1;
+        var semiSeed = f4Winners[myF4 * 2] === playoffSeed ?
+          f4Winners[myF4 * 2 + 1] : f4Winners[myF4 * 2];
+        var semiOpp = euroSeedTeam(semiSeed);
         if (playGame('finalFour', semiOpp + ' (חצי גמר פיינל פור)')){
-          var finalOpp = pickOne(EURO_STRONG.filter(function(o){
-            return o !== seriesOpp && o !== semiOpp; }));
+          var otherF4 = myF4 === 0 ? [f4Winners[2], f4Winners[3]] :
+                                     [f4Winners[0], f4Winners[1]];
+          var finalOpp = euroSeedTeam(otherTieWinner(otherF4[0], otherF4[1]));
           if (playGame('finalFour', finalOpp + ' (גמר היורוליג)')){
             euroTitle = true;
             addTitle('אליפות יורוליג', 2026 + Math.floor(idx / 12));
@@ -8467,9 +8821,21 @@ function simulateMonth(finishedRound){
     } else {
       priorityNews.push('מכבי מנצחת את ' + qfOpp + ' ' + qf.sw + '-' + qf.sl +
         ' ברבע גמר הפלייאוף ועולה לחצי הגמר.');
-      var sfPool = seeded.slice(0, 4).map(function(x){ return x.name; })
-        .filter(function(n){ return n !== qfOpp; });
-      var sfOpp = pickOne(sfPool.length ? sfPool : ['הפועל ירושלים']);
+      /* bracket: winner 1v8 meets winner 4v5, winner 2v7 meets
+         winner 3v6; the other series are played by seed */
+      function bracketWinner(aSeed, bSeed){
+        return Math.random() < 0.5 + (bSeed - aSeed) * 0.08 ? aSeed : bSeed;
+      }
+      var qfPairs = [[1,8],[4,5],[2,7],[3,6]], qfWinners = [];
+      qfPairs.forEach(function(pair){
+        qfWinners.push(pair.indexOf(c.leaguePos) >= 0 ? c.leaguePos :
+          bracketWinner(pair[0], pair[1]));
+      });
+      var myBracket = (qfWinners[0] === c.leaguePos ||
+        qfWinners[1] === c.leaguePos) ? 0 : 1;
+      var sfSeedL = qfWinners[myBracket * 2] === c.leaguePos ?
+        qfWinners[myBracket * 2 + 1] : qfWinners[myBracket * 2];
+      var sfOpp = seedName(sfSeedL);
       var sf = leagueSeries(sfOpp, 'חצי גמר פלייאוף ליגת ווינר', 3);
       if (!sf.won){
         priorityNews.push('מכבי מודחת בחצי גמר פלייאוף ליגת ווינר מול ' +
@@ -8477,12 +8843,9 @@ function simulateMonth(finishedRound){
       } else {
         priorityNews.push('מכבי מנצחת את ' + sfOpp + ' ' + sf.sw + '-' + sf.sl +
           ' בחצי הגמר ועולה לגמר ליגת ווינר!');
-        var finalPool = ['הפועל תל אביב', 'הפועל ירושלים'].concat(
-          seeded.slice(0, 3).map(function(x){ return x.name; }))
-          .filter(function(n, i, a){
-            return n !== qfOpp && n !== sfOpp && a.indexOf(n) === i;
-          });
-        var finalOppL = pickOne(finalPool.length ? finalPool : ['הפועל תל אביב']);
+        var otherBracket = myBracket === 0 ?
+          [qfWinners[2], qfWinners[3]] : [qfWinners[0], qfWinners[1]];
+        var finalOppL = seedName(bracketWinner(otherBracket[0], otherBracket[1]));
         var fin = leagueSeries(finalOppL, 'גמר ליגת ווינר', 2);
         if (fin.won){
           leagueTitle = true;
@@ -8552,11 +8915,13 @@ function simulateMonth(finishedRound){
     if (ei >= 0) vsMacEuro[ei] = r.mac - r.oppScore;
   });
   if (leagueGames && m !== 5){
-    advanceTable(c.leagueTable, LEAGUE_PROFILES, leagueGames, vsMacLeague);
+    advanceTable(c.leagueTable, LEAGUE_PROFILES, leagueGames, vsMacLeague,
+      idx <= 20 ? {baseGames:9, startWins:LEAGUE_START_W} : null);
     c.leaguePos = tablePos(c.leagueW, c.leagueL, c.leagueTable, c.leagueDiff);
   }
   if (euroGames){
-    advanceTable(c.euroTable, EURO_PROFILES, euroGames, vsMacEuro);
+    advanceTable(c.euroTable, EURO_PROFILES, euroGames, vsMacEuro,
+      idx <= 20 ? {baseGames:18, startWins:EURO_START_W} : null);
     c.euroPos = tablePos(c.euroW, c.euroL, c.euroTable, c.euroDiff);
   }
   if (m === 3){
@@ -8640,22 +9005,27 @@ function simulateMonth(finishedRound){
     priorityNews.push('פגרה: הצוות המקצועי מכין רשימת מועמדים לקיץ והאוהדים מחכים לשמות. בהמשך תוכל להביא שחקנים בעצמך.');
   if (phase === 'preseason')
     priorityNews.push('משחקי הכנה אחרונים לפני פתיחת העונה. ' + coachName() + ' בוחן הרכבים חדשים.');
-  if (game.stats.fans >= 70 && ensureClubBudget().securityMonths <= 0 && !ensureClubBudget().euroReturn) extraNews.push('ההיכל כמעט מלא בכל משחק, והכנסות הכרטיסים בשיא.');
-  else if (game.stats.fans <= 35 && ensureClubBudget().securityMonths <= 0 && !ensureClubBudget().euroReturn) extraNews.push('קרחות ביציע: מכירות הכרטיסים יורדות והאוהדים מצביעים ברגליים.');
+  if (phase !== 'offseason' && game.stats.fans >= 70 && ensureClubBudget().securityMonths <= 0 && !ensureClubBudget().euroReturn) extraNews.push('ההיכל כמעט מלא בכל משחק, והכנסות הכרטיסים בשיא.');
+  else if (phase !== 'offseason' && game.stats.fans <= 35 && ensureClubBudget().securityMonths <= 0 && !ensureClubBudget().euroReturn) extraNews.push('קרחות ביציע: מכירות הכרטיסים יורדות והאוהדים מצביעים ברגליים.');
   if (games && winRate <= 0.3) extraNews.push('הלחץ על ' + coachName() + ' גובר, והאוהדים שואלים כמה זמן ההנהלה עוד תגבה אותו.');
   if (games && winRate >= 0.75) extraNews.push(coachName() + ' מקבל מחמאות מכל אירופה על הכדורסל של מכבי החודש.');
   if (!game.arbClosed && game.stats.legal < 40) extraNews.push('בבוררות: חודש קשה משפטית, היריבים לוחצים והדיון הבא קריטי.');
   else if (!game.arbClosed && game.stats.legal >= 70) extraNews.push('בבוררות: הרוח נושבת לטובתך, והצד השני מתחיל לדבר על פשרה.');
+  var belgradeNews = ensureClubBudget().securityMonths > 0 ||
+    ensureClubBudget().euroReturn > 0;
   shuffled([
     'הכוכב הצעיר מהאקדמיה קיבל דקות משמעותיות והקהל התאהב בו.',
     'הרייטינג של משחקי מכבי עולה, וגופי השידור מרוצים.',
     'חנות המועדון מדווחת על מכירות חזקות של החולצה הצהובה.',
-    'ספונסר ותיק חידש את ההסכם עם המועדון לעוד עונה.',
+    ensureWorld().sponsor ?
+      'הספונסר הראשי מרוצה מהחשיפה של מכבי העונה.' :
+      'מכבי עדיין מחפשת ספונסר ראשי חדש.',
     'אוהדים ותיקים מספרים על עונות קשות יותר מזו. הפרספקטיבה עוזרת.',
     'הצוות המקצועי עובד על חיזוק נקודתי לקראת החודש הבא.',
-    'במחלקת הנוער חוגגים ניצחון בדרבי הצעירים.',
-    'ההיכל מתכונן לערב אירופי גדול, והכרטיסים נחטפים.'
-  ]).slice(0, 2).forEach(function(n){ extraNews.push(n); });
+    'במחלקת הנוער חוגגים ניצחון בדרבי הצעירים.'
+  ].concat(phase !== 'offseason' && !belgradeNews ?
+    ['ההיכל מתכונן לערב אירופי גדול, והכרטיסים נחטפים.'] : []))
+    .slice(0, 2).forEach(function(n){ extraNews.push(n); });
   var monthEvents = pickMonthEvents(phase);
   var eventTexts = monthEvents.map(function(e){ return fillText(e.text); });
   var eventFx = {};
@@ -8677,8 +9047,8 @@ function simulateMonth(finishedRound){
      empties ticket income and raises travel/security/hotel costs;
      club loans are repaid from the budget every month. */
   var cb = ensureClubBudget();
-  if (cb.sponsorBoost && finishedRound - cb.sponsorRound >= 12) cb.sponsorBoost = 0;
-  if (cb.ticketBoost && finishedRound - cb.ticketRound >= 12) cb.ticketBoost = 0;
+  if (cb.sponsorBoost && finishedRound - cb.sponsorRound > 12) cb.sponsorBoost = 0;
+  if (cb.ticketBoost && finishedRound - cb.ticketRound > 12) cb.ticketBoost = 0;
   var securityMonth = cb.securityMonths > 0;
   var returnMonth = !securityMonth && cb.euroReturn > 0;
   var belgradeMonth = securityMonth || returnMonth;
@@ -8713,9 +9083,11 @@ function simulateMonth(finishedRound){
       (game.stats.legal < 40 ? 0.15 : 0) + (securityMonth ? 0.25 : returnMonth ? 0.15 : 0),
     loan: 0 /* filled below: principal plus interest */
   };
-  var clubLoanPrincipal = cb.debt > 0 ? Math.min(cb.debt, 0.25 + cb.debt * 0.012) : 0;
-  var clubLoanInterest = cb.debt > 0 ? cb.debt * 0.007 : 0;
-  exp.loan = clubLoanPrincipal + clubLoanInterest;
+  var clubLoanPrincipal = cb.debt > 0 ?
+    round1(Math.min(cb.debt, Math.max(0.1, 0.25 + cb.debt * 0.012))) : 0;
+  var clubLoanInterest = cb.debt > 0 ? round1(cb.debt * 0.007) : 0;
+  exp.loan = cb.debt > 0 ?
+    Math.max(0.1, round1(clubLoanPrincipal + clubLoanInterest)) : 0;
   /* sponsorship, ticket, shop and broadcast money is the club's;
      lawyers and bank credit are the player's war budget */
   var CLUB_B_EVENTS = {'ev-sponsor-new':1, 'ev-sponsor-leave':1,
@@ -8842,6 +9214,17 @@ function simulateMonth(finishedRound){
   }
   /* "נשארים במפה" push the street every month: strongly for you
      lifts fan support and momentum, strongly against drags both */
+  /* momentum cools toward 50 every month, and resets much harder
+     over the summer, instead of staying extreme for months */
+  var momentumDrift = phase === 'offseason' || phase === 'preseason' ?
+    Math.round((50 - game.momentum) * 0.45) :
+    Math.round((50 - game.momentum) * (game.diff.drift || 0.08));
+  fx.mo = (fx.mo || 0) + momentumDrift;
+  /* "נשארים במפה" drift toward where your current position puts
+     you, a few points a month, so choices still matter */
+  var mapTarget = mapOrgTarget(), mapNow = mapOrgNow();
+  game.mapOrg = Math.max(-100, Math.min(100,
+    mapNow + Math.max(-4, Math.min(4, Math.round((mapTarget - mapNow) * 0.18)))));
   var mapSwing = mapOrgNow() >= 40 ? 1 : mapOrgNow() <= -40 ? -1 : 0;
   fx.f += mapSwing; fx.mo += mapSwing;
   var eventFxNoBudget = {};
@@ -8878,9 +9261,10 @@ function simulateMonth(finishedRound){
   var personalDebtService = null;
   if ((game.personalDebt || 0) > 0){
     var pdInterest = round1(game.personalDebt * 0.008);
-    var pdPrincipal = Math.min(game.personalDebt,
-      Math.max(1.5, round1(game.personalDebt * 0.04)));
-    var pdPayment = round1(pdPrincipal + pdInterest);
+    var pdPrincipal = round1(Math.min(game.personalDebt,
+      Math.max(0.1, Math.min(1.5, game.personalDebt),
+        round1(game.personalDebt * 0.04))));
+    var pdPayment = Math.max(0.1, round1(pdPrincipal + pdInterest));
     game.personalDebt = round1(Math.max(0, game.personalDebt - pdPrincipal));
     fx.m = round1((fx.m || 0) - pdPayment);
     personalDebtService = {payment: pdPayment, interest: pdInterest,
@@ -8897,12 +9281,26 @@ function simulateMonth(finishedRound){
      decision — and a terrible or great month can queue the next
      coach beat, so the sideline story follows the team */
   var coachNow = ensureCoach();
-  if (coachNow.ultimatum > 0 && games >= 3){
-    coachNow.ultimatum = 0;
-    if (winRate >= 0.5){
+  if (coachNow.kind === 'interim' &&
+      finishedRound - (coachNow.since || finishedRound) >= 3){
+    var permanentKind = game.stats.team >= 62 ? 'veteran' : 'young';
+    setCoach(permanentKind);
+    coachNow = ensureCoach();
+    priorityNews.unshift('אחרי שלושה חודשים כמאמן זמני, מכבי ממנה מאמן קבוע: ' +
+      coachNow.name + ' חותם ויוצא לדרך בלי תגית הזמני.');
+    news = assembleNews();
+  }
+  if (coachNow.ultimatum === 0 && (coachNow.ultimatumWins || 0) >= 0 &&
+      coachNow.ultimatumJudgedRound !== finishedRound &&
+      coachNow.ultimatumTotal === 3){
+    coachNow.ultimatumTotal = 0;
+    coachNow.ultimatumJudgedRound = finishedRound;
+    if ((coachNow.ultimatumWins || 0) >= 2){
       c.morale = clamp(c.morale + 6);
       fx.f = (fx.f || 0) + 3; fx.mo = (fx.mo || 0) + 3; fx.t = (fx.t || 0) + 2;
-      priorityNews.unshift(coachNow.name + ' עמד באולטימטום: התוצאות השתפרו, האוהדים נרגעו, והמאמן נשאר על הקווים עם גב מלא מההנהלה.');
+      priorityNews.unshift(coachNow.name + ' עמד באולטימטום של שלושת המשחקים הראשונים (' +
+        coachNow.ultimatumWins + ' ניצחונות): האוהדים נרגעו, והמאמן נשאר על הקווים עם גב מלא מההנהלה.');
+      coachNow.ultimatumWins = 0;
     } else {
       fx.f = (fx.f || 0) - 3; fx.mo = (fx.mo || 0) - 3;
       if (isOfficialOwner()){
@@ -8912,10 +9310,12 @@ function simulateMonth(finishedRound){
           game.chainQueue.push('chain-coach-ultimatum-fail');
         game.lastCoachRound = finishedRound;
       }
-      priorityNews.unshift(coachNow.name + ' לא עמד באולטימטום: עוד חודש רע, והאוהדים דורשים הכרעה. ההחלטה על המאמן מגיעה עכשיו.');
+      priorityNews.unshift(coachNow.name + ' לא עמד באולטימטום של שלושת המשחקים הראשונים (' +
+        (coachNow.ultimatumWins || 0) + ' ניצחונות בלבד), והאוהדים דורשים הכרעה. ההחלטה על המאמן מגיעה עכשיו.');
+      coachNow.ultimatumWins = 0;
     }
     news = assembleNews();
-  } else {
+  } else if (coachNow.ultimatum <= 0) {
     queueCoachBeat(finishedRound, winRate, games);
   }
 
@@ -9026,7 +9426,13 @@ var POST_TOPICS = [
    keys:['בעלות','מניות','שליטה','לקנות את מכבי','בעלים','אחזקה']},
   {id:'media', label:'התקשורת',
    keys:['תקשורת','עיתונאים','כתבים','כותרות','פודקאסט']},
-  {id:'maccabi', label:'מכבי', keys:['מכבי','המועדון','היכל']}
+  {id:'sponsor', label:'הספונסר',
+   keys:['ספונסר','חסות','חסויות','הייטק','sponsor']},
+  {id:'arena', label:'ההיכל',
+   keys:['היכל','אולם','בלגרד','שם ההיכל','היכל חדש','הבית שלנו']},
+  {id:'maporg', label:'״נשארים במפה״',
+   keys:['נשארים במפה','ארגון האוהדים']},
+  {id:'maccabi', label:'מכבי', keys:['מכבי','המועדון']}
 ];
 var POST_PLAYERS = [
   {name:'ים מדר', keys:['ים מדר','מדר']},
@@ -9192,6 +9598,11 @@ function analyzePost(rawText, campId, ownName){
     isPerson: !!(primary && primary.topic.person),
     secondaryLabel: secondary ?
       (secondary.topic.id === 'player' && playerName ? playerName : secondary.topic.label) : '',
+    playerName: playerName,
+    departedPlayer: !!(game && ((playerName === 'ים מדר' &&
+      ensureWorld().yam && !ensureWorld().yam.inClub) ||
+      (norm.indexOf('הכוכב') >= 0 && !ensureWorld().star.inClub) ||
+      (norm.indexOf('הקפטן') >= 0 && !ensureWorld().captain.inClub))),
     negatedPromise: /(לא|אין|בלי)\s*(מבטיח|מבטיחה|יהיה חיזוק|חיזוק)/.test(norm),
     intensity: /!{2,}/.test(text) || text.length > 180,
     profane: /(מטומטם|אידיוט|זבל|חרא|מניאק|טיפש|כלב)/.test(norm)
@@ -9269,6 +9680,19 @@ function postEffects(a){
     else if (a.topicId === 'ownership'){ add('f', 2); add('c', 1); add('mo', 1); }
     else { add('f', 1); add('r', 1); add('mo', 1); }
   }
+  if (a.topicId === 'sponsor'){
+    if (a.toneId === 'attack' || a.toneId === 'threat'){ add('r', -3); add('f', 1); }
+    else if (a.toneId === 'praise' || a.toneId === 'promise'){ add('r', 3); add('f', 2); }
+  }
+  if (a.topicId === 'arena'){
+    if (a.toneId === 'attack' || a.toneId === 'threat'){ add('f', 2); add('r', -2); }
+    else { add('f', 3); add('mo', 2); }
+  }
+  if (a.topicId === 'maporg'){
+    if (a.toneId === 'attack' || a.toneId === 'threat'){ add('f', -5); add('mo', -3); }
+    else { add('f', 4); add('mo', 2); add('r', 2); }
+  }
+  if (a.departedPlayer){ add('f', -1); add('r', -1); }
   if (a.profane){ add('r', -4); add('f', -2); }
   if (a.intensity && (a.toneId === 'attack' || a.toneId === 'threat')){
     add('mo', 1); add('r', -1);
@@ -9379,6 +9803,22 @@ function postImmediateReactions(a, repeat){
   }
   if (a.secondaryLabel && a.topicId !== 'generic' && a.topicId !== 'empty')
     mediaText += ' בפוסט הוזכר גם ' + a.secondaryLabel + '.';
+  var worldPost = ensureWorld(), cbPost = ensureClubBudget();
+  if (a.topicId === 'sponsor')
+    mediaText += worldPost.sponsor ?
+      ' הספונסר הראשי הנוכחי הוא ' + worldPost.sponsor.name +
+      ', בחוזה עד ' + dateLabel(worldPost.sponsor.until) + '.' :
+      ' למכבי אין כרגע ספונסר ראשי, והכנסות החסות נמוכות בהתאם.';
+  if (a.topicId === 'arena')
+    mediaText += (cbPost.securityMonths > 0 || cbPost.euroReturn > 0) ?
+      ' משחקי הבית עדיין בבלגרד, אז כל דיבור על ההיכל נמדד מול החזרה הביתה.' :
+      worldPost.arena.namingUntil > game.round ?
+      ' שם ההיכל מכור בחוזה עד ' + dateLabel(worldPost.arena.namingUntil) + '.' :
+      ' ההיכל הוא הבית, והאוהדים שומרים עליו מכל משמר.';
+  if (a.topicId === 'maporg')
+    mediaText += ' ״נשארים במפה״ כרגע ' + mapOrgLabel(mapOrgNow()) + '.';
+  if (a.departedPlayer)
+    mediaText += ' אבל השחקן שהזכרת כבר לא במכבי, והאוהדים שמו לב לזה מיד.';
   if (a.profane)
     mediaText += ' השפה בפוסט גררה ביקורת חריפה בתקשורת.';
   var out = [fansText, mediaText];
@@ -9509,6 +9949,28 @@ function postFollowUp(p, rep){
       'האוהדים מרגישים שההבטחה שלך מהחודש שעבר מתחילה להתקיים.' :
       'האוהדים לא שכחו את ההבטחה שלך מהחודש שעבר, והסבלנות שלהם נגמרת.';
     if (kept){ add('f', 3); add('r', 2); } else { add('f', -4); add('r', -3); add('mo', -1); }
+  } else if (p.topicId === 'sponsor'){
+    var sponsorNow = ensureWorld().sponsor;
+    text = sponsorNow ?
+      'הספונסר הראשי, ' + sponsorNow.name + ', הגיב לפוסט שלך מהחודש שעבר והבהיר שהחוזה עד ' +
+        dateLabel(sponsorNow.until) + ' תקף.' :
+      'אחרי הפוסט שלך על הספונסר מהחודש שעבר, במכבי עדיין מחפשים ספונסר ראשי וההכנסות נפגעות.';
+    if (sponsorNow){ add('r', 2); add('f', 1); } else { add('r', -2); add('f', -2); }
+  } else if (p.topicId === 'arena'){
+    var cbFollow = ensureClubBudget();
+    text = (cbFollow.securityMonths > 0 || cbFollow.euroReturn > 0) ?
+      'הפוסט שלך על ההיכל מהחודש שעבר חזר לכותרות, אבל משחקי הבית עדיין בבלגרד והאוהדים מחכים לחזרה.' :
+      'האוהדים עוד מדברים על הפוסט שלך על ההיכל מהחודש שעבר, במיוחד בכל ערב ביתי מלא.';
+    add('f', 2); add('mo', 1);
+  } else if (p.topicId === 'maporg'){
+    text = '״נשארים במפה״ הגיבו לפוסט שלך מהחודש שעבר. כרגע הם ' +
+      mapOrgLabel(mapOrgNow()) + ', והיציע מרגיש את זה.';
+    if (mapOrgNow() >= 40){ add('f', 3); add('mo', 2); }
+    else if (mapOrgNow() <= -40){ add('f', -3); add('mo', -2); }
+    else add('f', 1);
+  } else if (p.departedPlayer){
+    text = 'האוהדים עדיין מזכירים שדיברת בחודש שעבר על שחקן שכבר עזב את מכבי. כדאי להכיר את הסגל הנוכחי.';
+    add('f', -2); add('r', -2);
   } else if (p.topicId === 'media'){
     text = 'בתקשורת עוד זוכרים את הפוסט שלך עליהם מהחודש שעבר, וזה משפיע על הכותרות.';
     add('r', p.toneId === 'attack' ? -2 : 2);
@@ -9617,9 +10079,9 @@ function publishPost(presetId, customText){
     text = String(customText || '').trim().slice(0, 280);
     a = analyzePost(text, game.campId, game.isCustom ? game.name : '');
   }
-  var mediaScale = mediaScaleFor(a, finishedRound);
+  var mediaScale = a.toneId === 'silent' ? 1 : mediaScaleFor(a, finishedRound);
   var fxRaw = scaleMediaFx(postEffects(a), mediaScale);
-  var repeat = mediaScale < 0.6;
+  var repeat = a.toneId !== 'silent' && mediaScale < 0.6;
   var reactions = postImmediateReactions(a, repeat);
   if (repeat)
     reactions.push('הקהל והתקשורת כבר שמעו אותך הרבה בחודשים האחרונים, אז ההשפעה של עוד פוסט קטנה יותר.');
@@ -9631,11 +10093,12 @@ function publishPost(presetId, customText){
   game.lastPost = {round:finishedRound, topicId:a.topicId, topicLabel:a.topicLabel,
                    targetName:a.targetName, toneId:a.toneId, toneLabel:a.toneLabel,
                    text:text, reactions:reactions, fx:fx, presetId:presetId || ''};
-  rememberMedia(a, finishedRound, 'post', mediaScale);
+  if (a.toneId !== 'silent') rememberMedia(a, finishedRound, 'post', mediaScale);
   game.pendingPostReaction = {dueRound:finishedRound + 1, topicId:a.topicId,
     topicLabel:a.topicLabel, targetName:a.targetName, toneId:a.toneId,
     toneLabel:a.toneLabel, relation:a.relation, isSelf:a.isSelf,
-    isPerson:a.isPerson, negatedPromise:!!a.negatedPromise, presetId:presetId || '',
+    isPerson:a.isPerson, departedPlayer:!!a.departedPlayer,
+    negatedPromise:!!a.negatedPromise, presetId:presetId || '',
     mediaScale: mediaScale};
   game.log.push(dateLabel(finishedRound) + ' · פוסט: ' + a.toneLabel +
     (['generic','empty','silent'].indexOf(a.topicId) < 0 ? ' על ' + a.topicLabel : ''));
@@ -9683,7 +10146,7 @@ function buyAcceptChance(seller, pct, price){
 function finishBuyOffer(finishedRound, text, fx){
   game.buyOfferRound = finishedRound;
   game.buyOfferResult = text;
-  buyNeg = null;
+  buyNeg = null; game.buyNeg = null;
   game.log.push(dateLabel(finishedRound) + ' · הצעת קניית מניות: ' + text);
   renderBuyOfferBox(finishedRound, false);
   renderMeters(); renderClubStatus();
@@ -9707,9 +10170,8 @@ function completeBuyOffer(finishedRound, seller, pct, price){
     game.buyOffer = {round:game.round, stake:movedPct, price:paidPrice,
                      againstPlayer:true};
     game.rofrPkg = {stake:movedPct, price:paidPrice, againstPlayer:true};
-    var esc = game.rofrEscrow || {stake:0, price:0};
-    game.rofrEscrow = {stake:round2(esc.stake + movedPct),
-                       price:Math.round(esc.price + paidPrice)};
+    game.rofrEscrow = {stake:round2(movedPct),
+                       price:Math.round(paidPrice)};
     text += ' אבל אתה קונה מבחוץ: לבעלים הרשמיים יש עכשיו 30 יום להביא את אותו סכום ולקחת את החבילה במקומך. ההחלטה הבאה תכריע אם החזרה שלך תעמוד.';
   } else {
     text += ' זו מכירה פנימית בין בעלים קיימים, אז אין לשאר הבעלים זכות סירוב נגדך — העסקה סגורה.';
@@ -9717,6 +10179,7 @@ function completeBuyOffer(finishedRound, seller, pct, price){
   finishBuyOffer(finishedRound, text, fx);
 }
 function submitBuyOffer(finishedRound, seller, pct, price){
+  if (game.buyNeg || game.buyOfferRound === finishedRound) return;
   var fair = buyFair(pct), ratio = price / fair;
   var p = buyAcceptChance(seller, pct, price);
   if (Math.random() < p){
@@ -9726,8 +10189,12 @@ function submitBuyOffer(finishedRound, seller, pct, price){
   var counterChance = ratio >= 0.75 ? 0.5 : 0.15;
   if (Math.random() < counterChance){
     var counter = Math.max(price + 1, Math.round(Math.max(price * 1.35, fair * 1.5)));
-    buyNeg = {seller:seller, pct:pct, price:price, counter:counter};
+    buyNeg = {seller:seller, pct:pct, price:price, counter:counter,
+              round:finishedRound};
+    game.buyNeg = buyNeg;
+    game.buyOfferRound = finishedRound; /* this month's offer is used */
     renderBuyOfferBox(finishedRound, false);
+    persistLocal();
     return;
   }
   var fx = applyFx({r:-2, mo:-2});
@@ -9742,7 +10209,9 @@ function renderBuyOfferBox(finishedRound, isFinal){
     box.innerHTML = '<p class="post-sub">זה היה החודש האחרון של הקריירה, אז אין עוד הצעות קנייה.</p>';
     return;
   }
-  if (game.buyOfferRound === finishedRound && game.buyOfferResult){
+  buyNeg = game.buyNeg || buyNeg;
+  if (buyNeg && buyNeg.round !== finishedRound){ buyNeg = null; game.buyNeg = null; }
+  if (!buyNeg && game.buyOfferRound === finishedRound && game.buyOfferResult){
     box.innerHTML = '<div class="post-box"><h4>הצעת קניית המניות של החודש</h4>' +
       '<p class="post-sub">' + escapeHtml(game.buyOfferResult) + '</p></div>';
     return;
@@ -9774,7 +10243,7 @@ function renderBuyOfferBox(finishedRound, isFinal){
       '</div></div>';
     var yes = document.getElementById('buyCounterYes');
     if (yes) yes.addEventListener('click', function(){
-      var neg = buyNeg; buyNeg = null;
+      var neg = buyNeg; buyNeg = null; game.buyNeg = null;
       completeBuyOffer(finishedRound, neg.seller, neg.pct, neg.counter);
     });
     document.getElementById('buyCounterNo').addEventListener('click', function(){
@@ -9938,7 +10407,19 @@ function interviewQuestion(finishedRound){
     {topicId:'reinforce', topicLabel:'חיזוק לקבוצה', targetName:'חיזוק לקבוצה', relation:'none', isPerson:false,
      q:'הקבוצה צריכה חיזוק עכשיו, לא בעונה הבאה. אתה מתחייב שיגיע שחקן?'},
     {topicId:'ownership', topicLabel:'הבעלות', targetName:'הבעלות', relation:'none', isPerson:false,
-     q:'למה דווקא אתה האיש שצריך להוביל את מכבי תל אביב בשנים הבאות?'}
+     q:'למה דווקא אתה האיש שצריך להוביל את מכבי תל אביב בשנים הבאות?'},
+    {topicId:'sponsor', topicLabel:'הספונסר', targetName:'הספונסר', relation:'none', isPerson:false,
+     q: ensureWorld().sponsor ?
+       'הספונסר הראשי הוא ' + ensureWorld().sponsor.name +
+       '. מה אתה אומר על החסות ועל הכסף שהיא מביאה למכבי?' :
+       'למכבי אין כרגע ספונסר ראשי. איך סוגרים את החור בהכנסות החסות?'},
+    {topicId:'arena', topicLabel:'ההיכל', targetName:'ההיכל', relation:'none', isPerson:false,
+     q: (ensureClubBudget().securityMonths > 0 || ensureClubBudget().euroReturn > 0) ?
+       'משחקי הבית עדיין בבלגרד. מה אתה אומר לאוהדים שמחכים לחזור להיכל?' :
+       'מה אתה אומר על ההיכל, על שם ההיכל ועל הבית של מכבי?'},
+    {topicId:'maporg', topicLabel:'״נשארים במפה״', targetName:'״נשארים במפה״', relation:'none', isPerson:false,
+     q:'״נשארים במפה״ כרגע ' + mapOrgLabel(mapOrgNow()) +
+       '. מה אתה אומר לארגון האוהדים הזה?'}
   ];
   return questions[(finishedRound - 1) % questions.length];
 }
@@ -10136,9 +10617,9 @@ function publishInterview(presetId, customText){
       if (a.toneId === 'generic'){ a.toneId = 'statement'; a.toneLabel = POST_TONES.statement; }
     }
   }
-  var mediaScale = mediaScaleFor(a, finishedRound);
+  var mediaScale = a.toneId === 'silent' ? 1 : mediaScaleFor(a, finishedRound);
   var fxRaw = scaleMediaFx(interviewEffects(a), mediaScale);
-  var repeat = mediaScale < 0.6;
+  var repeat = a.toneId !== 'silent' && mediaScale < 0.6;
   var reactions = interviewImmediateReactions(a, repeat);
   if (repeat)
     reactions.push('גם בראיון מרגישים עייפות תקשורתית: דיברת הרבה בחודשים האחרונים, אז ההשפעה קטנה יותר.');
@@ -10150,11 +10631,12 @@ function publishInterview(presetId, customText){
                    targetName:a.targetName, toneId:a.toneId, toneLabel:a.toneLabel,
                    question:question, answer:answer, reactions:reactions, fx:fx,
                    presetId:presetId || ''};
-  rememberMedia(a, finishedRound, 'interview', mediaScale);
+  if (a.toneId !== 'silent') rememberMedia(a, finishedRound, 'interview', mediaScale);
   game.pendingInterviewReaction = {dueRound:finishedRound + 1, topicId:a.topicId,
     topicLabel:a.topicLabel, targetName:a.targetName, toneId:a.toneId,
     toneLabel:a.toneLabel, relation:a.relation, isSelf:a.isSelf,
-    isPerson:a.isPerson, negatedPromise:!!a.negatedPromise, presetId:presetId || '',
+    isPerson:a.isPerson, departedPlayer:!!a.departedPlayer,
+    negatedPromise:!!a.negatedPromise, presetId:presetId || '',
     mediaScale: mediaScale};
   game.log.push(dateLabel(finishedRound) + ' · ראיון: ' + a.toneLabel +
     (['generic','empty','silent'].indexOf(a.topicId) < 0 ? ' על ' + a.topicLabel : ''));
@@ -10302,10 +10784,12 @@ function renderMonthReport(data){
         (rep.games ? rep.wins + ' ניצחונות · ' + rep.losses + ' הפסדים' : 'פגרה') + '</b></div>' +
       '<div class="ms-cell"><span>ליגת ווינר</span><b>מקום ' + c.leaguePos +
         ' <span dir="ltr">' + c.leagueW + '-' + c.leagueL + '</span></b>' +
-        '<span class="ms-diff">הפרש נקודות <span dir="ltr">' + fmtDiff(c.leagueDiff) + '</span></span></div>' +
+        '<span class="ms-diff">הפרש נקודות <span dir="ltr">' + fmtDiff(c.leagueDiff) + '</span></span>' +
+        (nextFixture('league') ? '<span class="ms-diff">הבא בלוח: ' + nextFixture('league') + '</span>' : '') + '</div>' +
       '<div class="ms-cell"><span>יורוליג</span><b>מקום ' + c.euroPos +
         ' <span dir="ltr">' + c.euroW + '-' + c.euroL + '</span></b>' +
-        '<span class="ms-diff">הפרש נקודות <span dir="ltr">' + fmtDiff(c.euroDiff) + '</span></span></div>' +
+        '<span class="ms-diff">הפרש נקודות <span dir="ltr">' + fmtDiff(c.euroDiff) + '</span></span>' +
+        (nextFixture('euro') ? '<span class="ms-diff">הבא בלוח: ' + nextFixture('euro') + '</span>' : '') + '</div>' +
     '</div>' +
     '<details class="more-box month-details"><summary>תוצאות ' + rep.label +
       (rep.games ? ' · ' + rep.wins + ' ניצחונות, ' + rep.losses + ' הפסדים' : '') +
@@ -10590,7 +11074,7 @@ document.getElementById('startBtn').addEventListener('click', function(){
     condKey = 'cond:' + rivalStyle.id + '/' + market.id + '/' + fanMood.id;
   } while (recentList().indexOf(condKey) >= 0 && ++condTries < 6);
   rememberRecent(condKey);
-  ['control','legal','rep','team'].forEach(function(k){ stats[k] = clamp(stats[k] + rnd(-3, 3)); });
+  ['legal','rep','team'].forEach(function(k){ stats[k] = clamp(stats[k] + rnd(-3, 3)); });
   stats.fans = startFans;
   var startMomentum = clamp((campId === 'sht' ? 62 : campId === 'miz' ? 58 : campId === 'deitz' ? 52 : campId === 'rec' ? 45 : campId === 'lev' ? 40 : campId === 'fed' ? 38 : campId === 'ext' ? 48 : 50) + diff.momentumStart + rnd(-5, 5));
   var startBudget = Math.round((campId === 'sht' ? 55 : campId === 'rec' ? 80 : campId === 'deitz' ? 65 : campId === 'miz' ? 22 : campId === 'lev' ? 85 : campId === 'fed' ? 35 : campId === 'ext' ? 70 :
@@ -10627,7 +11111,7 @@ document.getElementById('startBtn').addEventListener('click', function(){
           rofrPkg: campId === 'deitz' ? {stake:38, price:76, story:true} : null,
           rofrEscrow: null,
           arbClosed:false, suddenVerdict:false, verdictOutcome:null, levRecognized:false,
-          coach:{name:'עודד קטש', kind:'katash', since:1, ultimatum:0, gm:false},
+          coach:{name:'עודד קטש', kind:'katash', since:1, ultimatum:0, ultimatumWins:0, ultimatumTotal:0, gm:false},
           coachChanges:0, lastCoachRound:0,
           records:{bestWinStreak:0, curWinStreak:0, totalWins:0, totalLosses:0,
                    season:{label:'2026/27', wins:0, losses:0, titles:0},
@@ -10635,6 +11119,7 @@ document.getElementById('startBtn').addEventListener('click', function(){
           injuryCover:null, injuryShieldUntil:0, lastStarInjuryRound:0, starInjuryEver:false,
           mapOrg: mapOrgStart(campId),
           hadStake: stake > 0, buyOfferRound: 0, buyOfferResult: null,
+          buyNeg: null, schedule: null,
           starInjury:null,
           onceUsed:{}, world:null,
           postedRound:0, lastPost:null, lastPostTone:null,
@@ -10748,6 +11233,16 @@ function persistLocal(){
 }
 function clearLocalCareer(){
   lsRemove(LS_SAVE_KEY);
+  try {
+    var doomed = [];
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (!k || k === LS_BEST_KEY || k === LS_COUNTER_KEY) continue;
+      var v = localStorage.getItem(k);
+      if (v && v.indexOf('MACCABI-SAVE-1.') >= 0) doomed.push(k);
+    }
+    doomed.forEach(function(k){ lsRemove(k); });
+  } catch (e) {}
   savedPayload = null;
   game = null;
 }
@@ -10806,15 +11301,21 @@ function findStoredSave(){
   } catch (e) {}
   return null;
 }
+function mergeBest(){
+  var best = null;
+  for (var i = 0; i < arguments.length; i++){
+    var candidate = sanitizeBest(arguments[i]);
+    if (candidate && (!best || candidate.score > best.score)) best = candidate;
+  }
+  return best;
+}
 function loadLocalSave(){
   savedPayload = findStoredSave();
-  try {
-    var b = JSON.parse(lsGet(LS_BEST_KEY) || 'null');
-    if (b) bestScore = sanitizeBest(b);
-  } catch (e) {}
-  if (!bestScore && savedPayload)
-    bestScore = sanitizeBest(savedPayload.best) ||
-      (savedPayload.game ? sanitizeBest(savedPayload.game.best) : null);
+  var storedBest = null;
+  try { storedBest = JSON.parse(lsGet(LS_BEST_KEY) || 'null'); } catch (e) {}
+  bestScore = mergeBest(bestScore, storedBest,
+    savedPayload && savedPayload.best,
+    savedPayload && savedPayload.game && savedPayload.game.best);
   renderBest();
   renderContinue();
 }
@@ -11046,6 +11547,7 @@ function sanitizeGame(g){
         .indexOf(raw.relation) >= 0 ? raw.relation : 'none',
       isSelf: !!raw.isSelf,
       isPerson: !!raw.isPerson,
+      departedPlayer: !!raw.departedPlayer,
       negatedPromise: !!raw.negatedPromise,
       presetId: saveRawStr(raw.presetId, 20),
       mediaScale: saveNum(raw.mediaScale, 0, 1, 1)};
@@ -11080,6 +11582,7 @@ function sanitizeGame(g){
         g.pendingPostReaction.relation : 'none',
       isSelf: !!g.pendingPostReaction.isSelf,
       isPerson: !!g.pendingPostReaction.isPerson,
+      departedPlayer: !!g.pendingPostReaction.departedPlayer,
       negatedPromise: !!g.pendingPostReaction.negatedPromise,
       presetId: saveRawStr(g.pendingPostReaction.presetId, 20),
       mediaScale: saveNum(g.pendingPostReaction.mediaScale, 0, 1, 1)};
@@ -11090,7 +11593,13 @@ function sanitizeGame(g){
     rival: saveStr(g.rival, 90),
     stake: saveNum(g.stake, 0, 100, 0),
     money: saveNum(g.money, -10000, 30000, 0),
-    startMoney: saveNum(g.startMoney, 0, 30000, 0),
+    startMoney: g.startMoney == null ?
+      ((CAMPS.filter(function(c){ return c.id === g.campId; })[0] || {}).money != null ?
+        (CAMPS.filter(function(c){ return c.id === g.campId; })[0]).money :
+        saveNum(g.money, 0, 30000, 0)) :
+      saveNum(g.startMoney, 0, 30000,
+        (CAMPS.filter(function(c){ return c.id === g.campId; })[0] || {}).money ||
+        saveNum(g.money, 0, 30000, 0)),
     startStake: saveNum(g.startStake, 0, 100,
       (CAMPS.filter(function(c){ return c.id === g.campId; })[0] || {}).stake || 0),
     startValuation: saveNum(g.startValuation, 0, 3000, saveNum(g.valuation, 0, 3000, 185)),
@@ -11326,6 +11835,10 @@ function sanitizeGame(g){
       return {name: COACH_KINDS[kind], kind: kind,
               since: saveInt(raw.since, 1, 600, 1),
               ultimatum: saveInt(raw.ultimatum, 0, 10, 0),
+              ultimatumWins: saveInt(raw.ultimatumWins, 0, 10, 0),
+              ultimatumTotal: saveInt(raw.ultimatumTotal, 0, 10,
+                saveInt(raw.ultimatum, 0, 10, 0) > 0 ? 3 : 0),
+              ultimatumJudgedRound: saveInt(raw.ultimatumJudgedRound, 0, 600, 0),
               gm: !!raw.gm};
     })(),
     /* "נשארים במפה" stance; a career saved before they existed
@@ -11334,6 +11847,19 @@ function sanitizeGame(g){
       saveInt(g.mapOrg, -100, 100, mapOrgStart(g.campId)),
     hadStake: !!g.hadStake || saveNum(g.startStake, 0, 100, 0) > 0 ||
       saveNum(g.stake, 0, 100, 0) > 0,
+    schedule: (g.schedule && typeof g.schedule === 'object' &&
+               Array.isArray(g.schedule.euro) && g.schedule.euro.length === 38 &&
+               Array.isArray(g.schedule.league) && g.schedule.league.length === 26 &&
+               g.schedule.euro.every(function(x){ return EURO_OPP.indexOf(x) >= 0; }) &&
+               g.schedule.league.every(function(x){ return LEAGUE_OPP.indexOf(x) >= 0; })) ?
+      {euro: g.schedule.euro.slice(), league: g.schedule.league.slice()} : null,
+    buyNeg: (g.buyNeg && typeof g.buyNeg === 'object' &&
+             ['rec','deitz','miz','lev','ash','other'].indexOf(g.buyNeg.seller) >= 0) ?
+      {seller: g.buyNeg.seller,
+       pct: saveNum(g.buyNeg.pct, 0.5, 100, 10),
+       price: saveNum(g.buyNeg.price, 1, 10000, 1),
+       counter: saveNum(g.buyNeg.counter, 1, 10000, 1),
+       round: saveInt(g.buyNeg.round, 1, 600, round)} : null,
     buyOfferRound: saveInt(g.buyOfferRound, 0, 600, 0),
     buyOfferResult: g.buyOfferResult ? saveRawStr(g.buyOfferResult, 600) : null,
     coachChanges: saveInt(g.coachChanges, 0, 100, 0),
@@ -11358,7 +11884,9 @@ function restoreSave(payload){
   }
   game.diff = DIFFS.filter(function(d){ return d.id === game.diffId; })[0];
   diffPick = game.diff; renderDiffs();
-  bestScore = sanitizeBest(payload.best) || game.best || null;
+  var storedBest = null;
+  try { storedBest = JSON.parse(lsGet(LS_BEST_KEY) || 'null'); } catch (e) {}
+  bestScore = mergeBest(bestScore, storedBest, payload.best, game.best);
   game.best = bestScore; renderBest();
   document.getElementById('pickPhase').classList.add('hidden');
   document.getElementById('endPhase').classList.add('hidden');
@@ -11420,7 +11948,8 @@ function openCharDetail(c){
     '<div class="char-facts">' +
     '<div class="char-fact"><span>ההון שלך</span><b>' + fmtM(c.money) + '</b></div>' +
     '<div class="char-fact"><span>היריב המרכזי</span><b>' + c.rival + '</b></div>' +
-    '<div class="char-fact"><span>שליטה בהתחלה</span><b>' + c.stats.control + '</b></div>' +
+    '<div class="char-fact"><span>שליטה בהתחלה</span><b>' +
+      clamp(c.stats.control + diffPick.statStart) + '</b></div>' +
     '<div class="char-fact"><span>תמיכת אוהדים בהתחלה</span><b>' + c.stats.fans + '</b></div>' +
     '</div></div>';
   showSub('charDetail');
