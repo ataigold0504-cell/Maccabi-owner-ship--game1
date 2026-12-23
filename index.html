@@ -6016,10 +6016,16 @@ var LEAGUE_OPP = ['הפועל תל אביב','הפועל ירושלים','הפו
    rival head-to-head pushes that rival down. Strength is each rival's
    win rate against the field; the start wins are the table on
    22 Dec 2026 (EuroLeague after 18 games, Winner League after 9),
-   matching Maccabi's real 4-14 (19th) and 5-4 (5th). */
-var EURO_STRENGTH = [0.74,0.72,0.71,0.69,0.65,0.47,0.48,0.50,0.42,0.53,0.45,0.41,0.30,0.61,0.49,0.51,0.57,0.44];
+   matching Maccabi's real 4-14 (19th) and 5-4 (5th). The top rivals
+   are strong enough that the place tracks the record all the way:
+   simulated over a fresh season, 20-4 lands 1st-3rd in both
+   competitions and even 20-8 stays high (EuroLeague around 3rd,
+   usually 2nd-5th; Winner League around 2nd, usually 1st-4th, since
+   only Hapoel Tel Aviv and Jerusalem can match that pace) — a strong
+   record never drops to mid-table or the bottom. */
+var EURO_STRENGTH = [0.79,0.77,0.76,0.74,0.69,0.47,0.48,0.50,0.42,0.55,0.46,0.41,0.29,0.65,0.50,0.53,0.60,0.45];
 var EURO_START_W = [14,13,13,12,12,8,9,9,8,10,8,7,5,11,9,9,10,8];
-var LEAGUE_STRENGTH = [0.78,0.70,0.60,0.58,0.52,0.42,0.40,0.50,0.44,0.34,0.38,0.30];
+var LEAGUE_STRENGTH = [0.84,0.76,0.66,0.62,0.52,0.40,0.38,0.48,0.42,0.31,0.36,0.27];
 var LEAGUE_START_W = [8,7,6,6,5,4,3,5,4,2,3,1];
 function startTable(startWins, baseGames){
   return startWins.map(function(w){ return [w, baseGames - w]; });
