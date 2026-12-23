@@ -765,6 +765,8 @@ body[data-screen="game"] .wrap{max-width:760px;padding:0 12px 44px}
 .ms-cell span{display:block;color:var(--muted);font-size:.8rem;font-weight:600}
 .ms-cell b{display:block;color:#fff;font-family:Rubik,Heebo,sans-serif;font-weight:800;
   font-size:1.12rem;margin-top:3px;overflow-wrap:anywhere}
+.ms-cell .ms-diff{margin-top:3px}
+.ms-cell .ms-diff span{display:inline}
 .month-details{margin-top:12px;background:transparent}
 .month-details summary{padding:13px 2px}
 .month-details .more-in{padding:0 0 6px}
@@ -6010,48 +6012,66 @@ var EURO_OPP = ['פנרבחצ׳ה','ריאל מדריד','אולימפיאקוס
 var EURO_STRONG = ['פנרבחצ׳ה','ריאל מדריד','אולימפיאקוס','פנאתינייקוס','ברצלונה','הפועל תל אביב'];
 var LEAGUE_OPP = ['הפועל תל אביב','הפועל ירושלים','הפועל חולון','בני הרצליה','מכבי רמת גן','הפועל חיפה','גלבוע/גליל','עירוני נס ציונה','הפועל באר שבע','אליצור נתניה','הפועל גליל עליון','עירוני קריית אתא'];
 /* Standings are a real table, not a number that drifts: every rival
-   carries its own win-loss record, updated every month, and Maccabi's
-   place is counted from the cumulative records. A 20-0 record is
-   first place, a losing record sinks to the bottom, and beating a
-   rival head-to-head pushes that rival down. The start wins are the
-   table on 22 Dec 2026 (EuroLeague after 18 games, Winner League
-   after 9), matching Maccabi's real 4-14 (19th) and 5-4 (5th), and
-   that opening table is never touched.
+   carries its own record, updated every month, and Maccabi's place
+   is counted from the cumulative records. Each table row is
+   [wins, losses, point difference, head-to-head wins vs Maccabi,
+   head-to-head losses vs Maccabi, Maccabi's point difference in
+   those meetings], and Maccabi carries its own cumulative point
+   difference per competition, summed from the actual scores.
+   Ties break the EuroLeague way, in every round: first the
+   head-to-head record (2-0 over Barcelona is an advantage), then
+   the point difference inside those meetings (a win by 2 and a
+   loss by 1 is an advantage), and only then the overall season
+   point difference. Early on, before the tied teams have met, the
+   overall difference decides between them — so 3-0 with a big
+   positive difference can be 1st place, and 3-0 built on narrow
+   wins sits lower among the unbeaten teams (simulated: 3-0 at +6
+   is 1st about 46% of the time, at +20 about 76%, at +45 always).
+   The start wins are the table on 22 Dec 2026 (EuroLeague after
+   18 games, Winner League after 9), matching Maccabi's real 4-14
+   (19th) and 5-4 (5th), and that opening table is never touched.
    Each rival follows a season pace curve [early pace, late pace]:
    the win rate over the first 27 games, then the rate after that.
    The top rivals start hot and cool off, the middle of the table
    warms up, so the place tracks the record on both ladders that
-   were calibrated by simulation, head-to-head results included
+   were calibrated by simulation, head-to-head tiebreaks included
    (monthly batches and game-by-game alike):
    mid-season, both competitions — 20-4 and 20-6 are 1st place
-   100% of the time (no rival passes 20 wins in 24 or 26 games),
-   20-7 is 1st about 76% and 2nd the rest, never lower, 20-8 is
-   1st-2nd, 20-10 is 2nd-3rd, 20-12 is 3rd-4th, 20-14 is 5th-6th
-   about 88% of the time;
+   100% of the time (no rival reaches 20 wins in 24 or 26 games,
+   so no tiebreak can pass Maccabi there), 20-7 is 1st about 79%
+   and 2nd the rest, 20-8 is 1st-2nd, 20-10 is 2nd-3rd, 20-12 is
+   3rd-4th, 20-14 is 5th-6th about 81% of the time;
    EuroLeague end of season (38 games) — 20-18 makes 10th place
-   about 18% of the time (11th otherwise), 21-17 is mostly
+   about 22% of the time (11th most of the rest), 21-17 is mostly
    9th-10th, 22-16 is 5th-8th, 23-15 is 4th-5th, 24-14 is
-   2nd-4th, 25-13 is 1st about 61% of the time and 2nd the rest,
-   and 26-12 is 1st about 92% of the time.
+   2nd-4th, 25-13 is 1st about 55% of the time and 2nd most of
+   the rest, and 26-12 is 1st about 93% of the time.
    A rival's wins are kept within 1.3 wins of its pace curve: at
    the edge of the band the next result is forced back toward the
    curve, and inside the band the win chance leans against however
-   far the rival has drifted from its pace. The band also applies
-   right after the head-to-head against Maccabi, so that result
-   alone can never push a rival past a 20-4 or 20-6 Maccabi. That
-   band is what makes the top of the ladder a guarantee instead of
-   a hope — the best rival can hold at most 20 wins after 26
-   games — while still leaving real room to finish above or below
-   pace by April. The leading EuroLeague rival carries two extra
-   numbers, [band growth per late game, late drift pull]: it cools
-   off harder late (0.45 pace) but streakily — a wider band and a
-   weaker pull back to pace — so it usually finishes on 25 wins or
-   fewer, which is what puts 25-13 mostly in 1st, yet a 27-win
-   surge still happens about one season in twelve, which is what
-   keeps 26-12 near 90% instead of a certainty. */
-var EURO_PROFILES = [[0.750,0.450,0.05,0.06],[0.660,0.600],[0.700,0.520],[0.620,0.590],[0.620,0.560],[0.455,0.475],[0.510,0.520],[0.480,0.500],[0.375,0.395],[0.540,0.700],[0.430,0.450],[0.340,0.360],[0.295,0.320],[0.550,0.680],[0.525,0.690],[0.515,0.640],[0.530,0.685],[0.405,0.425]];
+   far the rival has drifted from its pace. The band is wider in
+   the first rounds, so a mid-table team can really start 3-0 and
+   the early place is decided by point difference, then it
+   tightens back. The band also applies right after the
+   head-to-head against Maccabi, so that result alone can never
+   push a rival past a 20-4 or 20-6 Maccabi. The leading rival in
+   each competition carries extra numbers, [band growth per late
+   game, late drift pull, early band cap]: the cap (0.4) is what
+   makes the top of the ladder a guarantee instead of a hope —
+   the best rival can hold at most 19 wins after 26 games — while
+   the EuroLeague leader still cools off harder late (0.44 pace)
+   but streakily, a wider band and a weaker pull back to pace, so
+   it usually finishes on 25 wins or fewer, which is what puts
+   25-13 mostly in 1st, yet a late surge still happens often
+   enough to keep 26-12 near 90% instead of a certainty. Rival
+   margins in games Maccabi does not play are drawn smaller than
+   Maccabi's own score margins; together with the pace curves
+   that is what keeps both ladders standing once ties break on
+   head-to-head results and point difference instead of always
+   favouring Maccabi. */
+var EURO_PROFILES = [[0.740,0.440,0.05,0.06,0.4],[0.650,0.590],[0.690,0.510],[0.610,0.580],[0.610,0.550],[0.445,0.465],[0.500,0.510],[0.470,0.490],[0.365,0.385],[0.530,0.690],[0.420,0.440],[0.330,0.350],[0.285,0.310],[0.540,0.670],[0.515,0.680],[0.505,0.630],[0.520,0.675],[0.395,0.415]];
 var EURO_START_W = [14,13,13,12,12,8,9,9,8,10,8,7,5,11,9,9,10,8];
-var LEAGUE_PROFILES = [[0.750,0.500],[0.700,0.520],[0.660,0.600],[0.620,0.590],[0.620,0.560],[0.500,0.500],[0.420,0.420],[0.550,0.680],[0.460,0.460],[0.310,0.310],[0.380,0.380],[0.250,0.250]];
+var LEAGUE_PROFILES = [[0.740,0.490,0,0.3,0.4],[0.690,0.510],[0.650,0.590],[0.610,0.580],[0.610,0.550],[0.490,0.490],[0.410,0.410],[0.540,0.670],[0.450,0.450],[0.300,0.300],[0.370,0.370],[0.240,0.240]];
 var LEAGUE_START_W = [8,7,6,6,5,4,3,5,4,2,3,1];
 var PACE_SWITCH = 27, PACE_BAND = 1.3;
 function paceWins(profile, games){
@@ -6059,27 +6079,57 @@ function paceWins(profile, games){
          profile[1] * Math.max(0, games - PACE_SWITCH);
 }
 /* how far a rival's wins may sit from its pace curve; a streaky
-   profile (third number) widens the band as the late season runs */
+   profile (third number) widens the band as the late season runs,
+   the first rounds run wider so early records can really spread
+   out, and a capped profile (fifth number) runs tighter early */
 function paceBand(profile, games){
-  return PACE_BAND + (profile[2] || 0) * Math.max(0, games - PACE_SWITCH);
+  var band = PACE_BAND + (profile[2] || 0) * Math.max(0, games - PACE_SWITCH) +
+             Math.max(0, 10 - games) * 0.18;
+  if (profile[4] != null && games <= PACE_SWITCH)
+    band = Math.min(band, profile[4]);
+  return band;
 }
-/* pull one rival's record back inside its band, keeping its games */
+/* pull one rival's record back inside its band, keeping its games;
+   the point difference moves with the flipped results, but the
+   head-to-head record against Maccabi is a real result and stays */
 function clampToBand(t, profile){
   var games = t[0] + t[1], target = paceWins(profile, games),
-      band = paceBand(profile, games);
+      band = paceBand(profile, games), oldW = t[0];
   t[0] = Math.max(Math.ceil(target - band - 1e-9),
          Math.min(Math.floor(target + band + 1e-9), t[0]));
   t[1] = games - t[0];
+  if (t[2] != null) t[2] += (t[0] - oldW) * 10;
 }
+/* the opening rows carry a point difference scaled from the record;
+   the head-to-head columns start empty, so until Maccabi meets a
+   tied rival this season the overall difference breaks the tie */
 function startTable(startWins, baseGames){
-  return startWins.map(function(w){ return [w, baseGames - w]; });
+  return startWins.map(function(w){
+    return [w, baseGames - w, (2 * w - baseGames) * 6, 0, 0, 0];
+  });
 }
-function tablePos(macW, macL, table){
+function fmtDiff(d){
+  d = Math.round(d || 0);
+  return d > 0 ? '+' + d : d < 0 ? '−' + (-d) : '0';
+}
+/* Maccabi's place in the table: record first, then the EuroLeague
+   tiebreak — head-to-head wins, head-to-head point difference,
+   and only then the overall season point difference */
+function tablePos(macW, macL, table, macDiff){
   var macPct = (macW + macL) ? macW / (macW + macL) : 0, ahead = 0;
   (table || []).forEach(function(t){
     var pct = (t[0] + t[1]) ? t[0] / (t[0] + t[1]) : 0;
-    if (pct > macPct + 1e-9 || (Math.abs(pct - macPct) <= 1e-9 && t[0] > macW))
-      ahead++;
+    if (pct > macPct + 1e-9){ ahead++; return; }
+    if (Math.abs(pct - macPct) > 1e-9) return;
+    if (t[0] !== macW){ if (t[0] > macW) ahead++; return; }
+    /* same record: who won the meetings between them */
+    if ((t[4] || 0) !== (t[3] || 0)){ if ((t[4] || 0) > (t[3] || 0)) ahead++; return; }
+    /* meetings split: the point difference inside those meetings,
+       counted from Maccabi's side, so a negative number puts the
+       rival ahead */
+    if ((t[5] || 0) !== 0){ if ((t[5] || 0) < 0) ahead++; return; }
+    /* still level (or not met yet): overall point difference */
+    if ((t[2] || 0) > (macDiff || 0)) ahead++;
   });
   return ahead + 1;
 }
@@ -6088,7 +6138,14 @@ function advanceTable(table, profiles, games, vsMac){
     var profile = profiles[i], played = 0;
     if (vsMac && vsMac[i] != null){
       played = 1;
-      if (vsMac[i]) t[1]++; else t[0]++; /* the head-to-head result */
+      /* the head-to-head result, with its real margin: vsMac holds
+         Maccabi's signed point difference in the game, so a win by
+         2 over Barcelona is recorded as exactly that */
+      var margin = vsMac[i];
+      if (margin > 0){ t[1]++; t[3] = (t[3] || 0) + 1; }
+      else { t[0]++; t[4] = (t[4] || 0) + 1; }
+      t[2] = (t[2] || 0) - margin;
+      t[5] = (t[5] || 0) + margin;
       /* the band applies after the head-to-head too: beating
          Maccabi cannot by itself carry a rival past its pace band
          (and so past a 20-4 or 20-6 Maccabi), and losing to
@@ -6113,7 +6170,10 @@ function advanceTable(table, profiles, games, vsMac){
         var p = Math.max(0.03, Math.min(0.97, pace - pull * drift));
         win = Math.random() < p;
       }
-      if (win) t[0]++; else t[1]++;
+      /* every rival game also moves its point difference */
+      var rivalMargin = 1 + Math.floor(Math.pow(Math.random(), 1.6) * 14);
+      if (win){ t[0]++; t[2] = (t[2] || 0) + rivalMargin; }
+      else { t[1]++; t[2] = (t[2] || 0) - rivalMargin; }
     }
   });
 }
@@ -6136,31 +6196,54 @@ function synthTable(startWins, baseGames, macW, macL){
   var games = macW + macL;
   return startWins.map(function(w){
     var wins = games ? Math.max(0, Math.min(games, Math.round(w * games / baseGames))) : 0;
-    return [wins, games - wins];
+    return [wins, games - wins, (2 * wins - games) * 6, 0, 0, 0];
   });
 }
+/* rows saved before point difference and head-to-head tracking
+   existed are just [wins, losses]; they stay valid and gain the
+   extra columns, with the difference scaled from the record */
 function validTable(table, count){
   return Array.isArray(table) && table.length === count &&
     table.every(function(t){
-      return Array.isArray(t) && t.length === 2 &&
-        isFinite(t[0]) && isFinite(t[1]) && t[0] >= 0 && t[1] >= 0;
+      return Array.isArray(t) && t.length >= 2 && t.length <= 6 &&
+        isFinite(t[0]) && isFinite(t[1]) && t[0] >= 0 && t[1] >= 0 &&
+        t.slice(2).every(function(v){ return isFinite(v); });
     });
+}
+function normalizeTable(table){
+  table.forEach(function(t){
+    if (t[2] == null) t[2] = (t[0] - t[1]) * 6;
+    if (t[3] == null) t[3] = 0;
+    if (t[4] == null) t[4] = 0;
+    if (t[5] == null) t[5] = 0;
+  });
+  return table;
 }
 function ensureClubTables(c){
   if (!validTable(c.euroTable, EURO_OPP.length))
     c.euroTable = synthTable(EURO_START_W, 18, c.euroW || 0, c.euroL || 0);
   if (!validTable(c.leagueTable, LEAGUE_OPP.length))
     c.leagueTable = synthTable(LEAGUE_START_W, 9, c.leagueW || 0, c.leagueL || 0);
+  normalizeTable(c.euroTable);
+  normalizeTable(c.leagueTable);
+  /* a career saved before point difference existed gets one scaled
+     from its record, then the real scores take over from there */
+  if (!isFinite(c.euroDiff)) c.euroDiff = ((c.euroW || 0) - (c.euroL || 0)) * 8;
+  if (!isFinite(c.leagueDiff)) c.leagueDiff = ((c.leagueW || 0) - (c.leagueL || 0)) * 8;
   clampTableBand(c.euroTable, EURO_PROFILES);
   clampTableBand(c.leagueTable, LEAGUE_PROFILES);
-  c.euroPos = tablePos(c.euroW || 0, c.euroL || 0, c.euroTable);
-  c.leaguePos = tablePos(c.leagueW || 0, c.leagueL || 0, c.leagueTable);
+  c.euroPos = tablePos(c.euroW || 0, c.euroL || 0, c.euroTable, c.euroDiff);
+  c.leaguePos = tablePos(c.leagueW || 0, c.leagueL || 0, c.leagueTable, c.leagueDiff);
 }
 function cleanTable(raw, startWins, baseGames, macW, macL, profiles){
   if (!validTable(raw, startWins.length))
     return clampTableBand(synthTable(startWins, baseGames, macW, macL), profiles);
   return clampTableBand(raw.map(function(t){
-    return [saveInt(t[0], 0, 200, 0), saveInt(t[1], 0, 200, 0)];
+    var w = saveInt(t[0], 0, 200, 0), l = saveInt(t[1], 0, 200, 0);
+    return [w, l,
+            saveInt(t[2], -2000, 2000, (w - l) * 6),
+            saveInt(t[3], 0, 10, 0), saveInt(t[4], 0, 10, 0),
+            saveInt(t[5], -500, 500, 0)];
   }), profiles);
 }
 var INJURY_ROLES = ['הגארד המוביל','הסנטר הפותח','הקפטן','הכוכב הצעיר','הפורוורד הזר','הרכז המחליף','הקלעי המוביל','הפורוורד הפותח'];
@@ -6177,10 +6260,12 @@ function shuffled(arr){
 function initialClub(stats){
   /* the real starting point, 22 Dec 2026, kept separate by competition:
      EuroLeague 4-14 (19th), Winner League 5-4 */
-  return {leaguePos: tablePos(5, 4, startTable(LEAGUE_START_W, 9)),
-          leagueW: 5, leagueL: 4, leagueTable: startTable(LEAGUE_START_W, 9),
-          euroPos: tablePos(4, 14, startTable(EURO_START_W, 18)),
-          euroW: 4, euroL: 14, euroTable: startTable(EURO_START_W, 18),
+  return {leaguePos: tablePos(5, 4, startTable(LEAGUE_START_W, 9), 18),
+          leagueW: 5, leagueL: 4, leagueDiff: 18,
+          leagueTable: startTable(LEAGUE_START_W, 9),
+          euroPos: tablePos(4, 14, startTable(EURO_START_W, 18), -84),
+          euroW: 4, euroL: 14, euroDiff: -84,
+          euroTable: startTable(EURO_START_W, 18),
           form: ['L','W','L','L','L'],
           injuries: [{who:'ים מדר (קרסול, בספק)', months:1}],
           morale: 36, titles: []};
@@ -6618,8 +6703,8 @@ function renderClubStatus(labelOverride){
       '<span class="sr-val">' + val + '</span></div>';
   }
   el.innerHTML =
-    row('יורוליג', 'מקום ' + c.euroPos + ' <span class="cc-sub">מאזן <span dir="ltr">' + c.euroW + '-' + c.euroL + '</span></span>') +
-    row('ליגת ווינר', 'מקום ' + c.leaguePos + ' <span class="cc-sub">מאזן <span dir="ltr">' + c.leagueW + '-' + c.leagueL + '</span></span>') +
+    row('יורוליג', 'מקום ' + c.euroPos + ' <span class="cc-sub">מאזן <span dir="ltr">' + c.euroW + '-' + c.euroL + '</span> · הפרש נקודות <span dir="ltr">' + fmtDiff(c.euroDiff) + '</span></span>') +
+    row('ליגת ווינר', 'מקום ' + c.leaguePos + ' <span class="cc-sub">מאזן <span dir="ltr">' + c.leagueW + '-' + c.leagueL + '</span> · הפרש נקודות <span dir="ltr">' + fmtDiff(c.leagueDiff) + '</span></span>') +
     row('כושר אחרון', formDots(c.form)) +
     row('פציעות', c.injuries.length ? c.injuries.map(function(i){ return i.who; }).join(', ') : 'אין') +
     row('מורל קבוצה', c.morale) +
@@ -6794,8 +6879,9 @@ function simulateMonth(finishedRound){
   var priorityNews = [], extraNews = [];
   if (m === 9){
     c.leagueW = 0; c.leagueL = 0; c.euroW = 0; c.euroL = 0;
-    c.leagueTable = LEAGUE_OPP.map(function(){ return [0, 0]; });
-    c.euroTable = EURO_OPP.map(function(){ return [0, 0]; });
+    c.leagueDiff = 0; c.euroDiff = 0;
+    c.leagueTable = LEAGUE_OPP.map(function(){ return [0, 0, 0, 0, 0, 0]; });
+    c.euroTable = EURO_OPP.map(function(){ return [0, 0, 0, 0, 0, 0]; });
     c.leaguePos = 1; c.euroPos = 1; /* recomputed from the table below */
     priorityNews.push('עונה חדשה יצאה לדרך: המאזנים אופסו, ומכבי מתחילה מחדש בליגה וביורוליג.');
   }
@@ -6842,9 +6928,13 @@ function simulateMonth(finishedRound){
     if (c.form.length > 10) c.form = c.form.slice(-10);
     if (comp === 'league'){
       if (win){ lw++; c.leagueW++; } else { ll++; c.leagueL++; }
+      c.leagueDiff = (c.leagueDiff || 0) + (win ? margin : -margin);
       if (opp === 'הפועל תל אביב') derby = win;
     }
-    if (comp === 'euro'){ if (win){ ew++; c.euroW++; } else { el++; c.euroL++; } }
+    if (comp === 'euro'){
+      if (win){ ew++; c.euroW++; } else { el++; c.euroL++; }
+      c.euroDiff = (c.euroDiff || 0) + (win ? margin : -margin);
+    }
     /* cup, play-in and playoff games do not change the regular-season
        records or tables */
     return win;
@@ -6969,20 +7059,23 @@ function simulateMonth(finishedRound){
      cumulative records — 20-0 is first, a collapse is last. June
      league games are the playoffs, so the regular-season table
      stands. */
+  /* the head-to-head margin, not just the result: it feeds the
+     rival's record, its overall point difference, and the
+     head-to-head tiebreak columns */
   var vsMacLeague = {}, vsMacEuro = {};
   results.forEach(function(r){
     var li = r.comp === 'league' ? LEAGUE_OPP.indexOf(r.opp) : -1;
-    if (li >= 0) vsMacLeague[li] = r.win;
+    if (li >= 0) vsMacLeague[li] = r.mac - r.oppScore;
     var ei = r.comp === 'euro' ? EURO_OPP.indexOf(r.opp) : -1;
-    if (ei >= 0) vsMacEuro[ei] = r.win;
+    if (ei >= 0) vsMacEuro[ei] = r.mac - r.oppScore;
   });
   if (leagueGames && m !== 5){
     advanceTable(c.leagueTable, LEAGUE_PROFILES, leagueGames, vsMacLeague);
-    c.leaguePos = tablePos(c.leagueW, c.leagueL, c.leagueTable);
+    c.leaguePos = tablePos(c.leagueW, c.leagueL, c.leagueTable, c.leagueDiff);
   }
   if (euroGames){
     advanceTable(c.euroTable, EURO_PROFILES, euroGames, vsMacEuro);
-    c.euroPos = tablePos(c.euroW, c.euroL, c.euroTable);
+    c.euroPos = tablePos(c.euroW, c.euroL, c.euroTable, c.euroDiff);
   }
   if (m === 3){
     priorityNews.push(c.euroPos <= 6
@@ -8443,9 +8536,11 @@ function renderMonthReport(data){
       '<div class="ms-cell"><span>החודש הזה</span><b>' +
         (rep.games ? rep.wins + ' ניצחונות · ' + rep.losses + ' הפסדים' : 'פגרה') + '</b></div>' +
       '<div class="ms-cell"><span>ליגת ווינר</span><b>מקום ' + c.leaguePos +
-        ' <span dir="ltr">' + c.leagueW + '-' + c.leagueL + '</span></b></div>' +
+        ' <span dir="ltr">' + c.leagueW + '-' + c.leagueL + '</span></b>' +
+        '<span class="ms-diff">הפרש נקודות <span dir="ltr">' + fmtDiff(c.leagueDiff) + '</span></span></div>' +
       '<div class="ms-cell"><span>יורוליג</span><b>מקום ' + c.euroPos +
-        ' <span dir="ltr">' + c.euroW + '-' + c.euroL + '</span></b></div>' +
+        ' <span dir="ltr">' + c.euroW + '-' + c.euroL + '</span></b>' +
+        '<span class="ms-diff">הפרש נקודות <span dir="ltr">' + fmtDiff(c.euroDiff) + '</span></span></div>' +
     '</div>' +
     '<details class="more-box month-details"><summary>תוצאות ' + rep.label +
       (rep.games ? ' · ' + rep.wins + ' ניצחונות, ' + rep.losses + ' הפסדים' : '') +
@@ -9120,10 +9215,14 @@ function sanitizeGame(g){
      is first again the moment it loads */
   var euroW = saveInt(club.euroW, 0, 100, 4);
   var euroL = saveInt(club.euroL, 0, 100, 14);
+  /* point difference, saved with the career; a save from before it
+     existed gets one scaled from the record */
+  var leagueDiff = saveInt(club.leagueDiff, -2000, 2000, (leagueW - leagueL) * 8);
+  var euroDiff = saveInt(club.euroDiff, -2000, 2000, (euroW - euroL) * 8);
   var leagueTable = cleanTable(club.leagueTable, LEAGUE_START_W, 9, leagueW, leagueL, LEAGUE_PROFILES);
   var euroTable = cleanTable(club.euroTable, EURO_START_W, 18, euroW, euroL, EURO_PROFILES);
-  leaguePos = tablePos(leagueW, leagueL, leagueTable);
-  var euroPos = tablePos(euroW, euroL, euroTable);
+  leaguePos = tablePos(leagueW, leagueL, leagueTable, leagueDiff);
+  var euroPos = tablePos(euroW, euroL, euroTable, euroDiff);
   /* careers saved before the flag existed: recognise a certain
      Ashkenazi purchase from the decision log, keep everything else */
   var ashkenazi9 = !!g.ashkenazi9 || (Array.isArray(g.log) && g.log.some(function(l){
@@ -9285,9 +9384,11 @@ function sanitizeGame(g){
     budget: saveNum(g.budget, 0, 10000, 0),
     budgetCovered: saveNum(g.budgetCovered, 0, 10000, 0),
     club: {leaguePos: leaguePos,
-           leagueW: leagueW, leagueL: leagueL, leagueTable: leagueTable,
+           leagueW: leagueW, leagueL: leagueL, leagueDiff: leagueDiff,
+           leagueTable: leagueTable,
            euroPos: euroPos,
-           euroW: euroW, euroL: euroL, euroTable: euroTable,
+           euroW: euroW, euroL: euroL, euroDiff: euroDiff,
+           euroTable: euroTable,
            form: (Array.isArray(club.form) ? club.form.slice(-10) : [])
                    .map(function(x){ return x === 'W' ? 'W' : 'L'; }),
            injuries: (Array.isArray(club.injuries) ? club.injuries.slice(0, 10) : []).map(function(inj){
