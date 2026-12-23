@@ -749,6 +749,22 @@ body[data-screen="game"] .wrap{max-width:760px;padding:0 12px 44px}
 .stat-row .sr-label{color:var(--muted);font-size:.9rem;font-weight:600}
 .stat-row .sr-val{color:#fff;font-weight:700;text-align:left;overflow-wrap:anywhere}
 .stat-row .sr-val .cc-sub{color:var(--muted);font-weight:500;font-size:.86rem}
+.trophy-cabinet{margin-top:14px;padding-top:12px;border-top:1px solid rgba(140,170,220,.14);text-align:right}
+.month-box .trophy-cabinet{margin-top:0;padding-top:0;border-top:0}
+.end .trophy-cabinet{max-width:640px;margin:16px auto 0;background:var(--card2);
+  border:1px solid var(--line);border-radius:16px;padding:15px 17px}
+.trophy-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.trophy-head b{color:#fff;font-size:1rem}
+.trophy-head span{color:var(--yellow);font-weight:600;font-size:.9rem}
+.trophy-empty{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.trophy-counts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.trophy-chip{border:1px solid rgba(255,213,0,.45);color:#ffe97a;border-radius:999px;
+  padding:2px 10px;font-size:.83rem;font-weight:600;background:rgba(255,213,0,.07)}
+.trophy-list{list-style:none;margin:0;padding:0;display:grid;gap:0;max-height:230px;overflow:auto}
+.trophy-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:7px 0;border-bottom:1px solid rgba(140,170,220,.1);color:#dbe4f5;font-size:.93rem}
+.trophy-list li:last-child{border-bottom:0}
+.trophy-list .t-year{color:var(--yellow);font-weight:700;font-variant-numeric:tabular-nums}
 .hud,.meters{display:block;margin:4px 0 0}
 .meter{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:12px;
   background:transparent;border:0;border-bottom:1px solid rgba(140,170,220,.1);
@@ -1180,7 +1196,7 @@ button{font-weight:600}
 <!-- 4 GAME -->
 <section id="game">
   <div class="sec-head"><span class="num">4</span><h2>המשחק: קריירת הבעלות</h2></div>
-  <p class="lead">הקריירה מתחילה <b>עכשיו, ב־22 בדצמבר 2026</b>, מהמצב האמיתי של מכבי: <b>4 ניצחונות ו־14 הפסדים ביורוליג</b>, כמעט בתחתית הטבלה, ומלחמת בעלים באמצע. בכל שלב מישהו מציע לך משהו — ואתה בוחר. יש לך הון אישי, <b>תקציב מאבק</b> למאבק הבעלות, ו<b>תקציב מועדון</b> נפרד של מכבי — 30 מיליון דולר בעונת 2026/27 — עם הכנסות מכרטיסים, חסויות, שידור ויורוליג והוצאות על שכר שחקנים, צוות, נסיעות לבלגרד ותפעול. בכל קיץ מעבירים תקציב חדש לעונה הבאה (שמרני, מאוזן או אגרסיבי), ובמהלך העונה, אם אתה בעלים רשמי בדירקטוריון, אפשר להעלות או להוריד את התקציב, להזרים כסף מההון האישי, להביא חסות חדשה, למכור שחקן, להעלות מחירי כרטיסים, לקחת הלוואה, לקצץ הוצאות או לאשר תקציב חירום. מי שמחזיק 0% — ולוין לפני שהוא מוכר רשמית כבעלים — לא מחליט על תקציב המועדון. גירעון של המועדון, משכורות באיחור ולחץ מהבקרה התקציבית יכולים להיווצר אם ההוצאות גדולות מההכנסות, וגם מצב ביטחוני חמור — למשל מבצע מול איראן שמעביר את משחקי הבית לבלגרד — פוגע בהכנסות הכרטיסים ומעלה עלויות טיסות, אבטחה ומלונות. וגם כשהמלחמה נגמרת לא חוזרים להיכל תוך שנייה: צריך לשכנע את היורוליג עם תוכנית ביטחון, בדיקת היכל, ערבויות והצבעת מועדונים, ובינתיים משחקי הבית נשארים בבלגרד: החזרה אחרי הפסקת אש היא זמן בלתי מוגבל, בדרך כלל לפחות חצי שנה ויכולה לקחת כמעט שנה, בלי תאריך מובטח — היא תלויה בשכנוע היורוליג ובשקט הביטחוני, ומתיחות חדשה יכולה להקפיא את התהליך. ויש לך גם <b>מומנטום</b> שמשפיע על סיכויי ההצלחה, אחזקה במניות, אוהדים, מצב משפטי ומוניטין — וכל בחירה מזיזה אותם. בין החלטה להחלטה עובר חודש, ותקבל דוח מצב של מכבי: תוצאות, טבלאות, פציעות וכסף — כולל גביע המדינה בפברואר, ופלייאין, פלייאוף ופיינל פור ביורוליג במאי ופלייאוף ליגת ווינר ביוני — רבע גמר, חצי גמר וסדרת גמר — לפי המקום בטבלה. הלוואה או קו אשראי אישי הם חוב אמיתי עם ריבית והחזר חודשי מההון שלך. ושים לב לציר הזמן, כמו במציאות: העניין בבוררות, אז <b>בחודשים הראשונים אין קניות מניות ואין הפעלת זכות סירוב תוך שבוע</b> — קודם שוכרים עורך דין, מגישים מסמכים, עוברים גילוי מסמכים, מבקשים צווי ביניים, נואמים בפני הבורר ומנסים גישור. רק אחרי דיונים והכרעות ביניים, בערך מהחודש השביעי, נפתחים מהלכי המניות: קניית אחזקות, ובהמשך גם מתווה הבמבי. וזכות סירוב היא לא מהלך שמפעילים סתם — היא נפתחת רק כשמישהו באמת מציע לקנות מניות ויש עסקה אמיתית על השולחן. וגם אז היא שייכת רק למי שכבר מחזיק מניות: כשבעל מניות מוכר לגורם חיצוני, לשאר הבעלים יש 30 יום להביא את אותו סכום ולקנות במקום הקונה החיצוני. מי שבחוץ עם 0% — שטילמן, פדרמן, משקיע חיצוני — אין לו זכות סירוב עד שיקנה מניות ויהפוך לבעלים. וגם ג׳ייסון לוין לא יכול להפעיל זכות סירוב כרגע: ה־7.5% שלו במחלוקת והוא עדיין לא בעלים רשמית, אז אין לו חלון של 30 יום עד שהבוררות תסתיים לטובתו או שהוא יוכר רשמית כבעלים. ובמכירה פנימית בין בעלים קיימים, למשל מרקנאטי לשמעון מזרחי, אין זכות סירוב לשאר הבעלים בכלל. חלון 30 הימים הוא חודש משחק אחד — אם לא השתמשו בו בהחלטה הבאה, הוא נסגר. גם קנייה שקטה של ה־9% של אשכנזי בידי גורם חיצוני פותחת את החלון הזה נגד הקונה, והמשחק עוקב מי מחזיק כל אחוז, כך שאותן מניות לא נמכרות פעמיים. במבי אפשרי רק בין בעלי מניות — עם 0% אין מעטפות, וגם החלטות דירקטוריון מקבל רק מי שבאמת בעלים. וכסף של המועדון נשאר במועדון: הכנסות מחסויות, כרטיסים ופרסים נכנסות לקופת המועדון, לא להון האישי שלך ולא לתקציב המאבק. ושים לב: הבוררות יכולה להיסגר פתאום בכל חודש, אפילו מחר, בלי אזהרה — והפסק לא תמיד לטובתך ולא תמיד לרעתך: הוא יכול להיות לטובתך, לרעתך, או פשרה שמשאירה את המצב כמעט כמו שהוא, והמשחק ממשיך משם. בכל חודש תוכל גם להעלות פוסט לאוהדים ולרשתות ולהתראיין לתקשורת — לבחור גישה מוכנה או לכתוב תשובה משלך — והאוהדים, התקשורת והיריבים יגיבו למה שאמרת, גם בחודש הבא. אבל מי שמדבר כל חודש נשחק: ההשפעה של פוסטים וראיונות חוזרים קטנה עם הזמן. ובוחרים <b>רמת קושי</b>: מקלה כמו תמיד, ועד מציאותית — שבה הקהל סקפטי, היריבים לא ישנים וכל טעות עולה ביוקר. המשחק <b>נשמר אוטומטית במכשיר שלך</b> אחרי כל החלטה — אפשר לסגור באמצע, לחזור מתי שרוצים ולהמשיך בדיוק מאיפה שעצרת. גם השיא האישי שלך נשמר במכשיר.</p>
+  <p class="lead">הקריירה מתחילה <b>עכשיו, ב־22 בדצמבר 2026</b>, מהמצב האמיתי של מכבי: <b>4 ניצחונות ו־14 הפסדים ביורוליג</b>, כמעט בתחתית הטבלה, ומלחמת בעלים באמצע. בכל שלב מישהו מציע לך משהו — ואתה בוחר. יש לך הון אישי, <b>תקציב מאבק</b> למאבק הבעלות, ו<b>תקציב מועדון</b> נפרד של מכבי — 30 מיליון דולר בעונת 2026/27 — עם הכנסות מכרטיסים, חסויות, שידור ויורוליג והוצאות על שכר שחקנים, צוות, נסיעות לבלגרד ותפעול. בכל קיץ מעבירים תקציב חדש לעונה הבאה (שמרני, מאוזן או אגרסיבי), ובמהלך העונה, אם אתה בעלים רשמי בדירקטוריון, אפשר להעלות או להוריד את התקציב, להזרים כסף מההון האישי, להביא חסות חדשה, למכור שחקן, להעלות מחירי כרטיסים, לקחת הלוואה, לקצץ הוצאות או לאשר תקציב חירום. מי שמחזיק 0% — ולוין לפני שהוא מוכר רשמית כבעלים — לא מחליט על תקציב המועדון. גירעון של המועדון, משכורות באיחור ולחץ מהבקרה התקציבית יכולים להיווצר אם ההוצאות גדולות מההכנסות, וגם מצב ביטחוני חמור — למשל מבצע מול איראן שמעביר את משחקי הבית לבלגרד — פוגע בהכנסות הכרטיסים ומעלה עלויות טיסות, אבטחה ומלונות. וגם כשהמלחמה נגמרת לא חוזרים להיכל תוך שנייה: צריך לשכנע את היורוליג עם תוכנית ביטחון, בדיקת היכל, ערבויות והצבעת מועדונים, ובינתיים משחקי הבית נשארים בבלגרד: החזרה אחרי הפסקת אש היא זמן בלתי מוגבל, בדרך כלל לפחות חצי שנה ויכולה לקחת כמעט שנה, בלי תאריך מובטח — היא תלויה בשכנוע היורוליג ובשקט הביטחוני, ומתיחות חדשה יכולה להקפיא את התהליך. ויש לך גם <b>מומנטום</b> שמשפיע על סיכויי ההצלחה, אחזקה במניות, אוהדים, מצב משפטי ומוניטין — וכל בחירה מזיזה אותם. בין החלטה להחלטה עובר חודש, ותקבל דוח מצב של מכבי: תוצאות, טבלאות, פציעות וכסף — כולל גביע ווינר בספטמבר וגביע המדינה בפברואר — רבע גמר, חצי גמר וגמר — ופלייאין, פלייאוף ופיינל פור ביורוליג במאי ופלייאוף ליגת ווינר ביוני — רבע גמר, חצי גמר וסדרת גמר — לפי המקום בטבלה. כל תואר שמכבי זוכה בו נכנס לארון הגביעים של הקריירה עם סוג התואר והשנה, ואפשר לראות את הרשימה בכל רגע במצב מכבי. הלוואה או קו אשראי אישי הם חוב אמיתי עם ריבית והחזר חודשי מההון שלך. ושים לב לציר הזמן, כמו במציאות: העניין בבוררות, אז <b>בחודשים הראשונים אין קניות מניות ואין הפעלת זכות סירוב תוך שבוע</b> — קודם שוכרים עורך דין, מגישים מסמכים, עוברים גילוי מסמכים, מבקשים צווי ביניים, נואמים בפני הבורר ומנסים גישור. רק אחרי דיונים והכרעות ביניים, בערך מהחודש השביעי, נפתחים מהלכי המניות: קניית אחזקות, ובהמשך גם מתווה הבמבי. וזכות סירוב היא לא מהלך שמפעילים סתם — היא נפתחת רק כשמישהו באמת מציע לקנות מניות ויש עסקה אמיתית על השולחן. וגם אז היא שייכת רק למי שכבר מחזיק מניות: כשבעל מניות מוכר לגורם חיצוני, לשאר הבעלים יש 30 יום להביא את אותו סכום ולקנות במקום הקונה החיצוני. מי שבחוץ עם 0% — שטילמן, פדרמן, משקיע חיצוני — אין לו זכות סירוב עד שיקנה מניות ויהפוך לבעלים. וגם ג׳ייסון לוין לא יכול להפעיל זכות סירוב כרגע: ה־7.5% שלו במחלוקת והוא עדיין לא בעלים רשמית, אז אין לו חלון של 30 יום עד שהבוררות תסתיים לטובתו או שהוא יוכר רשמית כבעלים. ובמכירה פנימית בין בעלים קיימים, למשל מרקנאטי לשמעון מזרחי, אין זכות סירוב לשאר הבעלים בכלל. חלון 30 הימים הוא חודש משחק אחד — אם לא השתמשו בו בהחלטה הבאה, הוא נסגר. גם קנייה שקטה של ה־9% של אשכנזי בידי גורם חיצוני פותחת את החלון הזה נגד הקונה, והמשחק עוקב מי מחזיק כל אחוז, כך שאותן מניות לא נמכרות פעמיים. במבי אפשרי רק בין בעלי מניות — עם 0% אין מעטפות, וגם החלטות דירקטוריון מקבל רק מי שבאמת בעלים. וכסף של המועדון נשאר במועדון: הכנסות מחסויות, כרטיסים ופרסים נכנסות לקופת המועדון, לא להון האישי שלך ולא לתקציב המאבק. ושים לב: הבוררות יכולה להיסגר פתאום בכל חודש, אפילו מחר, בלי אזהרה — והפסק לא תמיד לטובתך ולא תמיד לרעתך: הוא יכול להיות לטובתך, לרעתך, או פשרה שמשאירה את המצב כמעט כמו שהוא, והמשחק ממשיך משם. בכל חודש תוכל גם להעלות פוסט לאוהדים ולרשתות ולהתראיין לתקשורת — לבחור גישה מוכנה או לכתוב תשובה משלך — והאוהדים, התקשורת והיריבים יגיבו למה שאמרת, גם בחודש הבא. אבל מי שמדבר כל חודש נשחק: ההשפעה של פוסטים וראיונות חוזרים קטנה עם הזמן. ובוחרים <b>רמת קושי</b>: מקלה כמו תמיד, ועד מציאותית — שבה הקהל סקפטי, היריבים לא ישנים וכל טעות עולה ביוקר. המשחק <b>נשמר אוטומטית במכשיר שלך</b> אחרי כל החלטה — אפשר לסגור באמצע, לחזור מתי שרוצים ולהמשיך בדיוק מאיפה שעצרת. גם השיא האישי שלך נשמר במכשיר.</p>
 
 
   <div class="game-shell">
@@ -6421,6 +6437,44 @@ function formDots(form){
   }).join('') + '</span>';
 }
 
+/* ----- trophy cabinet: every title Maccabi wins in the career is
+   recorded once, with its type and year — Winner Cup in September,
+   State Cup in February, EuroLeague championship in May and the
+   Israeli championship in June. The list lives in club.titles, so
+   it rides along in the automatic save like everything else. ----- */
+var TROPHY_TYPES = ['אליפות יורוליג','אליפות ישראל','גביע המדינה','גביע ווינר'];
+function trophyTitles(){
+  if (!game || !game.club) return [];
+  if (!Array.isArray(game.club.titles)) game.club.titles = [];
+  return game.club.titles;
+}
+function addTitle(name, year){
+  var t = name + ' ' + year, list = trophyTitles();
+  if (list.indexOf(t) < 0) list.push(t); /* one entry per title per year */
+  return t;
+}
+function trophyCabinetHtml(){
+  var list = trophyTitles().slice();
+  if (!list.length)
+    return '<div class="trophy-cabinet"><div class="trophy-head"><b>ארון הגביעים</b>' +
+      '<span>עוד אין תארים בקריירה</span></div>' +
+      '<p class="trophy-empty">גביע ווינר בספטמבר, גביע המדינה בפברואר, אליפות יורוליג במאי ' +
+      'ואליפות ישראל ביוני — כל תואר שמכבי תזכה בו ייכנס לכאן עם השנה שלו.</p></div>';
+  var chips = TROPHY_TYPES.map(function(type){
+    var n = list.filter(function(t){ return t.indexOf(type + ' ') === 0; }).length;
+    return n ? '<span class="trophy-chip">' + type + ' ×' + n + '</span>' : '';
+  }).join('');
+  var items = list.map(function(t){
+    var m = String(t).match(/^(.*)\s+(\d{4})$/);
+    return '<li><span>' + escapeHtml(m ? m[1] : t) + '</span>' +
+      (m ? '<span class="t-year">' + m[2] + '</span>' : '') + '</li>';
+  }).join('');
+  return '<div class="trophy-cabinet"><div class="trophy-head"><b>ארון הגביעים</b>' +
+    '<span>' + list.length + (list.length === 1 ? ' תואר בקריירה' : ' תארים בקריירה') +
+    '</span></div><div class="trophy-counts">' + chips + '</div>' +
+    '<ul class="trophy-list">' + items + '</ul></div>';
+}
+
 /* ----- club budget: Maccabi's own money, kept apart from the
    player's personal wealth and from the war budget. The club starts
    2026/27 with an approved budget of $30M. Every summer a new
@@ -6881,7 +6935,8 @@ function renderClubStatus(labelOverride){
      ensureClubBudget().euroReturn === 2 ?
       row('חזרה להיכל', 'אושרה אחרי כ־' +
           ((ensureClubBudget().returnMonths || 0) + 1) +
-          ' חודשים מהפסקת האש · חודש מעבר ואז הביתה') : '');
+          ' חודשים מהפסקת האש · חודש מעבר ואז הביתה') : '') +
+    trophyCabinetHtml();
 }
 
 /* monthly events: a different month every time, remembered across careers */
@@ -7018,7 +7073,7 @@ function simulateMonth(finishedRound){
   var label = dateLabel(finishedRound), nextLabel = dateLabel(finishedRound + 1);
   var phase, leagueGames = 0, euroGames = 0, friendly = 0;
   if (m === 6 || m === 7) phase = 'offseason';
-  else if (m === 8){ phase = 'preseason'; friendly = 3; }
+  else if (m === 8){ phase = 'preseason'; friendly = 2; } /* September also holds the Winner Cup, below */
   else if (m === 5){ phase = 'playoffs'; leagueGames = 0; } /* June is the Winner League playoffs, played below */
   else if (m === 4){ phase = 'climax'; leagueGames = 4; euroGames = 0; } /* May is play-in/playoffs/Final Four, played below */
   else if (m === 3){ phase = 'runin'; leagueGames = 4; euroGames = 3; }
@@ -7058,7 +7113,7 @@ function simulateMonth(finishedRound){
           (game.stats.fans - 50) * 0.0005 - c.injuries.length * 0.035 -
           (EURO_STRONG.some(function(o){ return opp.indexOf(o) === 0; }) ? 0.05 : 0) -
           (comp === 'finalFour' ? 0.04 : comp === 'euroPlayoff' ? 0.02 : 0);
-    else if (comp === 'cup')
+    else if (comp === 'cup' || comp === 'winnerCup')
       p = 0.66 + (game.stats.team - 60) * 0.008 + (game.momentum - 50) * 0.001 -
           c.injuries.length * 0.03 -
           (opp.indexOf('הפועל תל אביב') === 0 ? 0.12 :
@@ -7137,6 +7192,33 @@ function simulateMonth(finishedRound){
   })), friendly, []);
   for (i = 0; i < friendly; i++) playGame('friendly', friendlyOpps[i]);
 
+  /* Winner Cup in September, before the league opens:
+     quarter-final, semi-final, final. Lose once and it is over.
+     The career starts in December 2026, so the first Winner Cup
+     in the game is September 2027. */
+  var winnerCupTitle = false;
+  if (m === 8){
+    var winnerStages = ['רבע גמר גביע ווינר', 'חצי גמר גביע ווינר', 'גמר גביע ווינר'];
+    var winnerOpps = pickOpps(LEAGUE_OPP.filter(function(o){
+      return o !== 'הפועל תל אביב' && o !== 'הפועל ירושלים';
+    }), 2, []);
+    winnerOpps.push(pickOne(['הפועל תל אביב','הפועל ירושלים']));
+    for (i = 0; i < 3; i++){
+      var winnerWin = playGame('winnerCup', winnerOpps[i] + ' (' + winnerStages[i] + ')');
+      if (!winnerWin){
+        priorityNews.push('מכבי הודחה מגביע ווינר ב' + winnerStages[i] +
+          ' מול ' + winnerOpps[i] + '. התואר הראשון של העונה הולך למישהו אחר.');
+        break;
+      }
+      if (i === 2){
+        winnerCupTitle = true;
+        addTitle('גביע ווינר', 2026 + Math.floor(idx / 12));
+        priorityNews.push('מכבי מנצחת את ' + winnerOpps[i] +
+          ' בגמר גביע ווינר ופותחת את העונה עם תואר.');
+      }
+    }
+  }
+
   /* State Cup in February: quarter-final, semi-final, final.
      Lose once and the cup run is over for this season. */
   var cupTitle = false;
@@ -7155,7 +7237,7 @@ function simulateMonth(finishedRound){
       }
       if (i === 2){
         cupTitle = true;
-        c.titles.push('גביע המדינה ' + (2026 + Math.floor(idx / 12)));
+        addTitle('גביע המדינה', 2026 + Math.floor(idx / 12));
         priorityNews.push('מכבי מנצחת את ' + cupOpps[i] +
           ' בגמר ומניפה את הגביע.');
       }
@@ -7212,7 +7294,7 @@ function simulateMonth(finishedRound){
             return o !== seriesOpp && o !== semiOpp; }));
           if (playGame('finalFour', finalOpp + ' (גמר היורוליג)')){
             euroTitle = true;
-            c.titles.push('אליפות יורוליג ' + (2026 + Math.floor(idx / 12)));
+            addTitle('אליפות יורוליג', 2026 + Math.floor(idx / 12));
             priorityNews.push('מכבי מנצחת את ' + finalOpp +
               ' בגמר היורוליג ומניפה את הגביע האירופי. היציע הצהוב בטירוף.');
           } else {
@@ -7285,7 +7367,7 @@ function simulateMonth(finishedRound){
         var fin = leagueSeries(finalOppL, 'גמר ליגת ווינר', 2);
         if (fin.won){
           leagueTitle = true;
-          c.titles.push('אליפות ישראל ' + (2026 + Math.floor(idx / 12)));
+          addTitle('אליפות ישראל', 2026 + Math.floor(idx / 12));
           priorityNews.push('מכבי מנצחת את ' + finalOppL +
             ' ' + fin.sw + '-' + fin.sl + ' בסדרת הגמר ומניפה את הצלחת. הכיכר צהובה.');
         } else {
@@ -7352,6 +7434,7 @@ function simulateMonth(finishedRound){
 
   var title = euroTitle ? 'אליפות יורוליג! מכבי אלופת אירופה והאוהדים חוגגים עד הבוקר.'
             : cupTitle ? 'גביע המדינה צהוב! מכבי מניפה את הגביע.'
+            : winnerCupTitle ? 'גביע ווינר צהוב! מכבי פותחת את העונה עם תואר.'
             : null;
   if (leagueTitle)
     title = 'אליפות ישראל! מכבי מניפה צלחת בסיום העונה והאוהדים חוגגים בכיכר.';
@@ -7390,7 +7473,7 @@ function simulateMonth(finishedRound){
   function assembleNews(){
     /* May and June are the postseason: play-in, playoff series and
        Final Four news lead the report instead of being crowded out */
-    if (m === 4 || m === 5)
+    if (m === 4 || m === 5 || m === 1 || m === 8)
       return priorityNews.concat(eventTexts).concat(extraNews).slice(0, 6);
     return priorityNews.slice(0, 2).concat(eventTexts)
       .concat(priorityNews.slice(2)).concat(extraNews).slice(0, 4);
@@ -7561,9 +7644,9 @@ function simulateMonth(finishedRound){
                                   (game.valuation > 260 ? -1 : game.valuation < 130 ? 1 : 0)));
   fx.r = games && winRate >= 0.75 ? 2 : games && winRate <= 0.25 ? -2 : 0;
   if (phase === 'preseason'){
-    fx.f = wins >= 2 ? 1 : wins === 0 ? -1 : 0;
-    fx.mo = wins >= 2 ? 1 : wins === 0 ? -1 : 0;
-    fx.v = 0; fx.r = 0;
+    fx.f = (wins >= 2 ? 1 : wins === 0 ? -1 : 0) + (winnerCupTitle ? 4 : 0);
+    fx.mo = (wins >= 2 ? 1 : wins === 0 ? -1 : 0) + (winnerCupTitle ? 3 : 0);
+    fx.v = winnerCupTitle ? 2 : 0; fx.r = winnerCupTitle ? 2 : 0;
   }
   var eventFxNoBudget = {};
   Object.keys(eventFx).forEach(function(k){ if (k !== 'b') eventFxNoBudget[k] = eventFx[k]; });
@@ -7640,7 +7723,9 @@ function simulateMonth(finishedRound){
 
   var headline;
   if (phase === 'offseason') headline = pickOne(['פגרה: מכבי בונה את העונה הבאה','קיץ של החלטות במכבי','השקט שלפני העונה']);
-  else if (title) headline = pickOne(['חודש של אליפות!','הצלחת חוזרת הביתה','אליפות צהובה']);
+  else if (title) headline = title.indexOf('גביע ווינר') === 0
+    ? 'פותחים עונה עם גביע ווינר'
+    : pickOne(['חודש של אליפות!','הצלחת חוזרת הביתה','אליפות צהובה']);
   else if (winRate >= 0.8) headline = pickOne(['חודש צהוב מושלם','מכבי טסה','ההיכל רותח מאהבה']);
   else if (winRate >= 0.62) headline = pickOne(['מכבי מתחממת','חודש טוב בהיכל','הקבוצה מתחברת']);
   else if (winRate >= 0.45) headline = pickOne(['חודש של עליות וירידות','לא יציב, אבל חי','חודש מעורב במכבי']);
@@ -8766,7 +8851,7 @@ function renderMonthReport(data){
   renderClubStatus(rep.nextLabel);
 
   var compLabel = {league: 'ליגת ווינר', euro: 'יורוליג', friendly: 'הכנה',
-    cup: 'גביע המדינה', playin: 'פלייאין יורוליג', euroPlayoff: 'פלייאוף יורוליג',
+    cup: 'גביע המדינה', winnerCup: 'גביע ווינר', playin: 'פלייאין יורוליג', euroPlayoff: 'פלייאוף יורוליג',
     finalFour: 'פיינל פור', leaguePlayoff: 'פלייאוף ליגת ווינר'};
   var resultsHtml = rep.games ?
     '<div class="results">' + rep.results.map(function(r){
@@ -8799,6 +8884,8 @@ function renderMonthReport(data){
       '<div class="more-in"><ul class="month-news">' +
       rep.news.map(function(n){ return '<li>' + n + '</li>'; }).join('') +
       '</ul></div></details>' +
+    (rep.title ? '<div class="month-box" style="margin-top:12px">' +
+      trophyCabinetHtml() + '</div>' : '') +
     '<div class="month-box" style="margin-top:12px"><h4>תקציב המועדון החודש</h4>' +
       (rep.finance ?
       '<div class="month-row"><span>הכנסות החודש</span><b>' + fmtM(rep.income) + '</b></div>' +
@@ -8989,9 +9076,10 @@ function endGame(reason, restoring){
     '<p>מומנטום סופי: ' + game.momentum + ' ·  תקציב מאבק שנשאר: ' + fmtM(game.budget) +
     '<br>מצב מכבי בסוף: מקום ' + game.club.leaguePos + ' בליגה (מאזן <span dir="ltr">' + game.club.leagueW + '-' + game.club.leagueL +
     '</span>), מקום ' + game.club.euroPos + ' ביורוליג (מאזן <span dir="ltr">' + game.club.euroW + '-' + game.club.euroL + '</span>)' +
-    (game.club.titles.length ? ' · ' + game.club.titles.join(', ') : '') + '<br>הון: ' + fmtM(game.money) + ' · אחזקה: ' + game.stake.toFixed(1) + '% ממכבי (שווה ' +
+    '<br>הון: ' + fmtM(game.money) + ' · אחזקה: ' + game.stake.toFixed(1) + '% ממכבי (שווה ' +
     fmtM(game.stake / 100 * game.valuation) + ') · שווי המועדון: ' + fmtM(game.valuation) + '<br>' +
     (profit >= 0 ? 'הרווחת ' + fmtM(profit) + ' לאורך הקריירה' : 'הפסדת ' + fmtM(-profit) + ' לאורך הקריירה') + '</p>' +
+    trophyCabinetHtml() +
     '<div class="meters" id="endMeters" style="text-align:right"></div>' +
     '<details class="more-box"><summary>מה עשית בקריירה</summary><div class="more-in">' +
     '<div class="career-log">' + game.log.map(function(l){ return '<div>' + l + '</div>'; }).join('') + '</div>' +
@@ -9399,7 +9487,7 @@ function sanitizeGame(g){
             headline: saveStr(rep.headline, 200), verdict: saveStr(rep.verdict, 1000),
             results: (Array.isArray(rep.results) ? rep.results.slice(0, 30) : []).map(function(r){
               r = r || {};
-              return {comp: ['league','euro','friendly','cup','playin','euroPlayoff','finalFour','leaguePlayoff'].indexOf(r.comp) >= 0 ? r.comp : 'league',
+              return {comp: ['league','euro','friendly','cup','winnerCup','playin','euroPlayoff','finalFour','leaguePlayoff'].indexOf(r.comp) >= 0 ? r.comp : 'league',
                       opp: saveStr(r.opp, 80),
                       mac: saveInt(r.mac, 0, 200, 0), oppScore: saveInt(r.oppScore, 0, 200, 0),
                       win: !!r.win};
@@ -9649,7 +9737,7 @@ function sanitizeGame(g){
              return {who: saveStr(inj.who, 80), months: saveInt(inj.months, 0, 12, 1)};
            }),
            morale: saveInt(club.morale, 0, 100, 36),
-           titles: (Array.isArray(club.titles) ? club.titles.slice(0, 20) : [])
+           titles: (Array.isArray(club.titles) ? club.titles.slice(0, 80) : [])
                      .map(function(t){ return saveStr(t, 120); })},
     phase: ['round','result','month','end','budget'].indexOf(g.phase) >= 0 ? g.phase : 'round',
     pendingResult: pendingResult, pendingMonth: pendingMonth,
