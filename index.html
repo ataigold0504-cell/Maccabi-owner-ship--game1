@@ -6009,6 +6009,75 @@ function renderResult(){
 var EURO_OPP = ['פנרבחצ׳ה','ריאל מדריד','אולימפיאקוס','פנאתינייקוס','ברצלונה','פרטיזן בלגרד','הכוכב האדום','מילאנו','באיירן מינכן','ז׳לגיריס קובנה','אנאדולו אפס','באסקוניה','וילרבאן','הפועל תל אביב','דובאי','פריז באסקטבול','ולנסיה','וירטוס בולוניה'];
 var EURO_STRONG = ['פנרבחצ׳ה','ריאל מדריד','אולימפיאקוס','פנאתינייקוס','ברצלונה','הפועל תל אביב'];
 var LEAGUE_OPP = ['הפועל תל אביב','הפועל ירושלים','הפועל חולון','בני הרצליה','מכבי רמת גן','הפועל חיפה','גלבוע/גליל','עירוני נס ציונה','הפועל באר שבע','אליצור נתניה','הפועל גליל עליון','עירוני קריית אתא'];
+/* Standings are a real table, not a number that drifts: every rival
+   carries its own win-loss record, updated every month, and Maccabi's
+   place is counted from the cumulative records. A 20-0 record is
+   first place, a losing record sinks to the bottom, and beating a
+   rival head-to-head pushes that rival down. Strength is each rival's
+   win rate against the field; the start wins are the table on
+   22 Dec 2026 (EuroLeague after 18 games, Winner League after 9),
+   matching Maccabi's real 4-14 (19th) and 5-4 (5th). */
+var EURO_STRENGTH = [0.74,0.72,0.71,0.69,0.65,0.47,0.48,0.50,0.42,0.53,0.45,0.41,0.30,0.61,0.49,0.51,0.57,0.44];
+var EURO_START_W = [14,13,13,12,12,8,9,9,8,10,8,7,5,11,9,9,10,8];
+var LEAGUE_STRENGTH = [0.78,0.70,0.60,0.58,0.52,0.42,0.40,0.50,0.44,0.34,0.38,0.30];
+var LEAGUE_START_W = [8,7,6,6,5,4,3,5,4,2,3,1];
+function startTable(startWins, baseGames){
+  return startWins.map(function(w){ return [w, baseGames - w]; });
+}
+function tablePos(macW, macL, table){
+  var macPct = (macW + macL) ? macW / (macW + macL) : 0, ahead = 0;
+  (table || []).forEach(function(t){
+    var pct = (t[0] + t[1]) ? t[0] / (t[0] + t[1]) : 0;
+    if (pct > macPct + 1e-9 || (Math.abs(pct - macPct) <= 1e-9 && t[0] > macW))
+      ahead++;
+  });
+  return ahead + 1;
+}
+function advanceTable(table, strengths, games, vsMac){
+  table.forEach(function(t, i){
+    var played = 0;
+    if (vsMac && vsMac[i] != null){
+      played = 1;
+      if (vsMac[i]) t[1]++; else t[0]++; /* the head-to-head result */
+    }
+    var p = 0.5 + (strengths[i] - 0.5) * 0.92;
+    for (var g = played; g < games; g++){
+      if (Math.random() < p) t[0]++; else t[1]++;
+    }
+  });
+}
+/* a career saved before tables existed gets a table scaled from the
+   starting table to the games Maccabi has played, so its place is
+   immediately the place its record deserves */
+function synthTable(startWins, baseGames, macW, macL){
+  var games = macW + macL;
+  return startWins.map(function(w){
+    var wins = games ? Math.max(0, Math.min(games, Math.round(w * games / baseGames))) : 0;
+    return [wins, games - wins];
+  });
+}
+function validTable(table, count){
+  return Array.isArray(table) && table.length === count &&
+    table.every(function(t){
+      return Array.isArray(t) && t.length === 2 &&
+        isFinite(t[0]) && isFinite(t[1]) && t[0] >= 0 && t[1] >= 0;
+    });
+}
+function ensureClubTables(c){
+  if (!validTable(c.euroTable, EURO_OPP.length))
+    c.euroTable = synthTable(EURO_START_W, 18, c.euroW || 0, c.euroL || 0);
+  if (!validTable(c.leagueTable, LEAGUE_OPP.length))
+    c.leagueTable = synthTable(LEAGUE_START_W, 9, c.leagueW || 0, c.leagueL || 0);
+  c.euroPos = tablePos(c.euroW || 0, c.euroL || 0, c.euroTable);
+  c.leaguePos = tablePos(c.leagueW || 0, c.leagueL || 0, c.leagueTable);
+}
+function cleanTable(raw, startWins, baseGames, macW, macL){
+  if (!validTable(raw, startWins.length))
+    return synthTable(startWins, baseGames, macW, macL);
+  return raw.map(function(t){
+    return [saveInt(t[0], 0, 200, 0), saveInt(t[1], 0, 200, 0)];
+  });
+}
 var INJURY_ROLES = ['הגארד המוביל','הסנטר הפותח','הקפטן','הכוכב הצעיר','הפורוורד הזר','הרכז המחליף','הקלעי המוביל','הפורוורד הפותח'];
 var INJURY_TYPES = ['קרסול','ברך','גב תחתון','שריר הירך','כתף','אצבע ביד הזורקת'];
 function rnd(a,b){ return a + Math.floor(Math.random() * (b - a + 1)); }
@@ -6023,8 +6092,10 @@ function shuffled(arr){
 function initialClub(stats){
   /* the real starting point, 22 Dec 2026, kept separate by competition:
      EuroLeague 4-14 (19th), Winner League 5-4 */
-  return {leaguePos: 5, leagueW: 5, leagueL: 4,
-          euroPos: 19, euroW: 4, euroL: 14,
+  return {leaguePos: tablePos(5, 4, startTable(LEAGUE_START_W, 9)),
+          leagueW: 5, leagueL: 4, leagueTable: startTable(LEAGUE_START_W, 9),
+          euroPos: tablePos(4, 14, startTable(EURO_START_W, 18)),
+          euroW: 4, euroL: 14, euroTable: startTable(EURO_START_W, 18),
           form: ['L','W','L','L','L'],
           injuries: [{who:'ים מדר (קרסול, בספק)', months:1}],
           morale: 36, titles: []};
@@ -6622,6 +6693,7 @@ function pickOpps(pool, count, last){
 
 function simulateMonth(finishedRound){
   var idx = 11 + (finishedRound - 1), m = idx % 12, c = game.club;
+  ensureClubTables(c); /* place always matches the record, even in an old save */
   var label = dateLabel(finishedRound), nextLabel = dateLabel(finishedRound + 1);
   var phase, leagueGames = 0, euroGames = 0, friendly = 0;
   if (m === 6 || m === 7) phase = 'offseason';
@@ -6637,8 +6709,9 @@ function simulateMonth(finishedRound){
   var priorityNews = [], extraNews = [];
   if (m === 9){
     c.leagueW = 0; c.leagueL = 0; c.euroW = 0; c.euroL = 0;
-    c.leaguePos = game.stats.team >= 64 ? 2 : 3;
-    c.euroPos = game.stats.team >= 66 ? 13 : game.stats.team >= 60 ? 15 : 17;
+    c.leagueTable = LEAGUE_OPP.map(function(){ return [0, 0]; });
+    c.euroTable = EURO_OPP.map(function(){ return [0, 0]; });
+    c.leaguePos = 1; c.euroPos = 1; /* recomputed from the table below */
     priorityNews.push('עונה חדשה יצאה לדרך: המאזנים אופסו, ומכבי מתחילה מחדש בליגה וביורוליג.');
   }
   var healed = [];
@@ -6804,28 +6877,26 @@ function simulateMonth(finishedRound){
   var games = results.length, losses = games - wins;
   var winRate = games ? wins / games : 0.5;
 
-  var startLeaguePos = c.leaguePos, startEuroPos = c.euroPos;
-  if (leagueGames){
-    if (lw - ll >= 3) c.leaguePos -= 1;
-    else if (ll - lw >= 3) c.leaguePos += 1;
-    var expLeague = game.stats.team >= 72 ? 1 : game.stats.team >= 62 ? 2 : game.stats.team >= 52 ? 3 : 5;
-    if (c.leaguePos > expLeague + 1 && lw >= ll) c.leaguePos -= 1;
-    if (c.leaguePos < expLeague - 1 && lw <= ll) c.leaguePos += 1;
-    /* one month moves the league table by at most one place */
-    c.leaguePos = Math.max(startLeaguePos - 1, Math.min(startLeaguePos + 1, c.leaguePos));
-    c.leaguePos = Math.max(1, Math.min(13, c.leaguePos));
+  /* The table moves as far as the records say it moves: every rival
+     plays the same number of games this month (the head-to-head
+     against Maccabi counts for real), and the place is recounted
+     from the cumulative records. No monthly cap, no pull toward a
+     target place — 20-0 is first, a collapse is last. June league
+     games are the playoffs, so the regular-season table stands. */
+  var vsMacLeague = {}, vsMacEuro = {};
+  results.forEach(function(r){
+    var li = r.comp === 'league' ? LEAGUE_OPP.indexOf(r.opp) : -1;
+    if (li >= 0) vsMacLeague[li] = r.win;
+    var ei = r.comp === 'euro' ? EURO_OPP.indexOf(r.opp) : -1;
+    if (ei >= 0) vsMacEuro[ei] = r.win;
+  });
+  if (leagueGames && m !== 5){
+    advanceTable(c.leagueTable, LEAGUE_STRENGTH, leagueGames, vsMacLeague);
+    c.leaguePos = tablePos(c.leagueW, c.leagueL, c.leagueTable);
   }
   if (euroGames){
-    if (ew - el >= 5) c.euroPos -= 2;
-    else if (ew - el >= 3) c.euroPos -= 1;
-    else if (el - ew >= 5) c.euroPos += 2;
-    else if (el - ew >= 3) c.euroPos += 1;
-    var expEuro = Math.max(4, Math.min(19, Math.round(30 - game.stats.team * 0.22)));
-    if (c.euroPos > expEuro + 1 && ew >= el - 2) c.euroPos -= 1;
-    if (c.euroPos < expEuro - 1 && ew <= el + 2) c.euroPos += 1;
-    /* one month moves the EuroLeague table by at most two places */
-    c.euroPos = Math.max(startEuroPos - 2, Math.min(startEuroPos + 2, c.euroPos));
-    c.euroPos = Math.max(1, Math.min(19, c.euroPos)); /* 19 EuroLeague teams: no 20th place */
+    advanceTable(c.euroTable, EURO_STRENGTH, euroGames, vsMacEuro);
+    c.euroPos = tablePos(c.euroW, c.euroL, c.euroTable);
   }
   if (m === 3){
     priorityNews.push(c.euroPos <= 6
@@ -8958,6 +9029,15 @@ function sanitizeGame(g){
     leagueW -= 2; leagueL += 1;
     leaguePos = Math.min(13, leaguePos + (round === 1 ? 2 : 1));
   }
+  /* the place is counted from the table and the cumulative record,
+     never trusted from the save: a career stuck mid-table at 20-0
+     is first again the moment it loads */
+  var euroW = saveInt(club.euroW, 0, 100, 4);
+  var euroL = saveInt(club.euroL, 0, 100, 14);
+  var leagueTable = cleanTable(club.leagueTable, LEAGUE_START_W, 9, leagueW, leagueL);
+  var euroTable = cleanTable(club.euroTable, EURO_START_W, 18, euroW, euroL);
+  leaguePos = tablePos(leagueW, leagueL, leagueTable);
+  var euroPos = tablePos(euroW, euroL, euroTable);
   /* careers saved before the flag existed: recognise a certain
      Ashkenazi purchase from the decision log, keep everything else */
   var ashkenazi9 = !!g.ashkenazi9 || (Array.isArray(g.log) && g.log.some(function(l){
@@ -9119,9 +9199,9 @@ function sanitizeGame(g){
     budget: saveNum(g.budget, 0, 10000, 0),
     budgetCovered: saveNum(g.budgetCovered, 0, 10000, 0),
     club: {leaguePos: leaguePos,
-           leagueW: leagueW, leagueL: leagueL,
-           euroPos: saveInt(club.euroPos, 1, 19, 19),
-           euroW: saveInt(club.euroW, 0, 100, 4), euroL: saveInt(club.euroL, 0, 100, 14),
+           leagueW: leagueW, leagueL: leagueL, leagueTable: leagueTable,
+           euroPos: euroPos,
+           euroW: euroW, euroL: euroL, euroTable: euroTable,
            form: (Array.isArray(club.form) ? club.form.slice(-10) : [])
                    .map(function(x){ return x === 'W' ? 'W' : 'L'; }),
            injuries: (Array.isArray(club.injuries) ? club.injuries.slice(0, 10) : []).map(function(inj){
